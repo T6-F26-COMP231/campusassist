@@ -13,6 +13,7 @@ import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
 import ReviewReports from './pages/ReviewReports';
 import AddHelper from './pages/AddHelper';
+import DeactivateHelper from './pages/DeactivateHelper';
 import {
   approveReport,
   rejectReport,
@@ -121,6 +122,7 @@ export default function App() {
         reports={barrierReports}
         onReviewReports={() => setPage('reports')}
         onAddHelper={() => setPage('add-helper')}
+        onDeactivateHelper={() => setPage('deactivate-helper')}
       />
     );
   }
@@ -128,6 +130,11 @@ export default function App() {
   // Story 28: Add a helper account.
   if (page === 'add-helper') {
     return <AddHelper onBack={() => setPage('admin')} />;
+  }
+
+  // Story 29: Deactivate a helper account.
+  if (page === 'deactivate-helper') {
+    return <DeactivateHelper onBack={() => setPage('admin')} />;
   }
 
   // Story 24, 25, 26 and 27: Review barrier reports.
