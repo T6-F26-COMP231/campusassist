@@ -12,6 +12,7 @@ import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
 import ReviewReports from './pages/ReviewReports';
+import AddHelper from './pages/AddHelper';
 import {
   approveReport,
   rejectReport,
@@ -119,8 +120,14 @@ export default function App() {
         onBack={goHome}
         reports={barrierReports}
         onReviewReports={() => setPage('reports')}
+        onAddHelper={() => setPage('add-helper')}
       />
     );
+  }
+
+  // Story 28: Add a helper account.
+  if (page === 'add-helper') {
+    return <AddHelper onBack={() => setPage('admin')} />;
   }
 
   // Story 24, 25, 26 and 27: Review barrier reports.
