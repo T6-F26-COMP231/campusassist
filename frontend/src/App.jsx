@@ -11,6 +11,8 @@ import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
+import StaffHome from './pages/StaffHome';
+import Directory from './pages/Directory';
 import ReviewReports from './pages/ReviewReports';
 import {
   approveReport,
@@ -62,11 +64,14 @@ export default function App() {
 
   // Story 10: Remember the submitted help request.
   const [submittedRequestId, setSubmittedRequestId] = useState(savedRequestId);
+  const [barrierFrom, setBarrierFrom] = useState('home');
 
   const goHome = () => {
     setSelected(null);
     setPage('home');
   };
+
+  const goStaff = () => setPage('staff');
 
   // Story 8: Submit a help request.
   if (page === 'help') {
@@ -175,11 +180,32 @@ export default function App() {
     );
   }
 
+  // Story 35: Faculty Staff start at Staff Home.
+  if (page === 'staff') {
+    return (
+      <StaffHome
+        onBack={goHome}
+        actions={{
+          directory: () => setPage('directory'),
+          reportBarrier: () => {
+            setBarrierFrom('staff');
+            setPage('barrier');
+          },
+        }}
+      />
+    );
+  }
+
+  // Story 35: The directory opens in one step from Staff Home.
+  if (page === 'directory') {
+    return <Directory onBack={goStaff} />;
+  }
+
   // Story 12 and 38: Submit barrier reports.
   if (page === 'barrier') {
     return (
       <ReportBarrier
-        onBack={goHome}
+        onBack={() => setPage(barrierFrom === 'staff' ? 'staff' : 'home')}
         reportCount={barrierReports.length}
         onReported={(report) =>
           setBarrierReports((list) => [...list, report])
@@ -239,7 +265,11 @@ export default function App() {
         searchLocation: () => setPage('search'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
-        reportBarrier: () => setPage('barrier'),
+        reportBarrier: () => {
+          setBarrierFrom('home');
+          setPage('barrier');
+        },
+        staffHome: () => setPage('staff'),
         openRequests: () => setPage('open'),
         admin: () => setPage('admin'),
       }}
