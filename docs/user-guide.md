@@ -169,6 +169,25 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 - **The classroom is missing.** Choose **Faculty Staff** and a barrier type, leave **Classroom** empty or enter only spaces, and choose **Submit for review**. The form stays open and displays the missing-classroom message.
 - **The barrier type is missing.** Enter a classroom without selecting a barrier type and choose **Submit for review**. The form displays "Choose a barrier type."
 
+## Add a helper account
+
+An administrator can fill in the form for a new helper account. Saving helper accounts is not available yet, so no account is created.
+
+1. On **Home**, choose **Administrator**.
+2. Choose **Add Helper Account**.
+3. Enter **Name (required)** and **Email (required)**.
+4. Choose **Add helper**.
+
+For now, a filled-in form shows:
+
+"The helper account was not saved. Saving helper accounts is not available yet."
+
+### If the form is not complete
+
+- An empty name shows "Enter the helper's name."
+- An empty email shows "Enter the helper's email."
+- An email that is not an address shows "Enter an email like name@example.com."
+
 ## See pending barrier reports
 
 An administrator can view reports submitted to CampusAssist. The Pending tab loads pending reports from the server. There are no sample reports.
