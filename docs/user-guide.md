@@ -10,6 +10,7 @@ This guide explains how to use CampusAssist.
 
 - **Request In-Person Help**: "A volunteer walks with you to your destination". This is the main button.
 - **My Help Request Status**: "See how your request is going"
+- **Book a Helper**: "Arrange help for a later date and time"
 
 **Find your way**
 
@@ -65,6 +66,26 @@ Enter your current location to enable the button.
 ### If submission fails
 
 The form displays an error message and keeps your entered information. Check the connection, correct any reported problem, and try again.
+
+## Book a helper for later
+
+A Campus User can fill in a booking for in-person help on a later date, such as for an exam or a first class. Saving bookings is not available yet, so no booking is made.
+
+1. On **Home**, choose **Book a Helper**.
+2. Enter **Meeting place (required)**, such as `B Block entrance`.
+3. Choose **Date (required)** and **Time (required)**.
+4. Optionally fill in **Details (optional)**.
+5. Choose **Book helper**.
+
+For now, a filled-in form shows:
+
+"The booking was not saved. Saving bookings is not available yet."
+
+### If the booking is not complete
+
+- An empty meeting place shows "Enter a meeting place."
+- A missing date shows "Choose a date."
+- A missing time shows "Choose a time."
 
 ## Filter accessible facilities
 
@@ -687,6 +708,7 @@ Choose **Back to Dashboard** to return to Home.
 
 - **Request In-Person Help**: opens **Request In-Person Help**.
 - **My Help Request Status**: opens **My Help Request Status**.
+- **Book a Helper**: opens **Book a Helper**.
 - **Get Step-by-Step Directions**: opens **Get Directions**.
 - **Search Location**: opens **Search Location**.
 - **Find Accessible Facilities**: opens **Find Accessible Facilities**.

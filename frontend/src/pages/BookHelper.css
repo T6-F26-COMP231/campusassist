@@ -1,0 +1,18 @@
+/* Same look as the shared text inputs in RequestHelp.css. */
+input[type='date'], input[type='time'] {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--charcoal);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+input[type='date']:focus, input[type='time']:focus {
+  outline: none;
+  border-color: var(--lime-dark);
+  box-shadow: 0 0 0 4px rgba(197, 210, 0, 0.3);
+}
+input[type='date'][aria-invalid='true'], input[type='time'][aria-invalid='true'] { border-color: #c0392b; }

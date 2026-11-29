@@ -16,6 +16,11 @@ export const HOME_SECTIONS = [
         label: 'My Help Request Status',
         hint: 'See how your request is going',
       },
+      {
+        action: 'bookHelper',
+        label: 'Book a Helper',
+        hint: 'Arrange help for a later date and time',
+      },
     ],
   },
   {
