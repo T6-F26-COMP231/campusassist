@@ -188,6 +188,19 @@ For now, a filled-in form shows:
 - An empty email shows "Enter the helper's email."
 - An email that is not an address shows "Enter an email like name@example.com."
 
+## Deactivate a helper account
+
+An administrator can open the screen for deactivating a former helper. Listing and deactivating helper accounts are not available yet, so no helper is shown or changed.
+
+1. On **Home**, choose **Administrator**.
+2. Choose **Deactivate Helper Account**.
+
+For now, the screen shows:
+
+"Helper accounts cannot be shown. Listing helper accounts is not available yet."
+
+Choose **Try again** to check again.
+
 ## See pending barrier reports
 
 An administrator can view reports submitted to CampusAssist. The Pending tab loads pending reports from the server. There are no sample reports.
