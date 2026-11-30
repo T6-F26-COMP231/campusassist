@@ -9,23 +9,25 @@ export async function getPendingRequests(req, res) {
       .trim()
       .toUpperCase();
 
-    // Story 29 (#262): Identify the helper requesting the open list.
+    // Story 29: Check helper status only when a helper ID is supplied.
     const helperId = req.query.helperId;
 
-    if (!mongoose.isValidObjectId(helperId)) {
-      return res.status(403).json({
-        success: false,
-        message: "An active helper account is required."
-      });
-    }
+    if (helperId) {
+      if (!mongoose.isValidObjectId(helperId)) {
+        return res.status(403).json({
+          success: false,
+          message: "Invalid helper account."
+        });
+      }
 
-    const helper = await Helper.findById(helperId);
+      const helper = await Helper.findById(helperId);
 
-    if (!helper || helper.isActive === false) {
-      return res.status(403).json({
-        success: false,
-        message: "This helper account is inactive or unavailable."
-      });
+      if (!helper || helper.isActive === false) {
+        return res.status(403).json({
+          success: false,
+          message: "This helper account is inactive or unavailable."
+        });
+      }
     }
 
     // Only campus blocks A, B and C are supported.

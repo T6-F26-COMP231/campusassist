@@ -54,20 +54,40 @@ test('pending requests come from the backend and keep the database id', async ()
   ]);
 });
 
-test('pending requests require a helper account', async () => {
-  let called = false;
-  globalThis.fetch = async () => {
-    called = true;
-    return { ok: true, json: async () => ({ requests: [] }) };
-  };
+test('pending requests can load without a helper account', async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
 
-  const result = await fetchPendingRequests('B');
+  try {
+    globalThis.fetch = async (url) => {
+      requestUrl = url;
+      return { ok: true, json: async () => ({ requests: [] }) };
+    };
 
-  assert.deepEqual(result, {
-    ok: false,
-    error: 'An active helper account is required.'
-  });
-  assert.equal(called, false);
+    const result = await fetchPendingRequests('B');
+
+    assert.deepEqual(result, { ok: true, requests: [] });
+    assert.match(requestUrl, /\/api\/help-requests\/pending\?block=B$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('pending requests include a helper account when supplied', async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+
+  try {
+    globalThis.fetch = async (url) => {
+      requestUrl = url;
+      return { ok: true, json: async () => ({ requests: [] }) };
+    };
+
+    await fetchPendingRequests('B', 'helper1');
+    assert.match(requestUrl, /\/api\/help-requests\/pending\?block=B&helperId=helper1$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('accept sends the id it is given and the helper id', async () => {

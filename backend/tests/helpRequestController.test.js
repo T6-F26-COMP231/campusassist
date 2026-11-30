@@ -219,3 +219,45 @@ test("Story 29 blocks inactive helpers from viewing open requests", async () => 
     HelpRequest.find = originalFindRequests;
   }
 });
+
+test("Story 29 allows open requests without a helper ID", async () => {
+  const originalFindRequests = HelpRequest.find;
+  const originalFindHelper = Helper.findById;
+  let helperLookupCalled = false;
+
+  try {
+    Helper.findById = async () => {
+      helperLookupCalled = true;
+      throw new Error("Helper lookup should not happen");
+    };
+
+    HelpRequest.find = () => ({
+      select() { return this; },
+      sort() { return this; },
+      async lean() {
+        return [
+          {
+            _id: "request123",
+            currentLocation: "B Block, Floor 1",
+            status: "Pending"
+          }
+        ];
+      }
+    });
+
+    const res = mockResponse();
+
+    await getPendingRequests(
+      { query: { block: "B" } },
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.count, 1);
+    assert.equal(helperLookupCalled, false);
+  } finally {
+    Helper.findById = originalFindHelper;
+    HelpRequest.find = originalFindRequests;
+  }
+});
