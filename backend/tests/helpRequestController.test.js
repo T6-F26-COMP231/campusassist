@@ -6,6 +6,7 @@ import {
   getPendingRequests
 } from "../controllers/helpRequestController.js";
 import HelpRequest from "../models/HelpRequest.js";
+import Helper from "../models/Helper.js";
 
 function mockResponse() {
   return {
@@ -66,6 +67,8 @@ test("Story 8 rejects a missing location", async () => {
 
 test("Story 17 retrieves pending requests in B Block", async () => {
   const originalFind = HelpRequest.find;
+  const originalFindHelper = Helper.findById;
+  const helperId = "507f1f77bcf86cd799439011";
 
   const sampleRequests = [
     {
@@ -76,6 +79,11 @@ test("Story 17 retrieves pending requests in B Block", async () => {
   ];
 
   try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
     HelpRequest.find = (filter) => {
       assert.equal(filter.status, "Pending");
       assert.equal(filter.helperId, null);
@@ -101,7 +109,7 @@ test("Story 17 retrieves pending requests in B Block", async () => {
     const res = mockResponse();
 
     await getPendingRequests(
-      { query: { block: "B" } },
+      { query: { block: "B", helperId } },
       res
     );
 
@@ -112,26 +120,51 @@ test("Story 17 retrieves pending requests in B Block", async () => {
     assert.deepEqual(res.body.requests, sampleRequests);
   } finally {
     HelpRequest.find = originalFind;
+    Helper.findById = originalFindHelper;
   }
 });
 
 test("Story 17 rejects an invalid block", async () => {
-  const res = mockResponse();
+  const originalFindHelper = Helper.findById;
+  const helperId = "507f1f77bcf86cd799439011";
 
-  await getPendingRequests(
-    { query: { block: "D" } },
-    res
-  );
+  try {
+    // Simulate an active helper.
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
 
-  assert.equal(res.statusCode, 400);
-  assert.equal(res.body.success, false);
+    const res = mockResponse();
+
+    await getPendingRequests(
+      { query: { block: "D", helperId } },
+      res
+    );
+
+    assert.equal(res.statusCode, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(
+      res.body.message,
+      "Please provide a valid campus block: A, B or C"
+    );
+  } finally {
+    Helper.findById = originalFindHelper;
+  }
 });
 
 test("Story 17 handles database errors", async () => {
   const originalFind = HelpRequest.find;
+  const originalFindHelper = Helper.findById;
+  const helperId = "507f1f77bcf86cd799439011";
   const originalConsoleError = console.error;
 
   try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
     HelpRequest.find = () => {
       throw new Error("Database unavailable");
     };
@@ -141,7 +174,7 @@ test("Story 17 handles database errors", async () => {
     const res = mockResponse();
 
     await getPendingRequests(
-      { query: { block: "B" } },
+      { query: { block: "B", helperId } },
       res
     );
 
@@ -149,6 +182,40 @@ test("Story 17 handles database errors", async () => {
     assert.equal(res.body.success, false);
   } finally {
     HelpRequest.find = originalFind;
+    Helper.findById = originalFindHelper;
     console.error = originalConsoleError;
+  }
+});
+
+test("Story 29 blocks inactive helpers from viewing open requests", async () => {
+  const originalFindHelper = Helper.findById;
+  const originalFindRequests = HelpRequest.find;
+  const helperId = "507f1f77bcf86cd799439011";
+  let requestsQueried = false;
+
+  try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: false
+    });
+
+    HelpRequest.find = () => {
+      requestsQueried = true;
+      throw new Error("Inactive helper must not view requests");
+    };
+
+    const res = mockResponse();
+
+    await getPendingRequests(
+      { query: { block: "B", helperId } },
+      res
+    );
+
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.success, false);
+    assert.equal(requestsQueried, false);
+  } finally {
+    Helper.findById = originalFindHelper;
+    HelpRequest.find = originalFindRequests;
   }
 });

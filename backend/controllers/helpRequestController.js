@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import HelpRequest from "../models/HelpRequest.js";
+import Helper from "../models/Helper.js";
 
 // Story 17: Retrieve pending requests in the helper's block
 export async function getPendingRequests(req, res) {
@@ -7,6 +8,25 @@ export async function getPendingRequests(req, res) {
     const block = String(req.query.block || "")
       .trim()
       .toUpperCase();
+
+    // Story 29 (#262): Identify the helper requesting the open list.
+    const helperId = req.query.helperId;
+
+    if (!mongoose.isValidObjectId(helperId)) {
+      return res.status(403).json({
+        success: false,
+        message: "An active helper account is required."
+      });
+    }
+
+    const helper = await Helper.findById(helperId);
+
+    if (!helper || helper.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "This helper account is inactive or unavailable."
+      });
+    }
 
     // Only campus blocks A, B and C are supported.
     if (!["A", "B", "C"].includes(block)) {
@@ -67,6 +87,16 @@ export async function acceptHelpRequest(req, res) {
       return res.status(400).json({
         success: false,
         message: "Valid request and helper IDs are required"
+      });
+    }
+
+    // Story 29 (#262): Prevent inactive or unknown helpers from accepting requests.
+    const helper = await Helper.findById(helperId);
+
+    if (!helper || helper.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "This helper account is inactive or unavailable."
       });
     }
 

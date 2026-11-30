@@ -66,9 +66,23 @@ export async function acceptHelpRequest(requestId, helperId) {
 
 // Story 17: load pending requests for one campus block (A, B or C).
 // Maps backend fields to what the screens use; `id` is the database _id.
-export async function fetchPendingRequests(block) {
+export async function fetchPendingRequests(block, helperId) {
+  if (!helperId) {
+    return {
+      ok: false,
+      error: 'An active helper account is required.'
+    };
+  }
+
   try {
-    const res = await fetch(`${API_BASE}/api/help-requests/pending?block=${encodeURIComponent(block)}`);
+    const params = new URLSearchParams({
+      block,
+      helperId
+    });
+
+    const res = await fetch(
+      `${API_BASE}/api/help-requests/pending?${params.toString()}`
+    );
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       return { ok: false, error: data.message || 'Unable to load open requests.' };

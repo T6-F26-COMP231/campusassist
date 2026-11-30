@@ -47,11 +47,27 @@ test('pending requests come from the backend and keep the database id', async ()
       }),
     };
   };
-  const result = await fetchPendingRequests('B');
-  assert.match(calls[0], /\/api\/help-requests\/pending\?block=B$/);
+  const result = await fetchPendingRequests('B', 'helper1');
+  assert.match(calls[0], /\/api\/help-requests\/pending\?block=B&helperId=helper1$/);
   assert.deepEqual(result.requests, [
     { id: 'abc123', currentLocation: 'B Block, Floor 1', location: 'B Block, Floor 1', need: 'Mobility Assistance', description: 'Student HUB' },
   ]);
+});
+
+test('pending requests require a helper account', async () => {
+  let called = false;
+  globalThis.fetch = async () => {
+    called = true;
+    return { ok: true, json: async () => ({ requests: [] }) };
+  };
+
+  const result = await fetchPendingRequests('B');
+
+  assert.deepEqual(result, {
+    ok: false,
+    error: 'An active helper account is required.'
+  });
+  assert.equal(called, false);
 });
 
 test('accept sends the id it is given and the helper id', async () => {

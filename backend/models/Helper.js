@@ -22,6 +22,12 @@ const helperSchema = new mongoose.Schema(
       type: String,
       enum: ["helper"],
       default: "helper"
+    },
+
+    isActive: {
+      type: Boolean,
+      default: true,
+      required: true
     }
   },
   {
