@@ -1,0 +1,132 @@
+import Booking from "../models/Booking.js";
+
+const TIME_ZONE = "America/Toronto";
+
+// Story 39: Get the current campus date and time.
+function currentCampusDateTime() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const value = (type) =>
+    parts.find((part) => part.type === type)?.value;
+
+  return {
+    date: `${value("year")}-${value("month")}-${value("day")}`,
+    time: `${value("hour")}:${value("minute")}`
+  };
+}
+
+function validDate(value) {
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
+function validTime(value) {
+  if (typeof value !== "string" ||
+      !/^\d{2}:\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const [hour, minute] = value.split(":").map(Number);
+
+  return hour >= 0 && hour <= 23 &&
+         minute >= 0 && minute <= 59;
+}
+
+// Story 39 (#271 and #272): Create a future helper booking.
+export async function createBooking(req, res) {
+  try {
+    const {
+      meetingPlace,
+      date,
+      time,
+      description
+    } = req.body || {};
+
+    const place =
+      typeof meetingPlace === "string" ? meetingPlace.trim() : "";
+
+    const bookingDate =
+      typeof date === "string" ? date.trim() : "";
+
+    const bookingTime =
+      typeof time === "string" ? time.trim() : "";
+
+    if (!place) {
+      return res.status(400).json({
+        success: false,
+        message: "Enter a meeting place."
+      });
+    }
+
+    if (!validDate(bookingDate)) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid date."
+      });
+    }
+
+    if (!validTime(bookingTime)) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid time."
+      });
+    }
+
+    // Story 39 (#272): Reject past campus dates and times.
+    const now = currentCampusDateTime();
+
+    if (
+      bookingDate < now.date ||
+      (bookingDate === now.date && bookingTime <= now.time)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a future date and time."
+      });
+    }
+
+    // Story 39 (#271): Save the booking to MongoDB.
+    const booking = await Booking.create({
+      meetingPlace: place,
+      date: bookingDate,
+      time: bookingTime,
+      description:
+        typeof description === "string"
+          ? description.trim()
+          : ""
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Helper booking saved successfully.",
+      booking
+    });
+
+  } catch (error) {
+    console.error("Error creating booking:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to save helper booking."
+    });
+  }
+}

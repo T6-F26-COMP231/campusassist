@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  BOOKING_NOT_CONNECTED_MESSAGE,
   DATE_REQUIRED_MESSAGE,
   PLACE_REQUIRED_MESSAGE,
   TIME_REQUIRED_MESSAGE,
@@ -37,6 +36,71 @@ test('each missing required field gets its own message', () => {
   }
 });
 
-test('saving does not report success before the backend is connected', async () => {
-  assert.deepEqual(await saveBooking(), { ok: false, error: BOOKING_NOT_CONNECTED_MESSAGE });
+test('saving posts a booking and returns the saved booking', async () => {
+  const originalFetch = globalThis.fetch;
+  const booking = {
+    meetingPlace: 'B Block entrance',
+    date: '2027-01-15',
+    time: '09:30',
+    description: '',
+  };
+  let requestUrl;
+  let requestOptions;
+
+  try {
+    globalThis.fetch = async (url, options) => {
+      requestUrl = url;
+      requestOptions = options;
+      return {
+        ok: true,
+        json: async () => ({ success: true, booking: { _id: 'booking123', ...booking } }),
+      };
+    };
+
+    assert.deepEqual(await saveBooking(booking), {
+      ok: true,
+      booking: { _id: 'booking123', ...booking },
+    });
+    assert.equal(requestUrl, 'http://localhost:5000/api/bookings');
+    assert.equal(requestOptions.method, 'POST');
+    assert.equal(requestOptions.headers['Content-Type'], 'application/json');
+    assert.deepEqual(JSON.parse(requestOptions.body), booking);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('saving returns backend errors', async () => {
+  const originalFetch = globalThis.fetch;
+
+  try {
+    globalThis.fetch = async () => ({
+      ok: false,
+      json: async () => ({ success: false, message: 'Choose a future date and time.' }),
+    });
+
+    assert.deepEqual(await saveBooking({}), {
+      ok: false,
+      error: 'Choose a future date and time.',
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('saving returns a connection error when the request fails', async () => {
+  const originalFetch = globalThis.fetch;
+
+  try {
+    globalThis.fetch = async () => {
+      throw new Error('Network unavailable');
+    };
+
+    assert.deepEqual(await saveBooking({}), {
+      ok: false,
+      error: 'Could not connect to the server. Please try again.',
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
