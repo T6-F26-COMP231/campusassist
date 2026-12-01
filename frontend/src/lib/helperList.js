@@ -15,12 +15,64 @@ export const helperStatus = (helper) => (isActive(helper) ? 'Active' : 'Inactive
 export const markInactive = (helpers, helperId) =>
   helpers.map((helper) => (helper.id === helperId ? { ...helper, active: false } : helper));
 
-// Stands in until there is a backend to list helpers. It never makes up helpers.
+const API_BASE = (
+  import.meta.env?.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+
+// Story 29 (#263): Load helper accounts from MongoDB.
 export async function loadHelperAccounts() {
-  return { ok: false, error: LIST_NOT_CONNECTED_MESSAGE };
+  try {
+    const response = await fetch(`${API_BASE}/api/helpers`);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: data.message || 'Unable to load helper accounts.'
+      };
+    }
+
+    return {
+      ok: true,
+      helpers: data.helpers ?? []
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Could not connect to the server. Please try again.'
+    };
+  }
 }
 
-// Stands in until the button is connected to the backend (#263). It never reports success.
-export async function deactivateHelperAccount() {
-  return { ok: false, error: DEACTIVATE_NOT_CONNECTED_MESSAGE };
+// Story 29 (#263 and #264): Deactivate a helper.
+export async function deactivateHelperAccount(helperId) {
+  if (!helperId) {
+    return {
+      ok: false,
+      error: 'No helper account selected.'
+    };
+  }
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/helpers/${encodeURIComponent(helperId)}/deactivate`,
+      { method: 'PATCH' }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: data.message || DEACTIVATE_FAILED_MESSAGE
+      };
+    }
+
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: 'Could not connect to the server. Please try again.'
+    };
+  }
 }
