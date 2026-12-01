@@ -23,8 +23,38 @@ export function buildHelperAccount({ name, email } = {}) {
   return { ok: true, account };
 }
 
-// Stands in until the form is connected to the backend (#256). It never reports success,
-// so the screen cannot say an account was added when nothing was saved.
-export async function saveHelperAccount() {
-  return { ok: false, error: NOT_CONNECTED_MESSAGE };
+const API_BASE_URL = (
+  import.meta.env?.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+
+// Story 28 (#256): Save the helper account through the backend.
+export async function saveHelperAccount(account) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/helpers`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(account)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: data.message || 'Unable to create helper account.'
+      };
+    }
+
+    return {
+      ok: true,
+      account: data.helper
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      error: 'Unable to connect to the backend. Please try again.'
+    };
+  }
 }

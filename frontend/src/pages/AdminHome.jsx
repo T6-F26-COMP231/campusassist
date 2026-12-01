@@ -3,7 +3,7 @@ import { pendingCount } from '../lib/barrierReports';
 import './RequestHelp.css';
 import './ReviewReports.css';
 
-export default function AdminHome({ onBack, onReviewReports, onAddHelper, reports }) {
+export default function AdminHome({ onBack, onReviewReports, onAddHelper, onDeactivateHelper, reports }) {
   const pending = pendingCount(reports);
 
   return (
@@ -12,7 +12,7 @@ export default function AdminHome({ onBack, onReviewReports, onAddHelper, report
 
       <main className="content">
         <h2 className="page-title">Admin Home</h2>
-        <p className="reports__intro">Check the reports that need your review, or add a helper.</p>
+        <p className="reports__intro">Check the reports that need your review, or manage helpers.</p>
 
         <button type="button" className="adminrow" onClick={onReviewReports}>
           <span className="adminrow__text">
@@ -33,6 +33,14 @@ export default function AdminHome({ onBack, onReviewReports, onAddHelper, report
           <span className="adminrow__text">
             <strong>Add Helper Account</strong>
             <small>Add a new helper so they can take requests</small>
+          </span>
+          <span className="adminrow__arrow" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <button type="button" className="adminrow" onClick={onDeactivateHelper}>
+          <span className="adminrow__text">
+            <strong>Deactivate Helper Account</strong>
+            <small>Stop a former helper from taking requests</small>
           </span>
           <span className="adminrow__arrow" aria-hidden="true">&rsaquo;</span>
         </button>
