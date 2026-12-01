@@ -10,6 +10,7 @@ import { connectDB } from "./config/db.js";
 import locationRoutes from "./routes/locationRoutes.js";
 import routeRoutes from "./routes/routeRoutes.js";
 import helperRoutes from "./routes/helperRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 const app = express();
 
@@ -51,6 +52,9 @@ app.use("/api/barrier-reports", barrierReportRoutes);
 
 // Story 28: Helper account management
 app.use("/api/helpers", helperRoutes);
+
+// Story 39: Future helper bookings
+app.use("/api/bookings", bookingRoutes);
 
 // Story 6: Calculate a route between two places
 app.use("/api/routes", routeRoutes);

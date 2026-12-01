@@ -26,7 +26,38 @@ export function buildBooking({ meetingPlace, date, time, description } = {}) {
   return { ok: true, booking };
 }
 
-// Stands in until the form is connected to the backend (#273). It never reports success.
-export async function saveBooking() {
-  return { ok: false, error: BOOKING_NOT_CONNECTED_MESSAGE };
+const API_BASE = (
+  import.meta.env?.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+
+// Story 39 (#273): Save a future booking through the backend.
+export async function saveBooking(booking) {
+  try {
+    const response = await fetch(`${API_BASE}/api/bookings`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(booking)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: data.message || 'Unable to save helper booking.'
+      };
+    }
+
+    return {
+      ok: true,
+      booking: data.booking
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Could not connect to the server. Please try again.'
+    };
+  }
 }
