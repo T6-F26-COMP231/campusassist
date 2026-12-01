@@ -190,12 +190,34 @@ For now, a filled-in form shows:
 
 ## Deactivate a helper account
 
-An administrator can open the screen for deactivating a former helper. Listing and deactivating helper accounts are not available yet, so no helper is shown or changed.
+An administrator deactivates a former helper so that helper can no longer take requests.
 
 1. On **Home**, choose **Administrator**.
-2. Choose **Deactivate Helper Account**.
+2. On **Admin Home**, choose **Deactivate Helper Account**. The line under the button says "Stop a former helper from taking requests."
+3. The page title is **Deactivate Helper Account**. It says "A deactivated helper can no longer take requests."
 
-For now, the screen shows:
+While the accounts are loading, the page says "Loading helper accounts..."
+
+### When a helper is listed
+
+Each account shows the helper's name, **Email**, and **Status**. **Status** is **Active** or **Inactive**. An **Inactive** helper has no **Deactivate** button.
+
+1. On an **Active** helper, choose **Deactivate**.
+2. The page asks "Deactivate [name]?" and says "They will no longer be able to take requests. You cannot undo this here." [name] is the name on that account.
+3. Choose **Yes, deactivate**. While it is saving, the button says **Deactivating...**. Choose **Cancel** to leave the account **Active**.
+4. The page says "[name] was deactivated and is now Inactive." **Status** shows **Inactive**.
+
+### If deactivation fails
+
+The page shows an error instead of the Inactive confirmation, and **Status** stays **Active**. When the page has no more specific message, it says "The helper could not be deactivated."
+
+### If there are no helper accounts
+
+The page says "No helper accounts yet."
+
+### If the helper list cannot be shown
+
+Listing helper accounts is not available yet, so no helper is shown and no account is changed. The page says:
 
 "Helper accounts cannot be shown. Listing helper accounts is not available yet."
 
