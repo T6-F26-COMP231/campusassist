@@ -26,6 +26,7 @@ This guide explains how to use CampusAssist.
 **Volunteers and staff**
 
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
+- **My Schedule (Helper)**: "See when and where to meet each user"
 - **Administrator**: "Review barrier reports"
 
 ### Examples
@@ -484,6 +485,21 @@ For **Bookstore**, the steps are:
 
 Those steps do not mention stairs. For a location with no recorded step-free route, such as **Room B210**, the page says "No step-free route is available."
 
+## See your assigned bookings (helper)
+
+A helper can open the bookings assigned to them to see when and where to meet each user. Listing assigned bookings is not available yet, so no bookings are shown.
+
+1. On **Home**, under **Volunteers and staff**, choose **My Schedule (Helper)**.
+2. **My Schedule** opens.
+
+For now, the screen shows:
+
+"Your bookings cannot be shown. Listing assigned bookings is not available yet."
+
+Choose **Try again** to check again.
+
+When bookings are available, each one shows its date and time, **Meeting place**, and **Details**. The soonest booking is first. A booking the user cancelled no longer appears. When no bookings are assigned, the screen says "No bookings are assigned to you yet."
+
 ## Check destination accessibility
 
 A Campus User can check a destination's accessibility features before going there.
@@ -754,6 +770,7 @@ Choose **Back to Dashboard** to return to Home.
 - **Check Destination Accessibility**: opens **Check a Destination**.
 - **Report Barrier**: opens **Report a Barrier**.
 - **View Open Requests (Volunteer)**: opens **Open Requests Nearby**.
+- **My Schedule (Helper)**: opens **My Schedule**.
 - **Administrator**: opens **Admin Home**.
 
 ### Return to Home
