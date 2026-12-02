@@ -1,4 +1,5 @@
 import Booking from "../models/Booking.js";
+import Helper from "../models/Helper.js";
 
 const TIME_ZONE = "America/Toronto";
 
@@ -104,8 +105,15 @@ export async function createBooking(req, res) {
       });
     }
 
-    // Story 39 (#271): Save the booking to MongoDB.
-    const booking = await Booking.create({
+    // Story 40 (#278): Find active helpers.
+    // Older helper accounts without isActive are treated as active.
+    const helpers = await Helper.find({
+      isActive: { $ne: false }
+    })
+      .sort({ _id: 1 })
+      .lean();
+
+    const bookingDetails = {
       meetingPlace: place,
       date: bookingDate,
       time: bookingTime,
@@ -113,12 +121,57 @@ export async function createBooking(req, res) {
         typeof description === "string"
           ? description.trim()
           : ""
-    });
+    };
 
-    return res.status(201).json({
-      success: true,
-      message: "Helper booking saved successfully.",
-      booking
+    // Try each active helper until a booking can be saved.
+    for (const helper of helpers) {
+      try {
+        // Skip helpers already booked at this exact date and time.
+        const existing = await Booking.exists({
+          helperId: helper._id,
+          date: bookingDate,
+          time: bookingTime
+        });
+
+        if (existing) continue;
+
+        const booking = await Booking.create({
+          ...bookingDetails,
+          helperId: helper._id,
+          assignmentStatus: "Assigned"
+        });
+
+        // Story 40 (#280): The confirmation screen expects helper.name.
+        const savedBooking = {
+          ...booking.toObject(),
+          helper: {
+            name: helper.name
+          }
+        };
+
+        return res.status(201).json({
+          success: true,
+          message: "Helper booking saved successfully.",
+          booking: savedBooking
+        });
+
+      } catch (error) {
+        // A unique-index conflict means another booking claimed
+        // this helper and time slot. Try the next helper.
+        if (error.code === 11000) {
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    // Story 40 (#279): No helper is free.
+    // Do not create an unassigned booking.
+    return res.status(409).json({
+      success: false,
+      message:
+        "No helpers are available at the selected date and time. Please choose another time."
     });
 
   } catch (error) {

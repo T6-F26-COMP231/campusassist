@@ -52,10 +52,35 @@ const bookingSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: ""
+    },
+
+    // Story 40: Helper assigned to this booking.
+    helperId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Helper",
+      default: null
+    },
+
+    assignmentStatus: {
+      type: String,
+      enum: ["Pending", "Assigned"],
+      default: "Pending"
     }
   },
   {
     timestamps: true
+  }
+);
+
+// Story 40 (#278): A helper cannot have two bookings
+// starting at the same date and time.
+bookingSchema.index(
+  { helperId: 1, date: 1, time: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      helperId: { $type: "objectId" }
+    }
   }
 );
 
