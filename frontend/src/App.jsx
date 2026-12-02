@@ -23,6 +23,7 @@ import { mergePendingReports } from './lib/pendingReports';
 import { approveBarrierReport, rejectBarrierReport } from './lib/reviewDecisions';
 import Home from './pages/Home';
 import BookHelper from './pages/BookHelper';
+import HelperSchedule from './pages/HelperSchedule';
 import './pages/RequestHelp.css';
 
 // Story 11: Keep the submitted request id for this browser tab, so a reload still finds it.
@@ -92,6 +93,11 @@ export default function App() {
   // Story 39: Book a helper for later.
   if (page === 'book') {
     return <BookHelper onBack={goHome} />;
+  }
+
+  // Story 41: The helper's assigned bookings.
+  if (page === 'schedule') {
+    return <HelperSchedule onBack={goHome} />;
   }
 
   // Story 19: Directions to the selected user.
@@ -262,6 +268,7 @@ export default function App() {
         features: () => setPage('features'),
         reportBarrier: () => setPage('barrier'),
         openRequests: () => setPage('open'),
+        helperSchedule: () => setPage('schedule'),
         admin: () => setPage('admin'),
       }}
     />
