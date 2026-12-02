@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
-import { buildBooking, saveBooking } from '../lib/bookings';
+import { NOT_ASSIGNED_TEXT, assignedHelperName, buildBooking, saveBooking } from '../lib/bookings';
 import './RequestHelp.css';
 import './ReportBarrier.css';
 import './BookHelper.css';
 
 // Story 39: the Campus User books a helper for a future date and time.
-// onBook saves the booking and resolves to { ok: true } or { ok: false, error }.
+// onBook saves the booking and resolves to { ok: true, booking } or { ok: false, error }.
 export default function BookHelper({ onBack, onBook = saveBooking }) {
   const [meetingPlace, setMeetingPlace] = useState('');
   const [date, setDate] = useState('');
@@ -37,7 +37,8 @@ export default function BookHelper({ onBack, onBook = saveBooking }) {
     const saved = await onBook(result.booking);
     setSubmitting(false);
 
-    if (saved.ok) setBooked(result.booking);
+    // The confirmation shows the booking the server saved, including its assigned helper.
+    if (saved.ok) setBooked({ ...result.booking, ...(saved.booking ?? {}) });
     else setSubmitError(saved.error);
   };
 
@@ -55,6 +56,7 @@ export default function BookHelper({ onBack, onBook = saveBooking }) {
             <div><dt>Date</dt><dd>{booked.date}</dd></div>
             <div><dt>Time</dt><dd>{booked.time}</dd></div>
             <div><dt>Meeting place</dt><dd>{booked.meetingPlace}</dd></div>
+            <div><dt>Assigned helper</dt><dd>{assignedHelperName(booked) || NOT_ASSIGNED_TEXT}</dd></div>
             {booked.description && <div><dt>Details</dt><dd>{booked.description}</dd></div>}
           </dl>
           <button className="btn btn--secondary" onClick={onBack}>

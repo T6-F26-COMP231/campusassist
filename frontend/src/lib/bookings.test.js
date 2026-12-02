@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  assignedHelperName,
   DATE_REQUIRED_MESSAGE,
   PLACE_REQUIRED_MESSAGE,
   TIME_REQUIRED_MESSAGE,
@@ -102,5 +103,15 @@ test('saving returns a connection error when the request fails', async () => {
     });
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test('a saved booking shows the name of its assigned helper', () => {
+  assert.equal(assignedHelperName({ helper: { name: '  Sam Lee ' } }), 'Sam Lee');
+});
+
+test('a booking with no helper has no assigned helper name', () => {
+  for (const booking of [undefined, null, {}, { helper: null }, { helper: {} }, { helper: { name: '  ' } }]) {
+    assert.equal(assignedHelperName(booking), '', String(booking));
   }
 });

@@ -81,6 +81,10 @@ For now, a filled-in form shows:
 
 "The booking was not saved. Saving bookings is not available yet."
 
+### After the booking is saved
+
+The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet" when no helper is assigned. **Details** appears when you entered it.
+
 ### If the booking is not complete
 
 - An empty meeting place shows "Enter a meeting place."

@@ -7,6 +7,12 @@ export const BOOKING_NOT_CONNECTED_MESSAGE =
 
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
 
+export const NOT_ASSIGNED_TEXT = 'Not assigned yet';
+
+// Story 40: the name of the helper assigned to a saved booking, or '' when there is none.
+// The saved booking carries the helper as { name }.
+export const assignedHelperName = (booking) => clean(booking?.helper?.name);
+
 // Returns the booking to save, or a message for each field that needs fixing.
 // date is 'YYYY-MM-DD' and time is 'HH:MM', as the browser's date and time fields give them.
 export function buildBooking({ meetingPlace, date, time, description } = {}) {
