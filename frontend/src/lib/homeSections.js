@@ -70,6 +70,11 @@ export const HOME_SECTIONS = [
         hint: 'Accept a request from someone near you',
       },
       {
+        action: 'helperSchedule',
+        label: 'My Schedule (Helper)',
+        hint: 'See when and where to meet each user',
+      },
+      {
         action: 'admin',
         label: 'Administrator',
         hint: 'Review barrier reports',

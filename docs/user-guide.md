@@ -26,6 +26,7 @@ This guide explains how to use CampusAssist.
 **Volunteers and staff**
 
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
+- **My Schedule (Helper)**: "See when and where to meet each user"
 - **Administrator**: "Review barrier reports"
 
 ### Examples
@@ -196,22 +197,26 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-An administrator can fill in the form for a new helper account. Saving helper accounts is not available yet, so no account is created.
+Administrators can create a helper account using the helper’s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-For now, a filled-in form shows:
+When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
-"The helper account was not saved. Saving helper accounts is not available yet."
-
-### If the form is not complete
+### If the account cannot be added
 
 - An empty name shows "Enter the helper's name."
 - An empty email shows "Enter the helper's email."
-- An email that is not an address shows "Enter an email like name@example.com."
+- An invalid email shows "Enter an email like name@example.com."
+- An email already registered to a helper shows "An account with this email already exists." Use a different email.
+- If saving fails, "Unable to create helper account." appears.
+- If the backend cannot be reached, "Unable to connect to the backend. Please try again." appears.
+
+Correct any highlighted fields before trying again.
+
 
 ## Deactivate a helper account
 
@@ -484,6 +489,21 @@ For **Bookstore**, the steps are:
 
 Those steps do not mention stairs. For a location with no recorded step-free route, such as **Room B210**, the page says "No step-free route is available."
 
+## See your assigned bookings (helper)
+
+A helper can open the bookings assigned to them to see when and where to meet each user. Listing assigned bookings is not available yet, so no bookings are shown.
+
+1. On **Home**, under **Volunteers and staff**, choose **My Schedule (Helper)**.
+2. **My Schedule** opens.
+
+For now, the screen shows:
+
+"Your bookings cannot be shown. Listing assigned bookings is not available yet."
+
+Choose **Try again** to check again.
+
+When bookings are available, each one shows its date and time, **Meeting place**, and **Details**. The soonest booking is first. A booking the user cancelled no longer appears. When no bookings are assigned, the screen says "No bookings are assigned to you yet."
+
 ## Check destination accessibility
 
 A Campus User can check a destination's accessibility features before going there.
@@ -754,6 +774,7 @@ Choose **Back to Dashboard** to return to Home.
 - **Check Destination Accessibility**: opens **Check a Destination**.
 - **Report Barrier**: opens **Report a Barrier**.
 - **View Open Requests (Volunteer)**: opens **Open Requests Nearby**.
+- **My Schedule (Helper)**: opens **My Schedule**.
 - **Administrator**: opens **Admin Home**.
 
 ### Return to Home
