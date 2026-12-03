@@ -3,13 +3,46 @@
 export const CANCELLED_STATUS = 'Cancelled';
 export const CANCELLED_MESSAGE = 'This booking is cancelled.';
 export const ALREADY_CANCELLED_MESSAGE = 'This booking is already cancelled.';
+export const ALREADY_HAPPENED_MESSAGE = 'This booking already happened.';
 
-export const canCancel = (booking) =>
-  Boolean(booking) && booking.status !== CANCELLED_STATUS;
+const TIME_ZONE = 'America/Toronto';
 
-export function cancelBooking(booking) {
-  if (!canCancel(booking)) {
+// The same campus clock the booking form uses. A time in the current minute has already happened.
+export function currentCampusDateTime(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const value = (type) => parts.find((part) => part.type === type)?.value;
+  return {
+    date: `${value('year')}-${value('month')}-${value('day')}`,
+    time: `${value('hour')}:${value('minute')}`,
+  };
+}
+
+export function alreadyHappened(booking, now = new Date()) {
+  if (!booking?.date || !booking?.time) return false;
+  const current = currentCampusDateTime(now);
+  return booking.date < current.date
+    || (booking.date === current.date && booking.time <= current.time);
+}
+
+export const canCancel = (booking, now = new Date()) =>
+  Boolean(booking)
+  && booking.status !== CANCELLED_STATUS
+  && !alreadyHappened(booking, now);
+
+export function cancelBooking(booking, now = new Date()) {
+  if (booking?.status === CANCELLED_STATUS) {
     return { ok: false, error: ALREADY_CANCELLED_MESSAGE };
+  }
+  if (!canCancel(booking, now)) {
+    return { ok: false, error: ALREADY_HAPPENED_MESSAGE };
   }
 
   return {

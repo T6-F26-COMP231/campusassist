@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import AppHeader from '../components/AppHeader';
-import { CANCELLED_MESSAGE, CANCELLED_STATUS, canCancel, cancelBooking } from '../lib/myBookings';
+import {
+  ALREADY_HAPPENED_MESSAGE,
+  CANCELLED_MESSAGE,
+  CANCELLED_STATUS,
+  alreadyHappened,
+  canCancel,
+  cancelBooking,
+} from '../lib/myBookings';
 import './RequestHelp.css';
 import './OpenRequests.css';
 
@@ -52,7 +59,7 @@ export default function MyBookings({ bookings = [], onChange, onBack }) {
                     <p><span>Status:</span> {CANCELLED_STATUS}</p>
                   )}
                 </article>
-                {canCancel(booking) && (
+                {canCancel(booking) ? (
                   <div className="request__actions">
                     <button
                       type="button"
@@ -62,6 +69,8 @@ export default function MyBookings({ bookings = [], onChange, onBack }) {
                       Cancel booking
                     </button>
                   </div>
+                ) : booking.status !== CANCELLED_STATUS && alreadyHappened(booking) && (
+                  <p>{ALREADY_HAPPENED_MESSAGE}</p>
                 )}
               </li>
             ))}
