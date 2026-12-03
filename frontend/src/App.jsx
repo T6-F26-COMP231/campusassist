@@ -24,6 +24,7 @@ import { approveBarrierReport, rejectBarrierReport } from './lib/reviewDecisions
 import Home from './pages/Home';
 import BookHelper from './pages/BookHelper';
 import HelperSchedule from './pages/HelperSchedule';
+import MyBookings from './pages/MyBookings';
 import './pages/RequestHelp.css';
 
 // Story 11: Keep the submitted request id for this browser tab, so a reload still finds it.
@@ -67,6 +68,9 @@ export default function App() {
   // Story 10: Remember the submitted help request.
   const [submittedRequestId, setSubmittedRequestId] = useState(savedRequestId);
 
+  // Story 43: Bookings saved during this visit, so My Bookings can cancel one.
+  const [bookings, setBookings] = useState([]);
+
   const goHome = () => {
     setSelected(null);
     setPage('home');
@@ -92,7 +96,28 @@ export default function App() {
 
   // Story 39: Book a helper for later.
   if (page === 'book') {
-    return <BookHelper onBack={goHome} />;
+    return (
+      <BookHelper
+        onBack={goHome}
+        onSaved={(booking) => {
+          setBookings((list) => {
+            const id = booking.id || `booking-${list.length + 1}`;
+            return [...list, { ...booking, id }];
+          });
+        }}
+      />
+    );
+  }
+
+  // Story 43: Cancel a booking from My Bookings.
+  if (page === 'bookings') {
+    return (
+      <MyBookings
+        bookings={bookings}
+        onChange={setBookings}
+        onBack={goHome}
+      />
+    );
   }
 
   // Story 41: The helper's assigned bookings.
@@ -262,6 +287,7 @@ export default function App() {
         requestHelp: () => setPage('help'),
         requestStatus: () => setPage('status'),
         bookHelper: () => setPage('book'),
+        myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
         facilities: () => setPage('facilities'),

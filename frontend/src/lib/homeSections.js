@@ -21,6 +21,11 @@ export const HOME_SECTIONS = [
         label: 'Book a Helper',
         hint: 'Arrange help for a later date and time',
       },
+      {
+        action: 'myBookings',
+        label: 'My Bookings',
+        hint: 'Cancel a booking you no longer need',
+      },
     ],
   },
   {
