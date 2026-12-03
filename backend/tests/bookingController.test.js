@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Booking from "../models/Booking.js";
+import Helper from "../models/Helper.js";
 import { createBooking } from "../controllers/bookingController.js";
 
 function mockResponse() {
@@ -46,6 +47,19 @@ async function runBooking(input) {
   return res;
 }
 
+function stubHelpers(helpers) {
+  const originalFind = Helper.find;
+  Helper.find = () => ({
+    sort() {
+      return this;
+    },
+    lean: async () => helpers
+  });
+  return () => {
+    Helper.find = originalFind;
+  };
+}
+
 function campusDateTime(minutesFromNow = 0) {
   const date = new Date(Date.now() + minutesFromNow * 60000);
 
@@ -70,12 +84,19 @@ function campusDateTime(minutesFromNow = 0) {
 
 test("Story 39 saves a valid future booking", async () => {
   const originalCreate = Booking.create;
+  const originalExists = Booking.exists;
+  const restoreHelpers = stubHelpers([
+    { _id: "helper123", name: "Alex Helper" }
+  ]);
   let savedData;
 
   try {
+    Booking.exists = async () => null;
     Booking.create = async (data) => {
       savedData = data;
-      return { _id: "booking123", ...data };
+      return {
+        toObject: () => ({ _id: "booking123", ...data })
+      };
     };
 
     const res = await runBooking(bookingInput());
@@ -85,8 +106,83 @@ test("Story 39 saves a valid future booking", async () => {
     assert.equal(savedData.meetingPlace, "B Block Entrance");
     assert.equal(savedData.time, "14:30");
     assert.equal(savedData.description, "Exam in B101");
+    assert.equal(savedData.helperId, "helper123");
+    assert.equal(savedData.assignmentStatus, "Assigned");
+    assert.deepEqual(res.body.booking.helper, { name: "Alex Helper" });
   } finally {
     Booking.create = originalCreate;
+    Booking.exists = originalExists;
+    restoreHelpers();
+  }
+});
+
+test("Story 40 does not create an unassigned booking when no helper is free", async () => {
+  const originalCreate = Booking.create;
+  const originalExists = Booking.exists;
+  const restoreHelpers = stubHelpers([
+    { _id: "helper123", name: "Alex Helper" }
+  ]);
+  let createCalled = false;
+
+  try {
+    Booking.exists = async () => ({ _id: "existingBooking" });
+    Booking.create = async () => {
+      createCalled = true;
+      return {};
+    };
+
+    const res = await runBooking(bookingInput());
+
+    assert.equal(res.statusCode, 409);
+    assert.equal(res.body.success, false);
+    assert.equal(
+      res.body.message,
+      "No helpers are available at the selected date and time. Please choose another time."
+    );
+    assert.equal(createCalled, false);
+  } finally {
+    Booking.create = originalCreate;
+    Booking.exists = originalExists;
+    restoreHelpers();
+  }
+});
+
+test("Story 40 tries another helper after an assignment conflict", async () => {
+  const originalCreate = Booking.create;
+  const originalExists = Booking.exists;
+  const restoreHelpers = stubHelpers([
+    { _id: "helper123", name: "Alex Helper" },
+    { _id: "helper456", name: "Sam Helper" }
+  ]);
+  let createCount = 0;
+  let assignedHelperId;
+
+  try {
+    Booking.exists = async () => null;
+    Booking.create = async (data) => {
+      createCount += 1;
+      if (createCount === 1) {
+        const error = new Error("Duplicate assignment");
+        error.code = 11000;
+        throw error;
+      }
+
+      assignedHelperId = data.helperId;
+      return {
+        toObject: () => ({ _id: "booking123", ...data })
+      };
+    };
+
+    const res = await runBooking(bookingInput());
+
+    assert.equal(res.statusCode, 201);
+    assert.equal(createCount, 2);
+    assert.equal(assignedHelperId, "helper456");
+    assert.deepEqual(res.body.booking.helper, { name: "Sam Helper" });
+  } finally {
+    Booking.create = originalCreate;
+    Booking.exists = originalExists;
+    restoreHelpers();
   }
 });
 
@@ -128,8 +224,13 @@ test("Story 39 requires a meeting place", async () => {
 
 test("Story 39 handles database errors", async () => {
   const originalCreate = Booking.create;
+  const originalExists = Booking.exists;
+  const restoreHelpers = stubHelpers([
+    { _id: "helper123", name: "Alex Helper" }
+  ]);
 
   try {
+    Booking.exists = async () => null;
     Booking.create = async () => {
       throw new Error("Database unavailable");
     };
@@ -140,6 +241,8 @@ test("Story 39 handles database errors", async () => {
     assert.equal(res.body.success, false);
   } finally {
     Booking.create = originalCreate;
+    Booking.exists = originalExists;
+    restoreHelpers();
   }
 });
 
@@ -189,11 +292,15 @@ test("Story 39 refuses today's date with a past time", async () => {
 
 test("Story 39 allows today's date with a future time", async () => {
   const originalCreate = Booking.create;
+  const originalExists = Booking.exists;
+  const restoreHelpers = stubHelpers([
+    { _id: "helper123", name: "Alex Helper" }
+  ]);
 
   try {
+    Booking.exists = async () => null;
     Booking.create = async (data) => ({
-      _id: "booking123",
-      ...data
+      toObject: () => ({ _id: "booking123", ...data })
     });
 
     const future = campusDateTime(60);
@@ -209,5 +316,7 @@ test("Story 39 allows today's date with a future time", async () => {
     assert.equal(res.body.success, true);
   } finally {
     Booking.create = originalCreate;
+    Booking.exists = originalExists;
+    restoreHelpers();
   }
 });
