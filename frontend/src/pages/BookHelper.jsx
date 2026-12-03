@@ -7,7 +7,7 @@ import './BookHelper.css';
 
 // Story 39: the Campus User books a helper for a future date and time.
 // onBook saves the booking and resolves to { ok: true, booking } or { ok: false, error }.
-export default function BookHelper({ onBack, onBook = saveBooking }) {
+export default function BookHelper({ onBack, onBook = saveBooking, onSaved }) {
   const [meetingPlace, setMeetingPlace] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
@@ -38,8 +38,16 @@ export default function BookHelper({ onBack, onBook = saveBooking }) {
     setSubmitting(false);
 
     // The confirmation shows the booking the server saved, including its assigned helper.
-    if (saved.ok) setBooked({ ...result.booking, ...(saved.booking ?? {}) });
-    else setSubmitError(saved.error);
+    if (saved.ok) {
+      const savedBooking = saved.booking && typeof saved.booking === 'object' ? saved.booking : {};
+      const booking = {
+        ...result.booking,
+        ...savedBooking,
+        id: savedBooking.id || savedBooking._id,
+      };
+      setBooked(booking);
+      onSaved?.(booking);
+    } else setSubmitError(saved.error);
   };
 
   if (booked) {
