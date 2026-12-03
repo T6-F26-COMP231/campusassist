@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Booking from "../models/Booking.js";
 import Helper from "../models/Helper.js";
 
@@ -180,6 +181,48 @@ export async function createBooking(req, res) {
     return res.status(500).json({
       success: false,
       message: "Unable to save helper booking."
+    });
+  }
+}
+
+export const NO_HELPER_SELECTED_MESSAGE = "No helper account is selected.";
+export const LOAD_BOOKINGS_FAILED_MESSAGE = "Unable to load your bookings.";
+
+// Story 41 (#293): The bookings assigned to one helper.
+export async function listHelperBookings(req, res) {
+  try {
+    const helperId = typeof req.query.helperId === "string"
+      ? req.query.helperId.trim()
+      : "";
+
+    if (!mongoose.isValidObjectId(helperId)) {
+      return res.status(400).json({
+        success: false,
+        message: NO_HELPER_SELECTED_MESSAGE
+      });
+    }
+
+    const bookings = await Booking.find({ helperId })
+      .sort({ date: 1, time: 1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      bookings: bookings.map((booking) => ({
+        id: String(booking._id),
+        date: booking.date,
+        time: booking.time,
+        meetingPlace: booking.meetingPlace,
+        description: booking.description || "",
+        status: booking.assignmentStatus || ""
+      }))
+    });
+  } catch (error) {
+    console.error("Error loading helper bookings:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: LOAD_BOOKINGS_FAILED_MESSAGE
     });
   }
 }
