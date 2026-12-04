@@ -61,12 +61,21 @@ const bookingSchema = new mongoose.Schema(
       default: null
     },
 
-    assignmentStatus: {
+       assignmentStatus: {
       type: String,
       enum: ["Pending", "Assigned"],
       default: "Pending"
+    },
+
+    // Story 43 (#284): Track whether a booking is cancelled.
+    status: {
+      type: String,
+      enum: ["Active", "Cancelled"],
+      default: "Active"
     }
+    
   },
+  
   {
     timestamps: true
   }
