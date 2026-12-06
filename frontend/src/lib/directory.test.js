@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  STAFF_NAME_REQUIRED_MESSAGE,
+  STAFF_NO_MATCH_MESSAGE,
+  STAFF_VIEW,
   DIRECTORY_NOT_CONNECTED_MESSAGE,
   NAME_REQUIRED_MESSAGE,
   NO_MATCH_MESSAGE,
@@ -40,4 +43,22 @@ test('the summary counts the results, and says nothing when there are none', () 
 
 test('no faculty members are made up before the backend is connected', async () => {
   assert.deepEqual(await loadDirectory(), { ok: false, error: DIRECTORY_NOT_CONNECTED_MESSAGE });
+});
+
+test('the staff view finds the same offices and says "colleague"', () => {
+  const outcome = searchDirectory('mei', entries, STAFF_VIEW);
+
+  assert.equal(outcome.ok, true);
+  assert.deepEqual(outcome.results.map((entry) => entry.office), ['A1-96']);
+  assert.equal(resultsSummary(1, STAFF_VIEW), '1 colleague found');
+  assert.equal(resultsSummary(2, STAFF_VIEW), '2 colleagues found');
+});
+
+test('the staff view has its own messages for an empty search and for no match', () => {
+  assert.deepEqual(searchDirectory('', entries, STAFF_VIEW), { ok: false, error: STAFF_NAME_REQUIRED_MESSAGE });
+  assert.deepEqual(searchDirectory('Zed', entries, STAFF_VIEW), {
+    ok: false,
+    error: STAFF_NO_MATCH_MESSAGE,
+    results: [],
+  });
 });
