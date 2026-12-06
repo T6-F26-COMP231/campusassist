@@ -16,6 +16,7 @@ This guide explains how to use CampusAssist.
 
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
+- **Resource Offices**: "Find the Bookstore and other offices"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
@@ -572,6 +573,30 @@ Choose different places or seek assistance.
 ### Remembering your preference
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
+
+## Find a resource office
+
+A Campus User can see the campus resource offices, such as the Bookstore, to find the one that gives the service they need. Listing resource offices is not available yet, so no offices are listed.
+
+1. On **Home**, under **Find your way**, choose **Resource Offices**.
+2. The page says "Find the office that gives the service you need."
+3. Each office shows its name, **Where** it is, and its **Services** when they are known. The offices are in alphabetical order, and the page says how many there are, such as "3 resource offices".
+
+For now, the page shows:
+
+"The resource offices cannot be shown. Listing resource offices is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no offices
+
+The page says "No resource offices are listed yet."
+
+### Examples
+
+- **Find the Bookstore.** With the Bookstore, the Registrar and the Student HUB listed, the page says "3 resource offices" and shows them as Bookstore, Registrar, Student HUB.
+- **One office.** With only the Bookstore listed, the page says "1 resource office".
+- **No offices.** The page says "No resource offices are listed yet."
 
 ## Search for a location by name
 

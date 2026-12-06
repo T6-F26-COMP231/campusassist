@@ -43,6 +43,11 @@ export const HOME_SECTIONS = [
         hint: 'Find a place by name',
       },
       {
+        action: 'offices',
+        label: 'Resource Offices',
+        hint: 'Find the Bookstore and other offices',
+      },
+      {
         action: 'facilities',
         label: 'Find Accessible Facilities',
         hint: 'Elevators, accessible washrooms and more',
