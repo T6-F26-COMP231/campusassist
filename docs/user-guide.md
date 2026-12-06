@@ -17,6 +17,7 @@ This guide explains how to use CampusAssist.
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
+- **Find Accessible Entrances**: "Ramps and automatic doors for each building"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
 **Report a problem**
@@ -572,6 +573,35 @@ Choose different places or seek assistance.
 ### Remembering your preference
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
+
+## Find an accessible entrance
+
+A Visitor can find an accessible entrance to get into a building easily. Listing entrances is not available yet, so no entrances are listed.
+
+1. On **Home**, under **Find your way**, choose **Find Accessible Entrances**.
+2. Under **Building**, choose a building, or leave **All of campus**.
+3. Each entrance shows its name, its **Building**, and its **Features**, such as Ramp or Automatic door. The entrances are ordered by building and then name, and the page says how many there are, such as "2 accessible entrances".
+
+For now, the page shows:
+
+"The accessible entrances cannot be shown. Listing accessible entrances is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no entrances
+
+The page says "No accessible entrances are listed yet."
+
+### If a building has no entrances
+
+The page says "No accessible entrances are listed for that building." Choose **All of campus** to see them all.
+
+### Examples
+
+- **See every entrance.** With entrances in A Block and B Block listed, **All of campus** shows all of them, A Block first.
+- **Choose a building.** Choose **A Block**. Only the A Block entrances stay, and the page says how many there are.
+- **One entrance.** The page says "1 accessible entrance".
+- **No entrances.** The page says "No accessible entrances are listed yet."
 
 ## Search for a location by name
 

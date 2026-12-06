@@ -48,6 +48,11 @@ export const HOME_SECTIONS = [
         hint: 'Elevators, accessible washrooms and more',
       },
       {
+        action: 'entrances',
+        label: 'Find Accessible Entrances',
+        hint: 'Ramps and automatic doors for each building',
+      },
+      {
         action: 'features',
         label: 'Check Destination Accessibility',
         hint: 'See what a place offers before you go',
