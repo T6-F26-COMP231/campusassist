@@ -11,6 +11,7 @@ This guide explains how to use CampusAssist.
 - **Request In-Person Help**: "A volunteer walks with you to your destination". This is the main button.
 - **My Help Request Status**: "See how your request is going"
 - **Book a Helper**: "Arrange help for a later date and time"
+- **My Bookings**: "Cancel a booking you no longer need"
 
 **Find your way**
 
@@ -91,6 +92,27 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - An empty meeting place shows "Enter a meeting place."
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
+
+## See your upcoming bookings
+
+A Campus User can see the bookings made during this visit, to know when and where the helper will meet them.
+
+1. On **Home**, under **Get help**, choose **My Bookings**.
+2. The page says how many bookings are coming, such as "2 upcoming bookings, soonest first".
+3. Each booking shows its **Meeting place**, **Date**, **Time**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet". **Details** appears when you entered it.
+4. A booking you cancelled shows **Status:** **Cancelled** and is listed after the upcoming ones.
+
+### If there are no bookings
+
+The page says "You have no bookings here yet."
+
+### Examples
+
+- **Two bookings.** A booking on `2027-01-16` at `08:00` and one on `2027-01-15` at `14:00` are listed with the 15th first, and the page says "2 upcoming bookings, soonest first".
+- **A helper is assigned.** The booking shows **Assigned helper:** with the helper's name.
+- **No helper yet.** The booking shows **Assigned helper:** **Not assigned yet**.
+- **A cancelled booking.** It shows **Status:** **Cancelled**, is not counted in the summary, and is listed last.
+- **No bookings.** The page says "You have no bookings here yet."
 
 ## Filter accessible facilities
 
