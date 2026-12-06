@@ -55,6 +55,17 @@ export const HOME_SECTIONS = [
     ],
   },
   {
+    id: 'visitor',
+    title: 'Visiting campus',
+    items: [
+      {
+        action: 'visitor',
+        label: 'Visitor Home',
+        hint: 'Find a place without an account',
+      },
+    ],
+  },
+  {
     id: 'report',
     title: 'Report a problem',
     items: [

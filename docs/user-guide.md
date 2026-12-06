@@ -19,6 +19,10 @@ This guide explains how to use CampusAssist.
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
+**Visiting campus**
+
+- **Visitor Home**: "Find a place without an account"
+
 **Report a problem**
 
 - **Report Barrier**: "A broken elevator or a blocked path, with its location"
@@ -572,6 +576,33 @@ Choose different places or seek assistance.
 ### Remembering your preference
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
+
+## Visit campus as a Visitor
+
+A Visitor can find a place on campus without creating an account.
+
+1. On **Home**, under **Visiting campus**, choose **Visitor Home**.
+2. The page says "Welcome, Visitor" and "Find a place on campus. You do not need an account."
+3. In **Location name**, enter a place name, such as `Bookstore`, and choose **Search**.
+4. Each result shows the place name and its location.
+5. Under **What do you need?**, choose **Get Step-by-Step Directions** or **Find Accessible Facilities**. The back arrow returns to **Home**.
+
+Search ignores capital letters and accepts part of a name.
+
+### If the search is empty
+
+An empty search shows: "Enter a location name to search."
+
+### If no places match
+
+The page shows: "No results were found."
+
+### Examples
+
+- **Search for Bookstore.** The result shows **Bookstore** and **Second floor**. No sign-in is asked for.
+- **Get directions right away.** After the search, choose **Get Step-by-Step Directions**. **Get Directions** opens.
+- **Search for a name nobody has.** The page shows "No results were found."
+- **Leave the search empty.** The page shows "Enter a location name to search."
 
 ## Search for a location by name
 
