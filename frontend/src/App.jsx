@@ -6,6 +6,7 @@ import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
+import GuestRequest from './pages/GuestRequest';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
@@ -249,6 +250,20 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+  // Story 34: A Visitor asks for help without an account.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={() => setPage('status')}
+      />
+    );
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -287,6 +302,7 @@ export default function App() {
         requestHelp: () => setPage('help'),
         requestStatus: () => setPage('status'),
         bookHelper: () => setPage('book'),
+        guest: () => setPage('guest'),
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),

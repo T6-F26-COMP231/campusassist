@@ -26,6 +26,11 @@ export const HOME_SECTIONS = [
         label: 'My Bookings',
         hint: 'Cancel a booking you no longer need',
       },
+      {
+        action: 'guest',
+        label: 'Request Help as a Guest',
+        hint: 'A volunteer guides you, with no account',
+      },
     ],
   },
   {
