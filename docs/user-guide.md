@@ -11,6 +11,7 @@ This guide explains how to use CampusAssist.
 - **Request In-Person Help**: "A volunteer walks with you to your destination". This is the main button.
 - **My Help Request Status**: "See how your request is going"
 - **Book a Helper**: "Arrange help for a later date and time"
+- **Request Help as a Guest**: "A volunteer guides you, with no account"
 
 **Find your way**
 
@@ -67,6 +68,32 @@ Enter your current location to enable the button.
 ### If submission fails
 
 The form displays an error message and keeps your entered information. Check the connection, correct any reported problem, and try again.
+
+## Request help as a guest
+
+A Visitor can ask for in-person help without an account. The request goes to the same list of open requests that volunteers see.
+
+1. On **Home**, under **Get help**, choose **Request Help as a Guest**.
+2. In **Your Location**, type where you are, such as `A Block, First Floor (A1)`.
+3. Optionally enter your destination or explain what you need in **Destination / Description**.
+4. Under **Select Assistance Type**, choose **Standard Guiding**, **Mobility Assistance**, or **Other**. **Standard Guiding** is selected initially.
+5. Choose **Send Help Request**. While saving, the button says **Sending...**.
+
+When the request is saved, the page shows **Help Request Submitted Successfully**. Choose **View Request Status** to follow it, or **Back to home**.
+
+### If the location is empty
+
+**Send Help Request** stays disabled, and the page says "A request without a location cannot be sent."
+
+### If sending fails
+
+The page shows the reason, or "Unable to send help request." Your entries stay on the form. Check the connection and choose **Send Help Request** again.
+
+### Examples
+
+- **Ask for guiding.** With `A Block, First Floor (A1)` in **Your Location** and **Standard Guiding** chosen, choose **Send Help Request**. The page shows **Help Request Submitted Successfully**.
+- **Ask for mobility help.** Choose **Mobility Assistance**, enter `B101` as the location, and send. A volunteer sees a request for **Mobility Assistance**.
+- **Leave the location empty.** The button cannot be chosen, and the page says "A request without a location cannot be sent."
 
 ## Book a helper for later
 
