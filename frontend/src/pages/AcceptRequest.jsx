@@ -2,18 +2,21 @@ import { useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
-import { acceptHelpRequest } from '../lib/helpRequests';
+import { acceptHelpRequest, completeHelpRequest } from '../lib/helpRequests';
 import './RequestHelp.css';
 
 // No login yet: the helper's user id comes from config until auth exists.
 const HELPER_ID = import.meta.env.VITE_HELPER_ID;
 
-export default function AcceptRequest({ request, onBack, onDirections }) {
+// Story 22: after accepting, the helper marks the request as complete so it closes.
+export default function AcceptRequest({ request, onBack, onDirections, onComplete = completeHelpRequest }) {
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Pending');
+  const [completing, setCompleting] = useState(false);
+  const [completed, setCompleted] = useState(false);
 
   const handleAccept = async () => {
     if (!request.id) return;
@@ -26,6 +29,22 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
       setAccepted(true);
       setMessage(result.message);
       setStatus(result.request?.status || 'Accepted');
+    } else {
+      setError(result.error);
+    }
+  };
+
+  const handleComplete = async () => {
+    if (!request.id || completing || completed) return;
+    setCompleting(true);
+    setError('');
+    setMessage('');
+    const result = await onComplete(request.id);
+    setCompleting(false);
+    if (result.ok) {
+      setCompleted(true);
+      setMessage(result.message);
+      setStatus(result.request?.status || 'Completed');
     } else {
       setError(result.error);
     }
@@ -65,6 +84,16 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
         >
           {accepted ? 'Accepted' : busy ? 'Accepting…' : 'Accept Request'}
         </button>
+        {accepted && (
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={handleComplete}
+            disabled={completing || completed}
+          >
+            {completed ? 'Completed' : completing ? 'Completing…' : 'Mark Complete'}
+          </button>
+        )}
         {message && (
           <div className="notice notice--success" role="status">
             {message}

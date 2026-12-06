@@ -396,6 +396,23 @@ When the request is saved, the button says **Accepted**, **Status** shows **Acce
 
 Choose **Back to open requests** to return to the list. That request no longer appears there.
 
+### Mark a request complete
+
+When the person has been guided and no longer needs help, the helper closes the request so they can take another one. **Mark Complete** appears below **Accepted** once the request is accepted.
+
+1. Choose **Mark Complete**. While it is saving, the button says **Completing…**.
+2. When the request is saved, the button says **Completed**, **Status** shows **Completed**, and the page says "Request marked as complete."
+
+If the request cannot be completed, the page shows the reason, such as "Request not found or status transition unavailable." The request is not closed, and **Mark Complete** can be chosen again. If the server cannot be reached, the page says "Could not reach the server. Please try again."
+
+A request can only be marked complete after the helper is **On the Way**. Choosing **Mark Complete** on a request that is only **Accepted** shows "Request not found or status transition unavailable."
+
+#### Examples
+
+- **Close a request.** After **Accepted**, choose **Mark Complete**. The button says **Completed** and the page says "Request marked as complete."
+- **Try too early.** Choose **Mark Complete** on a request that is only **Accepted**. The page shows "Request not found or status transition unavailable." and **Status** stays **Accepted**.
+- **Lose the connection.** The page says "Could not reach the server. Please try again." Choose **Mark Complete** again.
+
 ### See the user's location on the floor plan
 
 On **Accept this request**, below **Location**, **Needs**, **Details**, and **Status**, the page shows where the person is on the Progress Campus floor plan, so you can see the room before you set off.
