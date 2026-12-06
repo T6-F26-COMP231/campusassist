@@ -43,6 +43,11 @@ export const HOME_SECTIONS = [
         hint: 'Find a place by name',
       },
       {
+        action: 'directory',
+        label: 'Faculty Directory',
+        hint: "Find a faculty member's office",
+      },
+      {
         action: 'facilities',
         label: 'Find Accessible Facilities',
         hint: 'Elevators, accessible washrooms and more',

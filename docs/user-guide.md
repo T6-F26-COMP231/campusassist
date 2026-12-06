@@ -16,6 +16,7 @@ This guide explains how to use CampusAssist.
 
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
+- **Faculty Directory**: "Find a faculty member's office"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
@@ -572,6 +573,38 @@ Choose different places or seek assistance.
 ### Remembering your preference
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
+
+## Look up a faculty member's office
+
+A Campus User can look up a faculty member to find their office. Looking up offices is not available yet, so no faculty members are listed.
+
+1. On **Home**, under **Find your way**, choose **Faculty Directory**.
+2. In **Faculty member's name**, enter a name, such as `Dana`.
+3. Choose **Search**.
+4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many faculty members were found, such as "2 faculty members found".
+
+Search ignores capital letters and accepts part of a name.
+
+For now, the page shows:
+
+"The directory cannot be shown. Looking up a faculty office is not available yet."
+
+Choose **Try again** to load the directory again.
+
+### If the search is empty
+
+An empty search or one containing only spaces shows: "Enter a faculty member's name to search."
+
+### If no faculty members match
+
+The page shows: "No faculty members were found." Check the spelling or try part of the name.
+
+### Examples
+
+- **Search part of a name.** With `Dan` entered, a faculty member named Dana Reyes is found, and so is Daniel Okoye. The page says "2 faculty members found".
+- **Search in capitals.** `DANA` finds the same person as `dana`.
+- **Search for a name nobody has.** The page shows "No faculty members were found."
+- **Leave the name empty.** The page shows "Enter a faculty member's name to search."
 
 ## Search for a location by name
 
