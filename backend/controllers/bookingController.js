@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Booking from "../models/Booking.js";
 import Helper from "../models/Helper.js";
 
@@ -180,6 +181,83 @@ export async function createBooking(req, res) {
     return res.status(500).json({
       success: false,
       message: "Unable to save helper booking."
+    });
+  }
+}
+
+// Story 43: Cancel a booking and free its helper for that date and time.
+export async function cancelBooking(req, res) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid booking ID."
+      });
+    }
+
+    const now = currentCampusDateTime();
+
+    // One atomic update, so two requests cannot both cancel a booking.
+    // Only a booking that is not cancelled and has not started can be
+    // cancelled. Clearing helperId frees the helper, because the unique
+    // index on helperId, date, and time only covers bookings with a helper.
+    const booking = await Booking.findOneAndUpdate(
+      {
+        _id: id,
+        status: { $ne: "Cancelled" },
+        $or: [
+          { date: { $gt: now.date } },
+          { date: now.date, time: { $gt: now.time } }
+        ]
+      },
+      {
+        $set: {
+          status: "Cancelled",
+          cancelledAt: new Date(),
+          helperId: null
+        }
+      },
+      { new: true }
+    );
+
+    if (booking) {
+      return res.status(200).json({
+        success: true,
+        message: "Booking cancelled successfully.",
+        booking
+      });
+    }
+
+    // Nothing changed. Find out why, so the Campus User sees the right message.
+    const existing = await Booking.findById(id).select("status").lean();
+
+    if (!existing) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found."
+      });
+    }
+
+    if (existing.status === "Cancelled") {
+      return res.status(409).json({
+        success: false,
+        message: "This booking is already cancelled."
+      });
+    }
+
+    return res.status(409).json({
+      success: false,
+      message: "This booking has already started and cannot be cancelled."
+    });
+
+  } catch (error) {
+    console.error("Error cancelling booking:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to cancel booking."
     });
   }
 }

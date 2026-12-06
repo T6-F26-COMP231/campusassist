@@ -65,6 +65,19 @@ const bookingSchema = new mongoose.Schema(
       type: String,
       enum: ["Pending", "Assigned"],
       default: "Pending"
+    },
+
+    // Story 43: A cancelled booking stays on record but no longer
+    // holds a helper. Older bookings without a status count as booked.
+    status: {
+      type: String,
+      enum: ["Booked", "Cancelled"],
+      default: "Booked"
+    },
+
+    cancelledAt: {
+      type: Date,
+      default: null
     }
   },
   {
