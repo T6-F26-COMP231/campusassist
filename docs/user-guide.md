@@ -11,6 +11,7 @@ This guide explains how to use CampusAssist.
 - **Request In-Person Help**: "A volunteer walks with you to your destination". This is the main button.
 - **My Help Request Status**: "See how your request is going"
 - **Book a Helper**: "Arrange help for a later date and time"
+- **My Bookings**: "Cancel a booking you no longer need"
 
 **Find your way**
 
@@ -91,6 +92,30 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - An empty meeting place shows "Enter a meeting place."
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
+
+## Cancel a booking
+
+A Campus User can cancel a booking so that a helper does not come when help is no longer needed. **My Bookings** lists the bookings made during this visit. Each one shows its **Meeting place**, **Date** and **Time**.
+
+1. On **Home**, under **Get help**, choose **My Bookings**.
+2. Find the booking you no longer need.
+3. Choose **Cancel booking**.
+
+The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**. A cancelled booking has no **Cancel booking** button, so it cannot be cancelled twice.
+
+### If there are no bookings
+
+The page says "You have no bookings here yet."
+
+### If the booking is already cancelled
+
+The page shows "This booking is already cancelled." and the booking stays **Cancelled**.
+
+### Examples
+
+- **Cancel a booking.** A booking for `B Block entrance` is listed with **Cancel booking**. Choose **Cancel booking**. The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**.
+- **Keep the other bookings.** With two bookings listed, cancel one. The other still shows **Cancel booking** and is not changed.
+- **No bookings.** Open **My Bookings** before booking a helper. The page says "You have no bookings here yet."
 
 ## Filter accessible facilities
 

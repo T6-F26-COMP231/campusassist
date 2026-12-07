@@ -185,7 +185,8 @@ export async function createBooking(req, res) {
   }
 }
 
-// Story 43: Cancel a booking and free its helper for that date and time.
+
+ // Story 43: Cancel a booking and free its helper for that date and time.
 export async function cancelBooking(req, res) {
   try {
     const { id } = req.params;
@@ -199,10 +200,8 @@ export async function cancelBooking(req, res) {
 
     const now = currentCampusDateTime();
 
-    // One atomic update, so two requests cannot both cancel a booking.
-    // Only a booking that is not cancelled and has not started can be
-    // cancelled. Clearing helperId frees the helper, because the unique
-    // index on helperId, date, and time only covers bookings with a helper.
+    // Cancel only a booking that has not started.
+    // Clearing helperId releases the reserved time slot.
     const booking = await Booking.findOneAndUpdate(
       {
         _id: id,
@@ -219,7 +218,10 @@ export async function cancelBooking(req, res) {
           helperId: null
         }
       },
-      { new: true }
+      {
+        new: true,
+        runValidators: true
+      }
     );
 
     if (booking) {
@@ -230,8 +232,9 @@ export async function cancelBooking(req, res) {
       });
     }
 
-    // Nothing changed. Find out why, so the Campus User sees the right message.
-    const existing = await Booking.findById(id).select("status").lean();
+    const existing = await Booking.findById(id)
+      .select("status")
+      .lean();
 
     if (!existing) {
       return res.status(404).json({
@@ -258,6 +261,54 @@ export async function cancelBooking(req, res) {
     return res.status(500).json({
       success: false,
       message: "Unable to cancel booking."
+    });
+  }
+}
+
+export const NO_HELPER_SELECTED_MESSAGE = "No helper account is selected.";
+export const LOAD_BOOKINGS_FAILED_MESSAGE = "Unable to load your bookings.";
+
+// Story 41: Retrieve bookings assigned to one helper.
+export async function listHelperBookings(req, res) {
+  try {
+    const helperId =
+      typeof req.query.helperId === "string"
+        ? req.query.helperId.trim()
+        : "";
+
+    if (!mongoose.isValidObjectId(helperId)) {
+      return res.status(400).json({
+        success: false,
+        message: NO_HELPER_SELECTED_MESSAGE
+      });
+    }
+
+    // Exclude cancelled bookings from the helper's schedule.
+    const bookings = await Booking.find({
+      helperId,
+      status: { $ne: "Cancelled" }
+    })
+      .sort({ date: 1, time: 1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      bookings: bookings.map((booking) => ({
+        id: String(booking._id),
+        date: booking.date,
+        time: booking.time,
+        meetingPlace: booking.meetingPlace,
+        description: booking.description || "",
+        status: booking.status || "Booked"
+      }))
+    });
+
+  } catch (error) {
+    console.error("Error loading helper bookings:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: LOAD_BOOKINGS_FAILED_MESSAGE
     });
   }
 }
