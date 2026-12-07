@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
-import { acceptHelpRequest } from '../lib/helpRequests';
+import { acceptHelpRequest, fetchRequestStatus } from '../lib/helpRequests';
 import './RequestHelp.css';
 
 // No login yet: the helper's user id comes from config until auth exists.
@@ -14,6 +14,33 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Pending');
+
+  // Story 9 (#299): Check whether an accepted request was cancelled.
+  useEffect(() => {
+    if (!accepted || !request?.id) return undefined;
+
+    let active = true;
+
+    async function checkCancellation() {
+      const result = await fetchRequestStatus(request.id);
+
+      if (!active || !result.ok) return;
+
+      if (result.request.status === 'Cancelled') {
+        setStatus('Cancelled');
+        setMessage('');
+      }
+    }
+
+    checkCancellation();
+
+    const timer = setInterval(checkCancellation, 10000);
+
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [accepted, request?.id]);
 
   const handleAccept = async () => {
     if (!request.id) return;
@@ -70,10 +97,17 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
             {message}
           </div>
         )}
+        {status === 'Cancelled' && (
+          <div className="notice notice--error" role="alert">
+            This help request has been cancelled by the Campus User.
+            You no longer need to go to the location.
+          </div>
+        )}
         <button
           type="button"
           className="btn btn--secondary"
           onClick={onDirections}
+          disabled={status === 'Cancelled'}
         >
           Directions to this user
         </button>

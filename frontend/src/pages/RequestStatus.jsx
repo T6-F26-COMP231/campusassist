@@ -135,9 +135,9 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
     };
   }, [requestId]);
 
-  // Story 9 (#297): Cancel on this screen. The saved request is not changed here.
-  function cancel() {
-    const result = cancelHelpRequest(request);
+  // Story 9 (#297): Cancel on this screen through the backend.
+  async function cancel() {
+    const result = await cancelHelpRequest(request);
     if (!result.ok) {
       setCancelError(result.error);
       return;
