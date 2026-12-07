@@ -182,3 +182,42 @@ test("Story 10 handles database errors", async () => {
     console.error = originalConsoleError;
   }
 });
+
+// Story 20 (#309): A helper can report arrival.
+test("Story 20 changes On the Way to Arrived", async () => {
+  const originalUpdate = HelpRequest.findOneAndUpdate;
+  let captured;
+
+  try {
+    HelpRequest.findOneAndUpdate = async (filter, update, options) => {
+      captured = { filter, update, options };
+
+      return {
+        _id: requestId,
+        status: "Arrived"
+      };
+    };
+
+    const res = mockResponse();
+
+    await updateHelpRequestStatus(
+      {
+        params: { id: requestId },
+        body: { status: "Arrived" }
+      },
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.request.status, "Arrived");
+    assert.equal(captured.filter._id, requestId);
+    assert.equal(captured.filter.status, "On the Way");
+    assert.deepEqual(captured.filter.helperId, { $ne: null });
+    assert.equal(captured.update.$set.status, "Arrived");
+    assert.equal(captured.options.runValidators, true);
+    assert.equal(captured.options.returnDocument, "after");
+  } finally {
+    HelpRequest.findOneAndUpdate = originalUpdate;
+  }
+});
