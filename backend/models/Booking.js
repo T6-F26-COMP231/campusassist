@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 // Story 39: a booking saved for a later meeting.
@@ -61,28 +62,32 @@ const bookingSchema = new mongoose.Schema(
       default: null
     },
 
-       assignmentStatus: {
+    assignmentStatus: {
       type: String,
       enum: ["Pending", "Assigned"],
       default: "Pending"
     },
 
-    // Story 43 (#284): Track whether a booking is cancelled.
+    // Story 43: Booking lifecycle status.
+    // Support both Booked and Active for compatibility.
     status: {
       type: String,
-      enum: ["Active", "Cancelled"],
+      enum: ["Booked", "Active", "Cancelled"],
       default: "Active"
+    },
+
+    // Story 43: When the booking was cancelled.
+    cancelledAt: {
+      type: Date,
+      default: null
     }
-    
   },
-  
   {
     timestamps: true
   }
 );
 
-// Story 40 (#278): A helper cannot have two bookings
-// starting at the same date and time.
+// Story 40: Prevent duplicate helper assignments at the same start time.
 bookingSchema.index(
   { helperId: 1, date: 1, time: 1 },
   {

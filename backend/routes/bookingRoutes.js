@@ -1,5 +1,10 @@
+
 import { Router } from "express";
-import { createBooking, listHelperBookings } from "../controllers/bookingController.js";
+import {
+  cancelBooking,
+  createBooking,
+  listHelperBookings
+} from "../controllers/bookingController.js";
 
 const router = Router();
 
@@ -8,5 +13,8 @@ router.get("/", listHelperBookings);
 
 // Story 39: Create a future helper booking.
 router.post("/", createBooking);
+
+// Story 43: Cancel a booking.
+router.patch("/:id/cancel", cancelBooking);
 
 export default router;
