@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
 import { acceptHelpRequest, fetchRequestStatus } from '../lib/helpRequests';
+import {
+  requestBrowserNotificationPermission,
+  showCancellationBrowserNotification
+} from '../lib/browserNotifications';
 import './RequestHelp.css';
 
 // No login yet: the helper's user id comes from config until auth exists.
@@ -14,6 +18,8 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Pending');
+  const [notificationMessage, setNotificationMessage] = useState('');
+  const notificationSentRef = useRef(false);
 
   // Story 9 (#299): Check whether an accepted request was cancelled.
   useEffect(() => {
@@ -29,6 +35,12 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
       if (result.request.status === 'Cancelled') {
         setStatus('Cancelled');
         setMessage('');
+
+        if (!notificationSentRef.current) {
+          notificationSentRef.current = true;
+
+          showCancellationBrowserNotification(request);
+        }
       }
     }
 
@@ -92,6 +104,27 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
         >
           {accepted ? 'Accepted' : busy ? 'Accepting…' : 'Accept Request'}
         </button>
+        <button
+          type="button"
+          className="btn btn--secondary"
+          onClick={async () => {
+            const result = await requestBrowserNotificationPermission();
+
+            setNotificationMessage(
+              result.ok
+                ? 'Browser notifications enabled.'
+                : result.error
+            );
+          }}
+        >
+          Enable Browser Notifications
+        </button>
+
+        {notificationMessage && (
+          <div className="notice" role="status">
+            {notificationMessage}
+          </div>
+        )}
         {message && (
           <div className="notice notice--success" role="status">
             {message}
