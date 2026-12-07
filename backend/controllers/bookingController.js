@@ -299,7 +299,7 @@ export async function listHelperBookings(req, res) {
         time: booking.time,
         meetingPlace: booking.meetingPlace,
         description: booking.description || "",
-        status: booking.status || "Booked"
+        status: booking.assignmentStatus || "Assigned"
       }))
     });
 
