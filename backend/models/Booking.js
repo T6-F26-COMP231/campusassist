@@ -73,7 +73,7 @@ const bookingSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ["Booked", "Active", "Cancelled"],
-      default: "Active"
+      default: "Booked"
     },
 
     // Story 43: When the booking was cancelled.

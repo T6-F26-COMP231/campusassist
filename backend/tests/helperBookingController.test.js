@@ -141,3 +141,78 @@ test("Story 41 handles database errors", async () => {
     console.error = originalConsoleError;
   }
 });
+
+test("Story 41 excludes cancelled bookings from the helper's list", async () => {
+  const originalHelperFind = Helper.findById;
+  const originalBookingFind = Booking.find;
+
+  const sampleBookings = [
+    {
+      _id: "booking1",
+      helperId: HELPER_ID,
+      date: "2026-12-15",
+      time: "09:30",
+      meetingPlace: "A Block Entrance",
+      status: "Active"
+    },
+    {
+      _id: "booking2",
+      helperId: HELPER_ID,
+      date: "2026-12-16",
+      time: "10:00",
+      meetingPlace: "B Block Entrance",
+      status: "Cancelled"
+    }
+  ];
+
+  try {
+    Helper.findById = async () => ({
+      _id: HELPER_ID,
+      name: "Test Helper"
+    });
+
+    Booking.find = (filter) => {
+      assert.equal(filter.helperId, HELPER_ID);
+      assert.deepEqual(filter.status, { $ne: "Cancelled" });
+
+      const matching = sampleBookings.filter(
+        (booking) =>
+          booking.helperId === filter.helperId &&
+          booking.status !== filter.status.$ne
+      );
+
+      return {
+        sort(order) {
+          assert.deepEqual(order, { date: 1, time: 1 });
+          return this;
+        },
+        async lean() {
+          return matching;
+        }
+      };
+    };
+
+    const res = mockResponse();
+
+    await getHelperBookings(
+      { params: { helperId: HELPER_ID } },
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.count, 1);
+
+    assert.equal(res.body.bookings[0].id, "booking1");
+    assert.equal(res.body.bookings[0].status, "Active");
+
+    assert.equal(
+      res.body.bookings.some((booking) => booking.id === "booking2"),
+      false
+    );
+
+  } finally {
+    Helper.findById = originalHelperFind;
+    Booking.find = originalBookingFind;
+  }
+});
