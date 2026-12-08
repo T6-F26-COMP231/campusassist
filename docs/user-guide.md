@@ -421,6 +421,34 @@ When the request is saved, the button says **Accepted**, **Status** shows **Acce
 
 Choose **Back to open requests** to return to the list. That request no longer appears there.
 
+### Update your status
+
+After accepting a request, the helper keeps the Campus User informed by saying where they are. **On the way** and **Arrived** appear below **Accepted**.
+
+1. Choose **On the way** when you set off. While it is saving, the button says **Updating...**.
+2. When the status is saved, **Status** shows **On the Way** and the page says "Status is On the Way."
+3. Choose **Arrived** when you reach the person. **Status** shows **Arrived** and the page says "Status is Arrived."
+
+The Campus User sees each change on **My Help Request Status**. Once the status is **Arrived**, **On the way** and **Arrived** are no longer shown. They are also hidden when the request is **Completed** or **Cancelled**.
+
+#### If the status cannot be changed
+
+The page shows the reason and **Status** does not change:
+
+- **Arrived** before **On the way**: "Choose On the way before Arrived."
+- **On the way** twice: "Status is already On the Way."
+- **Arrived** twice: "Status is already Arrived."
+- A request that is not accepted yet: "Accept the request before updating the status."
+- A completed or cancelled request: "This request is closed, so the status cannot be updated."
+- The server cannot be reached: "Unable to connect to the server."
+
+#### Examples
+
+- **Set off.** After **Accepted**, choose **On the way**. **Status** shows **On the Way**, and the Campus User sees "Your helper is on the way."
+- **Arrive.** After **On the Way**, choose **Arrived**. **Status** shows **Arrived**, and the Campus User sees "Your helper has arrived."
+- **Skip a step.** Choose **Arrived** while **Status** is **Accepted**. The page says "Choose On the way before Arrived."
+- **Choose it twice.** Choose **On the way** when **Status** is already **On the Way**. The page says "Status is already On the Way."
+
 ### Mark a request complete
 
 When the person has been guided and no longer needs help, the helper closes the request so they can take another one. **Mark Complete** appears below **Accepted** once the request is accepted.
