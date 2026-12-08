@@ -3,6 +3,8 @@ import test from 'node:test';
 import {
   NO_HELPER_MESSAGE,
   acceptHelpRequest,
+  completeHelpRequest,
+  COMPLETED_MESSAGE,
   fetchRequestStatus,
   isFinalStatus,
   createHelpStore,
@@ -208,4 +210,34 @@ test('the user status check keeps the general message for a server error', async
     json: async () => ({ message: 'Unable to retrieve help request status' }),
   });
   assert.equal((await fetchRequestStatus('abc123')).error, 'Unable to load request status.');
+});
+test('complete sends the Completed status for the request id', async () => {
+  let call;
+  globalThis.fetch = async (url, options) => {
+    call = { url, method: options.method, body: JSON.parse(options.body) };
+    return { ok: true, json: async () => ({ request: { status: 'Completed' } }) };
+  };
+  const result = await completeHelpRequest('abc123');
+  assert.match(call.url, /\/api\/help-requests\/abc123\/status$/);
+  assert.equal(call.method, 'PATCH');
+  assert.deepEqual(call.body, { status: 'Completed' });
+  assert.deepEqual(result, { ok: true, message: COMPLETED_MESSAGE, request: { status: 'Completed' } });
+});
+
+test('complete shows the server message as a sentence when the request cannot be completed', async () => {
+  globalThis.fetch = async () => ({
+    ok: false,
+    json: async () => ({ message: 'Request not found or status transition unavailable' }),
+  });
+  const result = await completeHelpRequest('abc123');
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'Request not found or status transition unavailable.');
+});
+
+test('complete reports an unreachable server', async () => {
+  globalThis.fetch = async () => {
+    throw new Error('offline');
+  };
+  const result = await completeHelpRequest('abc123');
+  assert.deepEqual(result, { ok: false, error: 'Could not reach the server. Please try again.' });
 });

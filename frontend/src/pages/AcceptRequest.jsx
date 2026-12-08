@@ -1,8 +1,18 @@
+
 import { useEffect, useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
-import { acceptHelpRequest, fetchRequestStatus } from '../lib/helpRequests';
+import {
+  ARRIVED_STATUS,
+  ON_THE_WAY_STATUS,
+  updateHelperStatus
+} from '../lib/helperStatus';
+import {
+  acceptHelpRequest,
+  completeHelpRequest,
+  fetchRequestStatus
+} from '../lib/helpRequests';
 import {
   requestBrowserNotificationPermission,
   showCancellationBrowserNotification
@@ -12,16 +22,26 @@ import './RequestHelp.css';
 // No login yet: the helper's user id comes from config until auth exists.
 const HELPER_ID = import.meta.env.VITE_HELPER_ID;
 
-export default function AcceptRequest({ request, onBack, onDirections }) {
+// Story 22: After accepting, the helper can mark the request complete.
+export default function AcceptRequest({
+  request,
+  onBack,
+  onDirections,
+  onComplete = completeHelpRequest
+}) {
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Pending');
+
   const [notificationMessage, setNotificationMessage] = useState('');
   const notificationSentRef = useRef(false);
 
-  // Story 9 (#299): Check whether an accepted request was cancelled.
+  const [completing, setCompleting] = useState(false);
+  const [completed, setCompleted] = useState(false);
+
+  // Story 9: Check whether the accepted request was cancelled.
   useEffect(() => {
     if (!accepted || !request?.id) return undefined;
 
@@ -38,9 +58,13 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
 
         if (!notificationSentRef.current) {
           notificationSentRef.current = true;
-
           showCancellationBrowserNotification(request);
         }
+      }
+
+      if (result.request.status === 'Completed') {
+        setStatus('Completed');
+        setCompleted(true);
       }
     }
 
@@ -55,55 +79,126 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
   }, [accepted, request?.id]);
 
   const handleAccept = async () => {
-    if (!request.id) return;
+    if (!request?.id || busy || accepted) return;
+
     setBusy(true);
     setError('');
     setMessage('');
-    const result = await acceptHelpRequest(request.id, HELPER_ID);
-    setBusy(false);
-    if (result.ok) {
-      setAccepted(true);
-      setMessage(result.message);
-      setStatus(result.request?.status || 'Accepted');
-    } else {
+
+    try {
+      const result = await acceptHelpRequest(request.id, HELPER_ID);
+
+      if (result.ok) {
+        setAccepted(true);
+        setMessage(result.message);
+        setStatus(result.request?.status || 'Accepted');
+      } else {
+        setError(result.error);
+      }
+    } catch {
+      setError('Unable to accept the request.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Story 20: Update the displayed helper status.
+  function chooseStatus(next) {
+    const result = updateHelperStatus(status, next);
+
+    if (!result.ok) {
       setError(result.error);
+      setMessage('');
+      return;
+    }
+
+    setStatus(result.status);
+    setMessage(result.message);
+    setError('');
+  }
+
+  // Story 22: Complete the assigned request.
+  const handleComplete = async () => {
+    if (
+      !request?.id ||
+      !accepted ||
+      completing ||
+      completed ||
+      status === 'Cancelled'
+    ) {
+      return;
+    }
+
+    setCompleting(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const result = await onComplete(request.id);
+
+      if (result.ok) {
+        setCompleted(true);
+        setStatus(result.request?.status || 'Completed');
+        setMessage(result.message || 'Help request completed successfully.');
+      } else {
+        setError(result.error || 'Unable to complete the request.');
+      }
+    } catch {
+      setError('Unable to complete the request.');
+    } finally {
+      setCompleting(false);
     }
   };
 
   return (
     <div className="screen">
       <AppHeader subtitle="Accept a request" onBack={onBack} />
+
       <main className="content">
         <h2 className="page-title">Accept this request</h2>
+
         <dl className="request-details">
           <div>
             <dt>Location</dt>
             <dd>{request.location}</dd>
           </div>
+
           <div>
             <dt>Needs</dt>
             <dd>{request.need}</dd>
           </div>
+
           {request.description && (
             <div>
               <dt>Details</dt>
               <dd>{request.description}</dd>
             </div>
           )}
+
           <div>
             <dt>Status</dt>
             <dd>{status}</dd>
           </div>
         </dl>
+
         <FloorPlan location={request.location} />
+
         <button
           type="button"
           className="btn btn--primary"
           onClick={handleAccept}
-          disabled={accepted || busy || !request.id}
+          disabled={
+            accepted ||
+            busy ||
+            !request?.id ||
+            status === 'Cancelled' ||
+            status === 'Completed'
+          }
         >
-          {accepted ? 'Accepted' : busy ? 'Accepting…' : 'Accept Request'}
+          {accepted ? 'Accepted' : busy ? 'Accepting...' : 'Accept Request'}
         </button>
+
+        {/* Story 9: Enable browser notifications */}
         <button
           type="button"
           className="btn btn--secondary"
@@ -125,38 +220,108 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
             {notificationMessage}
           </div>
         )}
+
+        {/* Story 20: On the Way and Arrived buttons */}
+        {accepted &&
+          status !== 'Cancelled' &&
+          status !== 'Completed' &&
+          status !== ARRIVED_STATUS && (
+            <>
+              <button
+                type="button"
+                className="btn btn--secondary"
+                onClick={() => chooseStatus(ON_THE_WAY_STATUS)}
+              >
+                On the way
+              </button>
+
+              <button
+                type="button"
+                className="btn btn--secondary"
+                onClick={() => chooseStatus(ARRIVED_STATUS)}
+              >
+                Arrived
+              </button>
+            </>
+          )}
+
+        {/* Story 22: Mark Complete button */}
+        {accepted && (
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={handleComplete}
+            disabled={
+              completing ||
+              completed ||
+              status === 'Cancelled' ||
+              status === 'Completed'
+            }
+          >
+            {completed
+              ? 'Completed'
+              : completing
+                ? 'Completing...'
+                : 'Mark Complete'}
+          </button>
+        )}
+
         {message && (
           <div className="notice notice--success" role="status">
             {message}
           </div>
         )}
+
+        {/* Story 9: Cancellation warning */}
         {status === 'Cancelled' && (
           <div className="notice notice--error" role="alert">
             This help request has been cancelled by the Campus User.
             You no longer need to go to the location.
           </div>
         )}
+
+        {/* Story 22: Completion confirmation */}
+        {status === 'Completed' && (
+          <div className="notice notice--success" role="status">
+            This help request is completed.
+          </div>
+        )}
+
         <button
           type="button"
           className="btn btn--secondary"
           onClick={onDirections}
-          disabled={status === 'Cancelled'}
+          disabled={
+            status === 'Cancelled' ||
+            status === 'Completed'
+          }
         >
           Directions to this user
         </button>
-        {request.id && <UserMessages requestId={request.id} />}
+
+        {/* Story 11: Messages from the Campus User */}
+        {request.id && (
+          <UserMessages requestId={request.id} />
+        )}
+
         {!request.id && (
           <div className="notice notice--error" role="alert">
             No request selected.
           </div>
         )}
+
         {error && (
           <div className="notice notice--error" role="alert">
             {error}
           </div>
         )}
+
         {(accepted || error) && (
-          <button type="button" className="btn btn--secondary" onClick={onBack}>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            onClick={onBack}
+          >
             Back to open requests
           </button>
         )}
