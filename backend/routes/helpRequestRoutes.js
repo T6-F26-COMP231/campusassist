@@ -17,6 +17,7 @@ import {
 } from "../controllers/messageController.js";
 
 import { cancelHelpRequest } from "../controllers/helpRequestCancelController.js";
+import { completeHelpRequest } from "../controllers/helpRequestCompleteController.js";
 
 const router = Router();
 
@@ -31,6 +32,9 @@ router.patch("/:id/accept", acceptHelpRequest);
 
 // Story 9 (#298): Cancel a help request.
 router.patch("/:id/cancel", cancelHelpRequest);
+
+// Story 22 (#320): Complete an assigned help request.
+router.patch("/:id/complete", completeHelpRequest);
 
 // Story 10: Retrieve request status
 router.get("/:id/status", getHelpRequestStatus);
