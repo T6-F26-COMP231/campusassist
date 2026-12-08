@@ -16,8 +16,8 @@ const timeOf = (message) => {
 };
 
 // GET /api/help-requests/:id/messages. The server sends every message of the request, oldest first,
-// as { id, requestId, senderRole, senderId, text, sentAt }. The status page lists the messages the
-// Campus User wrote, in the { id, text, sentAt } shape the page already uses.
+// as { id, requestId, senderRole, senderId, text, sentAt }. The status page lists the Campus User's
+// messages and the helper's messages, in the { id, senderRole, text, sentAt } shape the page uses.
 export async function fetchMessages(requestId, fetchImpl = globalThis.fetch) {
   if (!requestId) return { ok: false, error: LOAD_FAILED_MESSAGE };
 
@@ -35,12 +35,13 @@ export async function fetchMessages(requestId, fetchImpl = globalThis.fetch) {
       .filter(
         (message) =>
           message &&
-          message.senderRole === 'campus-user' &&
+          (message.senderRole === 'campus-user' || message.senderRole === 'helper') &&
           typeof message.text === 'string' &&
           message.text.trim() !== ''
       )
       .map((message) => ({
         id: String(message.id),
+        senderRole: message.senderRole,
         text: message.text,
         sentAt: isoOf(message.sentAt),
       }));

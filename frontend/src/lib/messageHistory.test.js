@@ -44,24 +44,28 @@ test('fetchMessages returns the Campus User messages as { id, text, sentAt }, ol
 
   assert.equal(result.ok, true);
   assert.deepEqual(result.messages, [
-    { id: 'm1', text: 'I am at A3-74.', sentAt: '2026-11-23T12:00:00.000Z' },
-    { id: 'm2', text: 'By the main door.', sentAt: '2026-11-23T12:01:00.000Z' },
+    { id: 'm1', senderRole: 'campus-user', text: 'I am at A3-74.', sentAt: '2026-11-23T12:00:00.000Z' },
+    { id: 'm2', senderRole: 'campus-user', text: 'By the main door.', sentAt: '2026-11-23T12:01:00.000Z' },
   ]);
 });
 
-test('fetchMessages leaves out messages that are not from the Campus User', async () => {
+test('fetchMessages keeps a helper message on the user status thread', async () => {
   const body = {
     success: true,
-    count: 2,
+    count: 3,
     messages: [
-      stored('m1', 'campus-user', 'Hello', '2026-11-23T12:00:00.000Z'),
-      stored('m2', 'helper', 'On my way', '2026-11-23T12:01:00.000Z'),
+      stored('m1', 'campus-user', 'I am at A3-74.', '2026-11-23T12:00:00.000Z'),
+      stored('m2', 'helper', 'I am at the main door.', '2026-11-23T12:01:00.000Z'),
+      stored('m3', 'admin', 'Ignore this.', '2026-11-23T12:02:00.000Z'),
     ],
   };
 
   const result = await fetchMessages('REQ1', reply(body));
 
-  assert.deepEqual(result.messages.map((message) => message.id), ['m1']);
+  assert.deepEqual(result.messages, [
+    { id: 'm1', senderRole: 'campus-user', text: 'I am at A3-74.', sentAt: '2026-11-23T12:00:00.000Z' },
+    { id: 'm2', senderRole: 'helper', text: 'I am at the main door.', sentAt: '2026-11-23T12:01:00.000Z' },
+  ]);
 });
 
 test('fetchMessages returns an empty list when nothing was sent yet', async () => {

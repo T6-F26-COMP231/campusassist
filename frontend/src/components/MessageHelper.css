@@ -28,6 +28,12 @@
 }
 .msg__bubble p { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
 .msg__bubble small { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--charcoal-soft); }
+.msg__bubble--helper {
+  align-self: flex-start;
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 12px 12px 12px 4px;
+}
 
 .msg textarea:disabled { background: #eceee7; color: #6b726b; cursor: not-allowed; }
 .msg__count { font-size: 0.85rem; color: var(--charcoal-soft); }
