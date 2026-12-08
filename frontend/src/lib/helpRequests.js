@@ -64,6 +64,29 @@ export async function acceptHelpRequest(requestId, helperId) {
   }
 }
 
+// Story 22: the helper marks an accepted request as complete, so it closes.
+export const COMPLETED_MESSAGE = 'Request marked as complete.';
+
+export async function completeHelpRequest(requestId) {
+  try {
+    const res = await fetch(`${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'Completed' }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        ok: false,
+        error: asSentence(data.message || 'Unable to mark this request complete.'),
+      };
+    }
+    return { ok: true, message: COMPLETED_MESSAGE, request: data.request };
+  } catch {
+    return { ok: false, error: 'Could not reach the server. Please try again.' };
+  }
+}
+
 // Story 17: load pending requests for one campus block (A, B or C).
 // Maps backend fields to what the screens use; `id` is the database _id.
 export async function fetchPendingRequests(block, helperId) {
