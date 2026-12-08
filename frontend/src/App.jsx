@@ -7,7 +7,6 @@ import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
-import GuestRequest from './pages/GuestRequest';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
