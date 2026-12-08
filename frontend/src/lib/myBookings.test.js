@@ -7,6 +7,7 @@ import {
   NO_BOOKINGS_MESSAGE,
   canCancel,
   cancelBooking,
+  isUpcomingBooking,
   orderedBookings,
   upcomingSummary,
 } from './myBookings.js';
@@ -41,6 +42,7 @@ test('Story 43 leaves a cancelled booking unchanged', () => {
 const entry = (id, date, time, extra = {}) => ({ id, meetingPlace: 'B Block entrance', date, time, ...extra });
 
 test('Story 42 lists upcoming bookings soonest first, then the cancelled ones', () => {
+  const now = new Date('2027-01-15T10:00:00');
   const list = [
     entry('c', '2027-01-16', '08:00'),
     entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS }),
@@ -48,8 +50,24 @@ test('Story 42 lists upcoming bookings soonest first, then the cancelled ones', 
     entry('a', '2027-01-15', '09:30'),
   ];
 
-  assert.deepEqual(orderedBookings(list).map((item) => item.id), ['a', 'b', 'c', 'x']);
+  assert.deepEqual(
+    orderedBookings(list, now).map((item) => item.id),
+    ['b', 'c', 'a', 'x'],
+  );
   assert.deepEqual(list.map((item) => item.id), ['c', 'x', 'b', 'a']);
+});
+
+test('Story 42 identifies only future, valid, non-cancelled bookings as upcoming', () => {
+  const now = new Date('2027-01-15T10:00:00');
+
+  assert.equal(isUpcomingBooking(entry('future', '2027-01-15', '10:00'), now), true);
+  assert.equal(isUpcomingBooking(entry('past', '2027-01-15', '09:59'), now), false);
+  assert.equal(
+    isUpcomingBooking(entry('cancelled', '2027-01-15', '12:00', { status: CANCELLED_STATUS }), now),
+    false,
+  );
+  assert.equal(isUpcomingBooking(entry('invalid', 'bad-date', '12:00'), now), false);
+  assert.equal(isUpcomingBooking({ meetingPlace: 'B Block entrance' }, now), false);
 });
 
 test('Story 42 gives an empty list for no bookings', () => {
@@ -58,15 +76,33 @@ test('Story 42 gives an empty list for no bookings', () => {
 });
 
 test('Story 42 counts only the upcoming bookings in the summary', () => {
-  assert.equal(upcomingSummary([]), '');
-  assert.equal(upcomingSummary([entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })]), '');
-  assert.equal(upcomingSummary([entry('a', '2027-01-15', '09:30')]), '1 upcoming booking, soonest first');
+  const now = new Date('2027-01-15T10:00:00');
+
+  assert.equal(upcomingSummary([], now), '');
+  assert.equal(upcomingSummary([entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })], now), '');
+  assert.equal(upcomingSummary([entry('a', '2027-01-15', '14:00')], now), '1 upcoming booking, soonest first');
   assert.equal(
-    upcomingSummary([entry('a', '2027-01-15', '09:30'), entry('b', '2027-01-16', '09:30'), entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })]),
+    upcomingSummary([entry('a', '2027-01-15', '14:00'), entry('b', '2027-01-16', '09:30'), entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })], now),
     '2 upcoming bookings, soonest first',
   );
+  assert.equal(upcomingSummary([entry('past', '2027-01-15', '09:30')], now), '');
 });
 
 test('Story 42 says when there are no bookings', () => {
   assert.equal(NO_BOOKINGS_MESSAGE, 'You have no bookings here yet.');
+});
+
+test('Story 42 places past bookings after upcoming bookings', () => {
+  const now = new Date('2026-12-08T12:00:00');
+
+  const list = [
+    entry('past', '2026-12-01', '09:00'),
+    entry('future2', '2027-01-16', '08:00'),
+    entry('future1', '2027-01-15', '09:30'),
+  ];
+
+  assert.deepEqual(
+    orderedBookings(list, now).map((b) => b.id),
+    ['future1', 'future2', 'past']
+  );
 });
