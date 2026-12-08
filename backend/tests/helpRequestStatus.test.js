@@ -263,7 +263,11 @@ test("Story 20 refuses inactive helpers", async () => {
   const originalUpdate = HelpRequest.findOneAndUpdate;
 
   try {
-    Helper.findById = async () => ({ _id: helperId, isActive: false });
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: false
+    });
+
     HelpRequest.findOneAndUpdate = async () => {
       assert.fail("Should not update a request for an inactive helper");
     };
@@ -286,5 +290,52 @@ test("Story 20 refuses inactive helpers", async () => {
   } finally {
     Helper.findById = originalFindHelper;
     HelpRequest.findOneAndUpdate = originalUpdate;
+  }
+});
+
+// Story 20 (#309): Verify the arrival update query and options.
+test("Story 20 arrival update uses the assigned helper and validators", async () => {
+  const originalUpdate = HelpRequest.findOneAndUpdate;
+  const originalFindHelper = Helper.findById;
+  let captured;
+
+  try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
+    HelpRequest.findOneAndUpdate = async (filter, update, options) => {
+      captured = { filter, update, options };
+
+      return {
+        _id: requestId,
+        helperId,
+        status: "Arrived"
+      };
+    };
+
+    const res = mockResponse();
+
+    await updateHelpRequestStatus(
+      {
+        params: { id: requestId },
+        body: { status: "Arrived", helperId }
+      },
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.request.status, "Arrived");
+    assert.equal(captured.filter._id, requestId);
+    assert.equal(captured.filter.status, "On the Way");
+    assert.equal(captured.filter.helperId, helperId);
+    assert.equal(captured.update.$set.status, "Arrived");
+    assert.equal(captured.options.runValidators, true);
+    assert.equal(captured.options.returnDocument, "after");
+  } finally {
+    HelpRequest.findOneAndUpdate = originalUpdate;
+    Helper.findById = originalFindHelper;
   }
 });
