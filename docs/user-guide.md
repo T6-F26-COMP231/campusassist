@@ -904,3 +904,25 @@ Choose **Back to Dashboard** to return to Home.
 ### If you choose the menu icon
 
 The menu icon at the top right does not open a menu yet. A message says "The menu is not yet available. Please use the buttons on Home to choose a feature." Choose a button on **Home** instead.
+
+## Request help as a guest
+
+Visitors can request in-person help without creating an account or signing in.
+
+1. On **Home**, choose **Request Help as a Guest**.
+2. Enter **Your Location**, such as "A Block, First Floor (A1)", so the volunteer knows where to meet you.
+3. Optionally, enter your destination or explain what you need in **Destination / Description**.
+4. Under **Select Assistance Type**, choose **Standard Guiding**, **Mobility Assistance**, or **Other**.
+5. Choose **Send Help Request**. The button shows **Sending...** while the request is being submitted.
+
+Your location is required. **Send Help Request** is disabled while the location is blank. The form says "A request without a location cannot be sent."
+
+After a successful submission, the page shows **Help Request Submitted Successfully** and confirms your location. A campus volunteer can now review your request.
+
+### Check your guest request status
+
+On the submission confirmation, choose **View Request Status**. This opens **My Help Request Status** for the request you just submitted, without requiring sign-in.
+
+A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
+
+If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfully.
