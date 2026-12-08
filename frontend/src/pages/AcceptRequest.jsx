@@ -4,7 +4,7 @@ import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
 import HelperMessageBox from '../components/HelperMessageBox';
-import { sendHelperMessage } from '../lib/helperMessages';
+import { isClosedRequest, sendHelperMessage } from '../lib/helperMessages';
 import {
   ARRIVED_STATUS,
   ON_THE_WAY_STATUS,
@@ -336,12 +336,8 @@ export default function AcceptRequest({
           <HelperMessageBox
             key={request.id}
             requestId={request.id}
-            disabled={
-              !accepted ||
-              completed ||
-              status === 'Cancelled' ||
-              status === 'Completed'
-            }
+            closed={completed || isClosedRequest(status)}
+            disabled={!accepted}
             onSend={handleSendHelperMessage}
           />
         )}

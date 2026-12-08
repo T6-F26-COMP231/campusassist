@@ -456,6 +456,14 @@ After completion:
 
 **Note:** A cancelled or already completed request cannot be completed again.
 
+### Message the Campus User
+
+Below the request, **Message the Campus User** lets the helper confirm where to meet. Enter text in **Your message** (up to 300 characters, with a count under the box) and choose **Send Message**. The page says "Message sent successfully." An empty message shows "Please enter a message."
+
+#### When the request is closed
+
+Once the request is **Completed** or **Cancelled**, the page says "This request is closed, so messages can no longer be sent." and **Your message** and **Send Message** cannot be used. If the request is closed while you are writing, choosing **Send Message** shows the same sentence and the box is locked. Your text stays in the box.
+
 ### See the user's location on the floor plan
 
 On **Accept this request**, below **Location**, **Needs**, **Details**, and **Status**, the page shows where the person is on the Progress Campus floor plan, so you can see the room before you set off.
