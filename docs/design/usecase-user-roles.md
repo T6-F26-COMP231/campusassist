@@ -41,6 +41,7 @@ flowchart LR
   guest --> listed([The request appears in the helpers' open list])
 
   staff --- colleague([Look up a colleague's office])
+colleague --> found([The colleague's office appears in the results])
   staff --- directory([Open the directory])
   staff --- barrier
 ```
