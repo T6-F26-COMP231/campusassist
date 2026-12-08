@@ -8,7 +8,8 @@ import {
 } from "../controllers/helpRequestController.js";
 
 import {
-  getHelpRequestStatus
+  getHelpRequestStatus,
+  updateHelpRequestStatus
 } from "../controllers/helpRequestStatusController.js";
 
 import {
@@ -38,6 +39,9 @@ router.patch("/:id/complete", completeHelpRequest);
 
 // Story 10: Retrieve request status
 router.get("/:id/status", getHelpRequestStatus);
+
+// Story 20 (#307): Update helper request status
+router.patch("/:id/status", updateHelpRequestStatus);
 
 // Story 11: Send and retrieve messages for a help request
 router.post("/:id/messages", sendHelpRequestMessage);
