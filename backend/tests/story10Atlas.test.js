@@ -3,9 +3,11 @@ import "dotenv/config";
 import assert from "node:assert/strict";
 import mongoose from "mongoose";
 import HelpRequest from "../models/HelpRequest.js";
+import Helper from "../models/Helper.js";
 import { updateHelpRequestStatus } from "../controllers/helpRequestStatusController.js";
 
 let testRequestId = null;
+let testHelperId = null;
 
 function mockResponse() {
   return {
@@ -36,7 +38,13 @@ async function main() {
 
   console.log("Connected to MongoDB Atlas");
 
-  const helperId = new mongoose.Types.ObjectId();
+  const helper = await Helper.create({
+    name: "Story 10 Test Helper",
+    email: `story10-helper-${new mongoose.Types.ObjectId()}@example.com`,
+    isActive: true
+  });
+  const helperId = helper._id;
+  testHelperId = helperId;
 
   // Create a test request already accepted by a helper
   const request = await HelpRequest.create({
@@ -57,7 +65,7 @@ async function main() {
   await updateHelpRequestStatus(
     {
       params: { id: String(testRequestId) },
-      body: { status: "On the Way" }
+      body: { status: "On the Way", helperId: String(helperId) }
     },
     onWayResponse
   );
@@ -69,13 +77,29 @@ async function main() {
 
   console.log("Status updated:", saved.status);
 
-  // Test On the Way -> Completed
+  // Test On the Way -> Arrived
+  const arrivedResponse = mockResponse();
+
+  await updateHelpRequestStatus(
+    {
+      params: { id: String(testRequestId) },
+      body: { status: "Arrived", helperId: String(helperId) }
+    },
+    arrivedResponse
+  );
+
+  assert.equal(arrivedResponse.statusCode, 200);
+
+  saved = await HelpRequest.findById(testRequestId);
+  assert.equal(saved.status, "Arrived");
+
+  // Test Arrived -> Completed
   const completedResponse = mockResponse();
 
   await updateHelpRequestStatus(
     {
       params: { id: String(testRequestId) },
-      body: { status: "Completed" }
+      body: { status: "Completed", helperId: String(helperId) }
     },
     completedResponse
   );
@@ -102,6 +126,10 @@ try {
       if (testRequestId) {
         await HelpRequest.deleteOne({ _id: testRequestId });
         console.log("Test record cleaned up");
+      }
+      if (testHelperId) {
+        await Helper.deleteOne({ _id: testHelperId });
+        console.log("Test helper account cleaned up");
       }
     } finally {
       await mongoose.disconnect();

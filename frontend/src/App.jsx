@@ -1,6 +1,7 @@
 
 import { useCallback, useState } from 'react';
 import RequestHelp from './pages/RequestHelp';
+import GuestRequest from './pages/GuestRequest';
 import AcceptRequest from './pages/AcceptRequest';
 import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
@@ -89,6 +90,24 @@ export default function App() {
         onSubmitted={(requestId) => {
           setSubmittedRequestId(requestId);
           saveRequestId(requestId);   // ← add this line
+          setPage('status');
+        }}
+      />
+    );
+  }
+
+  // Story 34 (#334): A guest request opens on My Help Request Status. No account is required.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
           setPage('status');
         }}
       />
@@ -250,6 +269,7 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+
   // Story 31: The Visitor home, with no account.
   if (page === 'visitor') {
     return (
@@ -259,6 +279,30 @@ export default function App() {
           getDirections: () => setPage('route'),
           facilities: () => setPage('facilities'),
         }}
+      />
+    );
+  }
+
+  // Story 34: A Visitor asks for help without an account.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
+          setPage('status');
+        }}
+      />
+    );
+  }
+
       />
     );
   }
@@ -300,7 +344,9 @@ export default function App() {
       actions={{
         requestHelp: () => setPage('help'),
         requestStatus: () => setPage('status'),
+        guest: () => setPage('guest'),
         bookHelper: () => setPage('book'),
+        guest: () => setPage('guest'),
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
