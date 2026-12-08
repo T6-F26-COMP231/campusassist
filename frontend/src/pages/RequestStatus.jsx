@@ -112,26 +112,32 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
     };
   }, [requestId, attempt]);
 
-  // Story 11: Load the saved messages, so they are still there after a reload. A message sent
-  // while this loads is kept. A failed load keeps those messages and shows its own message.
+  // Story 11 and Story 21: Load the saved messages, including the helper's, and check again
+  // with the status. A message sent while this loads is kept. A failed load keeps those
+  // messages and shows its own message.
   useEffect(() => {
     if (!requestId) return undefined;
     let active = true;
-    setMessagesError('');
 
-    fetchMessages(requestId).then((result) => {
-      if (!active) return;
-      const applied = applyLoadedMessages(result, latest.current.messages);
-      if (applied.error) {
-        setMessagesError(applied.error);
-        return;
-      }
-      setMessagesError('');
-      latest.current.onSendMessages?.(applied.messages);
-    });
+    const loadMessages = () => {
+      fetchMessages(requestId).then((result) => {
+        if (!active) return;
+        const applied = applyLoadedMessages(result, latest.current.messages);
+        if (applied.error) {
+          setMessagesError(applied.error);
+          return;
+        }
+        setMessagesError('');
+        latest.current.onSendMessages?.(applied.messages);
+      });
+    };
+
+    loadMessages();
+    const timer = setInterval(loadMessages, POLL_MS);
 
     return () => {
       active = false;
+      clearInterval(timer);
     };
   }, [requestId]);
 
