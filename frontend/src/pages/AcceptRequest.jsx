@@ -3,6 +3,11 @@ import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
 import {
+  ARRIVED_STATUS,
+  ON_THE_WAY_STATUS,
+  updateHelperStatus,
+} from '../lib/helperStatus';
+import {
   acceptHelpRequest,
   completeHelpRequest,
   fetchRequestStatus
@@ -65,6 +70,19 @@ export default function AcceptRequest({ request, onBack, onDirections, onComplet
     }
   };
 
+  // Story 20 (#306): On the way and Arrived on this screen. The saved request is not changed here.
+  function chooseStatus(next) {
+    const result = updateHelperStatus(status, next);
+    if (!result.ok) {
+      setError(result.error);
+      setMessage('');
+      return;
+    }
+    setStatus(result.status);
+    setMessage(result.message);
+    setError('');
+  }
+
   const handleComplete = async () => {
     if (!request.id || completing || completed) return;
     setCompleting(true);
@@ -115,6 +133,16 @@ export default function AcceptRequest({ request, onBack, onDirections, onComplet
         >
           {accepted ? 'Accepted' : busy ? 'Accepting…' : 'Accept Request'}
         </button>
+        {accepted && status !== 'Cancelled' && status !== 'Completed' && status !== ARRIVED_STATUS && (
+          <>
+            <button type="button" className="btn btn--secondary" onClick={() => chooseStatus(ON_THE_WAY_STATUS)}>
+              On the way
+            </button>
+            <button type="button" className="btn btn--secondary" onClick={() => chooseStatus(ARRIVED_STATUS)}>
+              Arrived
+            </button>
+          </>
+        )}
         {accepted && (
           <button
             type="button"
