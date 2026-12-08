@@ -35,7 +35,7 @@ export async function completeHelpRequest(req, res) {
         $set: { status: "Completed" }
       },
       {
-        new: true,
+        returnDocument: "after",
         runValidators: true
       }
     );

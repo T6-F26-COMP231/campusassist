@@ -212,23 +212,46 @@ test('the user status check keeps the general message for a server error', async
   });
   assert.equal((await fetchRequestStatus('abc123')).error, 'Unable to load request status.');
 });
-test('complete sends the Completed status and assigned helper ID', async () => {
+test('complete sends the assigned helper ID to the completion endpoint', async () => {
   let call;
   globalThis.fetch = async (url, options) => {
     call = { url, method: options.method, body: JSON.parse(options.body) };
-    return { ok: true, json: async () => ({ request: { status: 'Completed' } }) };
+    return {
+      ok: true,
+      json: async () => ({
+        success: true,
+        request: { status: 'Completed' },
+      }),
+    };
   };
   const result = await completeHelpRequest('abc123', 'helper1');
-  assert.match(call.url, /\/api\/help-requests\/abc123\/status$/);
+  assert.match(call.url, /\/api\/help-requests\/abc123\/complete$/);
   assert.equal(call.method, 'PATCH');
-  assert.deepEqual(call.body, { status: 'Completed', helperId: 'helper1' });
+  assert.deepEqual(call.body, { helperId: 'helper1' });
   assert.deepEqual(result, { ok: true, message: COMPLETED_MESSAGE, request: { status: 'Completed' } });
+});
+
+test('complete requires a request ID', async () => {
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    return { ok: true, json: async () => ({ success: true }) };
+  };
+
+  assert.deepEqual(await completeHelpRequest('', 'helper1'), {
+    ok: false,
+    error: 'No request selected.',
+  });
+  assert.equal(fetchCalled, false);
 });
 
 test('complete shows the server message as a sentence when the request cannot be completed', async () => {
   globalThis.fetch = async () => ({
     ok: false,
-    json: async () => ({ message: 'Request not found or status transition unavailable' }),
+    json: async () => ({
+      success: false,
+      message: 'Request not found or status transition unavailable'
+    }),
   });
   const result = await completeHelpRequest('abc123', 'helper1');
   assert.equal(result.ok, false);
