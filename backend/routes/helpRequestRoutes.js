@@ -16,6 +16,8 @@ import {
   getHelpRequestMessages
 } from "../controllers/messageController.js";
 
+import { cancelHelpRequest } from "../controllers/helpRequestCancelController.js";
+
 const router = Router();
 
 // Story 8: Submit help request
@@ -26,6 +28,9 @@ router.get("/pending", getPendingRequests);
 
 // Story 18: Accept request
 router.patch("/:id/accept", acceptHelpRequest);
+
+// Story 9 (#298): Cancel a help request.
+router.patch("/:id/cancel", cancelHelpRequest);
 
 // Story 10: Retrieve request status
 router.get("/:id/status", getHelpRequestStatus);

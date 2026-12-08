@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  SCHEDULE_NOT_CONNECTED_MESSAGE,
+  LOAD_FAILED_MESSAGE,
+  NO_HELPER_MESSAGE,
   loadHelperBookings,
   scheduleBookings,
   scheduleSummary,
@@ -48,9 +49,51 @@ test('the summary counts the bookings, and says nothing when there are none', ()
   assert.equal(scheduleSummary(2), '2 bookings are assigned to you, soonest first');
 });
 
-test('no bookings are made up before the backend is connected', async () => {
-  assert.deepEqual(await loadHelperBookings(), {
-    ok: false,
-    error: SCHEDULE_NOT_CONNECTED_MESSAGE,
-  });
+test('Story 41 loads the helper bookings from the backend', async () => {
+  const originalFetch = globalThis.fetch;
+  const helperId = '507f1f77bcf86cd799439011';
+  const bookings = [booking('a', '2027-01-15', '09:30', { description: 'First class' })];
+
+  try {
+    globalThis.fetch = async (url) => {
+      assert.equal(url, `http://localhost:5000/api/bookings?helperId=${helperId}`);
+      return {
+        ok: true,
+        json: async () => ({ success: true, bookings }),
+      };
+    };
+
+    assert.deepEqual(await loadHelperBookings(helperId), { ok: true, bookings });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('Story 41 does not call the server when no helper is selected', async () => {
+  let called = false;
+  globalThis.fetch = async () => {
+    called = true;
+    return { ok: true, json: async () => ({ success: true, bookings: [] }) };
+  };
+
+  assert.deepEqual(await loadHelperBookings(), { ok: false, error: NO_HELPER_MESSAGE });
+  assert.equal(called, false);
+});
+
+test('Story 41 shows the server message when the schedule cannot be loaded', async () => {
+  const originalFetch = globalThis.fetch;
+
+  try {
+    globalThis.fetch = async () => ({
+      ok: false,
+      json: async () => ({ success: false, message: LOAD_FAILED_MESSAGE }),
+    });
+
+    assert.deepEqual(await loadHelperBookings('507f1f77bcf86cd799439011'), {
+      ok: false,
+      error: LOAD_FAILED_MESSAGE,
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import MessageHelper from '../components/MessageHelper';
+import { cancelHelpRequest } from '../lib/cancelRequest';
 import { fetchRequestStatus, isFinalStatus } from '../lib/helpRequests';
 import { applyLoadedMessages, fetchMessages } from '../lib/messageHistory';
 import { addChange, describeChange, detectStatusChange, newestFirst } from '../lib/statusChanges';
@@ -38,9 +39,11 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
   const [changes, setChanges] = useState([]);
   const [notice, setNotice] = useState(null);
   const [messagesError, setMessagesError] = useState('');
+  const [cancelError, setCancelError] = useState('');
   const lastStatus = useRef(null);
   const refreshNow = useRef(() => {});
   const latest = useRef({ messages, onSendMessages });
+  const keptCancellation = useRef(false);
 
   // The newest message list and setter, for the load below.
   useEffect(() => {
@@ -55,6 +58,7 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
 
     // A new request starts with no changes.
     lastStatus.current = null;
+    keptCancellation.current = false;
     setChanges([]);
     setNotice(null);
 
@@ -69,6 +73,11 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
       if (!active) return;
 
       if (result.ok) {
+        // A cancel on this screen stays until the saved request is cancelled too.
+        if (keptCancellation.current && result.request.status !== 'Cancelled') {
+          setLoading(false);
+          return;
+        }
         // The first status seen is the starting point. Later checks that find a different status
         // tell the user what changed and when.
         const change = detectStatusChange(lastStatus.current, result.request.status);
@@ -125,6 +134,24 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
       active = false;
     };
   }, [requestId]);
+
+  // Story 9 (#297): Cancel on this screen through the backend.
+  async function cancel() {
+    const result = await cancelHelpRequest(request);
+    if (!result.ok) {
+      setCancelError(result.error);
+      return;
+    }
+    keptCancellation.current = true;
+    const change = detectStatusChange(request.status, result.request.status);
+    if (change) {
+      setChanges((history) => addChange(history, change));
+      setNotice(change);
+    }
+    lastStatus.current = result.request.status;
+    setRequest(result.request);
+    setCancelError('');
+  }
 
   // A missing or unrecognized status is shown as unavailable, not as Pending.
   const currentStatus = request?.status;
@@ -281,6 +308,18 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
                   : 'Status information unavailable. Please check again shortly.'}
               </p>
             </section>
+
+            {!isFinalStatus(currentStatus) && (
+              <button type="button" className="btn btn--secondary" onClick={cancel}>
+                Cancel request
+              </button>
+            )}
+
+            {cancelError && (
+              <div className="notice notice--error" role="alert">
+                {cancelError}
+              </div>
+            )}
 
             {changes.length > 0 && (
               <section className="status-history" aria-labelledby="status-history-title">
