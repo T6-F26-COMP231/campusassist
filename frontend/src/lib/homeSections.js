@@ -17,6 +17,11 @@ export const HOME_SECTIONS = [
         hint: 'See how your request is going',
       },
       {
+        action: 'guest',
+        label: 'Request Help as a Guest',
+        hint: 'A volunteer guides you, with no account',
+      },
+      {
         action: 'bookHelper',
         label: 'Book a Helper',
         hint: 'Arrange help for a later date and time',

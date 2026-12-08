@@ -1,6 +1,7 @@
 
 import { useCallback, useState } from 'react';
 import RequestHelp from './pages/RequestHelp';
+import GuestRequest from './pages/GuestRequest';
 import AcceptRequest from './pages/AcceptRequest';
 import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
@@ -88,6 +89,24 @@ export default function App() {
         onSubmitted={(requestId) => {
           setSubmittedRequestId(requestId);
           saveRequestId(requestId);   // ← add this line
+          setPage('status');
+        }}
+      />
+    );
+  }
+
+  // Story 34 (#334): A guest request opens on My Help Request Status. No account is required.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
           setPage('status');
         }}
       />
@@ -286,6 +305,7 @@ export default function App() {
       actions={{
         requestHelp: () => setPage('help'),
         requestStatus: () => setPage('status'),
+        guest: () => setPage('guest'),
         bookHelper: () => setPage('book'),
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
