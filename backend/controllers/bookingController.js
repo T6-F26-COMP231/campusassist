@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Booking from "../models/Booking.js";
 import Helper from "../models/Helper.js";
 
@@ -180,6 +181,134 @@ export async function createBooking(req, res) {
     return res.status(500).json({
       success: false,
       message: "Unable to save helper booking."
+    });
+  }
+}
+
+
+ // Story 43: Cancel a booking and free its helper for that date and time.
+export async function cancelBooking(req, res) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid booking ID."
+      });
+    }
+
+    const now = currentCampusDateTime();
+
+    // Cancel only a booking that has not started.
+    // Clearing helperId releases the reserved time slot.
+    const booking = await Booking.findOneAndUpdate(
+      {
+        _id: id,
+        status: { $ne: "Cancelled" },
+        $or: [
+          { date: { $gt: now.date } },
+          { date: now.date, time: { $gt: now.time } }
+        ]
+      },
+      {
+        $set: {
+          status: "Cancelled",
+          cancelledAt: new Date(),
+          helperId: null
+        }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (booking) {
+      return res.status(200).json({
+        success: true,
+        message: "Booking cancelled successfully.",
+        booking
+      });
+    }
+
+    const existing = await Booking.findById(id)
+      .select("status")
+      .lean();
+
+    if (!existing) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found."
+      });
+    }
+
+    if (existing.status === "Cancelled") {
+      return res.status(409).json({
+        success: false,
+        message: "This booking is already cancelled."
+      });
+    }
+
+    return res.status(409).json({
+      success: false,
+      message: "This booking has already started and cannot be cancelled."
+    });
+
+  } catch (error) {
+    console.error("Error cancelling booking:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to cancel booking."
+    });
+  }
+}
+
+export const NO_HELPER_SELECTED_MESSAGE = "No helper account is selected.";
+export const LOAD_BOOKINGS_FAILED_MESSAGE = "Unable to load your bookings.";
+
+// Story 41: Retrieve bookings assigned to one helper.
+export async function listHelperBookings(req, res) {
+  try {
+    const helperId =
+      typeof req.query.helperId === "string"
+        ? req.query.helperId.trim()
+        : "";
+
+    if (!mongoose.isValidObjectId(helperId)) {
+      return res.status(400).json({
+        success: false,
+        message: NO_HELPER_SELECTED_MESSAGE
+      });
+    }
+
+    // Exclude cancelled bookings from the helper's schedule.
+    const bookings = await Booking.find({
+      helperId,
+      status: { $ne: "Cancelled" }
+    })
+      .sort({ date: 1, time: 1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      bookings: bookings.map((booking) => ({
+        id: String(booking._id),
+        date: booking.date,
+        time: booking.time,
+        meetingPlace: booking.meetingPlace,
+        description: booking.description || "",
+        status: booking.assignmentStatus || "Assigned"
+      }))
+    });
+
+  } catch (error) {
+    console.error("Error loading helper bookings:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: LOAD_BOOKINGS_FAILED_MESSAGE
     });
   }
 }
