@@ -697,6 +697,23 @@ A Campus User can check the progress of a submitted help request to see when hel
 
 If no helper has been assigned, **Assigned Helper** shows **Not assigned yet**. If no destination or description was entered, it shows **Not specified**.
 
+### Cancel a help request
+
+If you no longer need help, you can cancel an active help request.
+
+1. On **Home**, choose **My Help Request Status**.
+2. Check that the displayed request is the one you want to cancel.
+3. Choose **Cancel request**.
+
+After cancellation succeeds, **Current Status** shows **Cancelled**. The page says "Your request was cancelled." and "This request has been cancelled." Your request details remain visible, and the **Cancel request** button is removed.
+
+If a helper has already accepted your request, the helper receives an in-app cancellation notice.
+
+Completed and cancelled requests have no **Cancel request** button. A completed request cannot be cancelled.
+
+If cancellation fails, the page displays an error instead of changing the displayed status to Cancelled. The message may say "Unable to cancel help request." If the server cannot be reached, it says "Could not connect to the server. Please try again." Check the request status before trying again.
+
+
 ### What each status means
 
 - **Pending**: Your request has been received.
