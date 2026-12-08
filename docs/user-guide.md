@@ -12,6 +12,7 @@ This guide explains how to use CampusAssist.
 - **My Help Request Status**: "See how your request is going"
 - **Book a Helper**: "Arrange help for a later date and time"
 - **Request Help as a Guest**: "A volunteer guides you, with no account"
+- **My Bookings**: "Cancel a booking you no longer need"
 
 **Find your way**
 
@@ -118,6 +119,46 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - An empty meeting place shows "Enter a meeting place."
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
+
+
+## See your upcoming bookings
+
+A Campus User can see bookings made during this visit, so they know when and where a helper will meet them.
+
+1. On **Home**, under **Get help**, choose **My Bookings**.
+2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first".
+3. Each booking shows its **Meeting place**, **Date**, **Time**, and **Assigned helper**. The assigned helper shows the helper's name or "Not assigned yet". **Details** appears when provided.
+4. Upcoming bookings are listed soonest first.
+5. Cancelled bookings show **Status:** **Cancelled**, are not counted as upcoming, and appear after upcoming bookings.
+
+## Cancel a booking
+
+A Campus User can cancel a booking when help is no longer needed.
+
+1. On **Home**, under **Get help**, choose **My Bookings**.
+2. Find the booking you want to cancel.
+3. Choose **Cancel booking**.
+
+The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**. The cancelled booking no longer has a **Cancel booking** button.
+
+### If there are no bookings
+
+The page says "You have no bookings here yet."
+
+### If the booking is already cancelled
+
+The page shows "This booking is already cancelled." and the booking remains **Cancelled**.
+
+### Examples
+
+- **Two bookings.** A booking on `2027-01-16` at `08:00` and another on `2027-01-15` at `14:00` are listed with January 15 first.
+- **A helper is assigned.** The booking shows the assigned helper's name.
+- **No helper yet.** The booking shows **Assigned helper:** **Not assigned yet**.
+- **Cancel a booking.** A booking at `B Block entrance` can be cancelled using **Cancel booking**.
+- **Keep the other bookings.** Cancelling one booking does not change the others.
+- **A cancelled booking.** It shows **Status:** **Cancelled**, is not counted as upcoming, and appears after upcoming bookings.
+- **No bookings.** The page says "You have no bookings here yet."
+
 
 ## Filter accessible facilities
 
@@ -423,6 +464,33 @@ When the request is saved, the button says **Accepted**, **Status** shows **Acce
 
 Choose **Back to open requests** to return to the list. That request no longer appears there.
 
+### Mark a help request as completed
+
+After accepting a help request, an Authorized Helper can mark it as completed when assistance has finished.
+
+1. Open the accepted help request.
+2. Provide the requested assistance. Use **On the way** and **Arrived** to update the Campus User about your progress.
+3. Select **Mark Complete** when the assistance is finished.
+4. The request status changes to **Completed**, and a confirmation message appears.
+5. The **Mark Complete** button becomes disabled to prevent completing the same request twice.
+
+After completion:
+
+- The Campus User's request status page displays **Completed**.
+- The helper can no longer send messages for that request.
+- The completed request does not appear in the Open Requests list, which shows only pending requests.
+- The helper can return to Open Requests to accept another available request.
+
+**Note:** A cancelled or already completed request cannot be completed again.
+
+### Message the Campus User
+
+Below the request, **Message the Campus User** lets the helper confirm where to meet. Enter text in **Your message** (up to 300 characters, with a count under the box) and choose **Send Message**. The page says "Message sent successfully." An empty message shows "Please enter a message."
+
+#### When the request is closed
+
+Once the request is **Completed** or **Cancelled**, the page says "This request is closed, so messages can no longer be sent." and **Your message** and **Send Message** cannot be used. If the request is closed while you are writing, choosing **Send Message** shows the same sentence and the box is locked. Your text stays in the box.
+
 ### See the user's location on the floor plan
 
 On **Accept this request**, below **Location**, **Needs**, **Details**, and **Status**, the page shows where the person is on the Progress Campus floor plan, so you can see the room before you set off.
@@ -600,6 +668,39 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
+## Search and get directions without an account
+
+A Visitor can search for a place and get walking directions without creating an account. CampusAssist does not ask for a name, email, or password on these screens.
+
+### Search
+
+1. On **Home**, under **Find your way**, choose **Search Location**.
+2. In **Location name**, enter a place name, such as **Bookstore**.
+3. Choose **Search** or press **Enter**.
+4. The result shows **Bookstore** and **Second floor**.
+
+Search ignores capital letters and accepts part of a name. An empty search shows "Enter a location name to search." A name that matches nothing shows "No results were found."
+
+### Directions
+
+1. On **Home**, under **Find your way**, choose **Get Step-by-Step Directions**.
+2. **Get Directions** opens. Under **From**, choose where you are. Under **To**, choose where you are going.
+3. The walking steps appear. No account is required.
+
+### Messaging a helper
+
+**Message your helper** is on **My Help Request Status**. It is for a request that a helper has accepted.
+
+1. On **Home**, choose **My Help Request Status**.
+2. Before a helper accepts, the page says "You can message your helper once a helper accepts your request."
+3. **Message to your helper**, **Share my location**, and **Send message** cannot be used until then.
+
+### Examples
+
+- **Search without an account.** Choose **Search Location**, search for **Bookstore**, and read **Second floor**. No account is created.
+- **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
+- **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
+
 ## Search for a location by name
 
 A Campus User can search for a named place and see its location.
@@ -698,6 +799,23 @@ A Campus User can check the progress of a submitted help request to see when hel
 4. Read **Current Status** and the progress timeline.
 
 If no helper has been assigned, **Assigned Helper** shows **Not assigned yet**. If no destination or description was entered, it shows **Not specified**.
+
+### Cancel a help request
+
+If you no longer need help, you can cancel an active help request.
+
+1. On **Home**, choose **My Help Request Status**.
+2. Check that the displayed request is the one you want to cancel.
+3. Choose **Cancel request**.
+
+After cancellation succeeds, **Current Status** shows **Cancelled**. The page says "Your request was cancelled." and "This request has been cancelled." Your request details remain visible, and the **Cancel request** button is removed.
+
+If a helper has already accepted your request, the helper receives an in-app cancellation notice.
+
+Completed and cancelled requests have no **Cancel request** button. A completed request cannot be cancelled.
+
+If cancellation fails, the page displays an error instead of changing the displayed status to Cancelled. The message may say "Unable to cancel help request." If the server cannot be reached, it says "Could not connect to the server. Please try again." Check the request status before trying again.
+
 
 ### What each status means
 

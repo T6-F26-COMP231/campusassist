@@ -6,6 +6,7 @@ test('Home is one starting point for every feature, with the button names the gu
   assert.deepEqual(HOME_ITEMS.map((item) => item.label), [
     'Request In-Person Help',
     'My Help Request Status',
+    'Request Help as a Guest',
     'Book a Helper',
     'My Bookings',
     'Request Help as a Guest',
