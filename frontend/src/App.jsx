@@ -7,6 +7,7 @@ import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
+import EventSearch from './pages/EventSearch';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
@@ -268,6 +269,11 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+  // Story 32: Find the room for an event.
+  if (page === 'event') {
+    return <EventSearch onBack={goHome} />;
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -310,6 +316,7 @@ export default function App() {
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
+        searchEvent: () => setPage('event'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
         reportBarrier: () => setPage('barrier'),
