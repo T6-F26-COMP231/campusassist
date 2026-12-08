@@ -641,6 +641,39 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
+## Search and get directions without an account
+
+A Visitor can search for a place and get walking directions without creating an account. CampusAssist does not ask for a name, email, or password on these screens.
+
+### Search
+
+1. On **Home**, under **Find your way**, choose **Search Location**.
+2. In **Location name**, enter a place name, such as **Bookstore**.
+3. Choose **Search** or press **Enter**.
+4. The result shows **Bookstore** and **Second floor**.
+
+Search ignores capital letters and accepts part of a name. An empty search shows "Enter a location name to search." A name that matches nothing shows "No results were found."
+
+### Directions
+
+1. On **Home**, under **Find your way**, choose **Get Step-by-Step Directions**.
+2. **Get Directions** opens. Under **From**, choose where you are. Under **To**, choose where you are going.
+3. The walking steps appear. No account is required.
+
+### Messaging a helper
+
+**Message your helper** is on **My Help Request Status**. It is for a request that a helper has accepted.
+
+1. On **Home**, choose **My Help Request Status**.
+2. Before a helper accepts, the page says "You can message your helper once a helper accepts your request."
+3. **Message to your helper**, **Share my location**, and **Send message** cannot be used until then.
+
+### Examples
+
+- **Search without an account.** Choose **Search Location**, search for **Bookstore**, and read **Second floor**. No account is created.
+- **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
+- **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
+
 ## Search for a location by name
 
 A Campus User can search for a named place and see its location.
