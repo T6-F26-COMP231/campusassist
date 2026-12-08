@@ -67,12 +67,16 @@ export async function acceptHelpRequest(requestId, helperId) {
 // Story 22: the helper marks an accepted request as complete, so it closes.
 export const COMPLETED_MESSAGE = 'Request marked as complete.';
 
-export async function completeHelpRequest(requestId) {
+export async function completeHelpRequest(requestId, helperId) {
+  if (!helperId) {
+    return { ok: false, error: NO_HELPER_MESSAGE };
+  }
+
   try {
     const res = await fetch(`${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: 'Completed' }),
+      body: JSON.stringify({ status: 'Completed', helperId }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -141,5 +145,50 @@ export async function fetchRequestStatus(requestId) {
     return { ok: true, request: data.request };
   } catch {
     return { ok: false, error: 'Could not reach the server. Please try again.' };
+  }
+}
+
+// Story 20: Update the helper's request status through the backend.
+export async function updateHelpRequestStatus(requestId, status, helperId) {
+  if (!requestId) {
+    return { ok: false, error: 'No request selected.' };
+  }
+
+  if (!helperId) {
+    return { ok: false, error: NO_HELPER_MESSAGE };
+  }
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/status`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status, helperId })
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: asSentence(data.message || 'Unable to update request status.')
+      };
+    }
+
+    return {
+      ok: true,
+      status: data.request.status,
+      message: data.message,
+      request: data.request
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Unable to connect to the server.'
+    };
   }
 }

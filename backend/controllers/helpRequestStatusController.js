@@ -1,11 +1,12 @@
 
 import mongoose from "mongoose";
 import HelpRequest from "../models/HelpRequest.js";
+import Helper from "../models/Helper.js";
 
 export async function updateHelpRequestStatus(req, res) {
   try {
     const { id } = req.params;
-    const { status } = req.body || {};
+    const { status, helperId } = req.body || {};
 
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
@@ -14,9 +15,27 @@ export async function updateHelpRequestStatus(req, res) {
       });
     }
 
+    // Story 20 (#307): Validate the helper account.
+    if (!mongoose.isValidObjectId(helperId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid helper ID is required"
+      });
+    }
+
+    const helper = await Helper.findById(helperId);
+
+    if (!helper || helper.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "This helper account is inactive or unavailable."
+      });
+    }
+
     const previousStatus = {
       "On the Way": "Accepted",
-      "Completed": "On the Way"
+      "Arrived": "On the Way",
+      "Completed": "Arrived"
     };
 
     if (!Object.hasOwn(previousStatus, status)) {
@@ -30,7 +49,7 @@ export async function updateHelpRequestStatus(req, res) {
       {
         _id: id,
         status: previousStatus[status],
-        helperId: { $ne: null }
+        helperId
       },
       {
         $set: { status }

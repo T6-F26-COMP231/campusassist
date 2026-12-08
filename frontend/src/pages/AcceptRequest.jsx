@@ -13,7 +13,8 @@ import {
 import {
   acceptHelpRequest,
   completeHelpRequest,
-  fetchRequestStatus
+  fetchRequestStatus,
+  updateHelpRequestStatus
 } from '../lib/helpRequests';
 import {
   requestBrowserNotificationPermission,
@@ -42,6 +43,7 @@ export default function AcceptRequest({
 
   const [completing, setCompleting] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
 
   // Story 9: Check whether the accepted request was cancelled.
   useEffect(() => {
@@ -110,18 +112,34 @@ export default function AcceptRequest({
   };
 
   // Story 20: Update the displayed helper status.
-  function chooseStatus(next) {
-    const result = updateHelperStatus(status, next);
+  async function chooseStatus(next) {
+    const validation = updateHelperStatus(status, next);
 
-    if (!result.ok) {
-      setError(result.error);
+    if (!validation.ok) {
+      setError(validation.error);
       setMessage('');
       return;
     }
 
-    setStatus(result.status);
-    setMessage(result.message);
+    if (!request?.id || updatingStatus) return;
+
+    setUpdatingStatus(true);
     setError('');
+    setMessage('');
+
+    try {
+      const result = await updateHelpRequestStatus(request.id, next, HELPER_ID);
+
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+
+      setStatus(result.status || validation.status);
+      setMessage(validation.message);
+    } finally {
+      setUpdatingStatus(false);
+    }
   }
 
   // Story 22: Complete the assigned request.
@@ -141,7 +159,7 @@ export default function AcceptRequest({
     setMessage('');
 
     try {
-      const result = await onComplete(request.id);
+      const result = await onComplete(request.id, HELPER_ID);
 
       if (result.ok) {
         setCompleted(true);
@@ -238,16 +256,18 @@ export default function AcceptRequest({
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => chooseStatus(ON_THE_WAY_STATUS)}
+                disabled={updatingStatus}
               >
-                On the way
+                {updatingStatus ? 'Updating...' : 'On the way'}
               </button>
 
               <button
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => chooseStatus(ARRIVED_STATUS)}
+                disabled={updatingStatus}
               >
-                Arrived
+                {updatingStatus ? 'Updating...' : 'Arrived'}
               </button>
             </>
           )}
