@@ -93,15 +93,26 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
 
-## Cancel a booking
 
-A Campus User can cancel a booking so that a helper does not come when help is no longer needed. **My Bookings** lists the bookings made during this visit. Each one shows its **Meeting place**, **Date** and **Time**.
+## See your upcoming bookings
+
+A Campus User can see bookings made during this visit, so they know when and where a helper will meet them.
 
 1. On **Home**, under **Get help**, choose **My Bookings**.
-2. Find the booking you no longer need.
+2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first".
+3. Each booking shows its **Meeting place**, **Date**, **Time**, and **Assigned helper**. The assigned helper shows the helper's name or "Not assigned yet". **Details** appears when provided.
+4. Upcoming bookings are listed soonest first.
+5. Cancelled bookings show **Status:** **Cancelled**, are not counted as upcoming, and appear after upcoming bookings.
+
+## Cancel a booking
+
+A Campus User can cancel a booking when help is no longer needed.
+
+1. On **Home**, under **Get help**, choose **My Bookings**.
+2. Find the booking you want to cancel.
 3. Choose **Cancel booking**.
 
-The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**. A cancelled booking has no **Cancel booking** button, so it cannot be cancelled twice.
+The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**. The cancelled booking no longer has a **Cancel booking** button.
 
 ### If there are no bookings
 
@@ -109,13 +120,18 @@ The page says "You have no bookings here yet."
 
 ### If the booking is already cancelled
 
-The page shows "This booking is already cancelled." and the booking stays **Cancelled**.
+The page shows "This booking is already cancelled." and the booking remains **Cancelled**.
 
 ### Examples
 
-- **Cancel a booking.** A booking for `B Block entrance` is listed with **Cancel booking**. Choose **Cancel booking**. The page shows "This booking is cancelled." and the booking shows **Status:** **Cancelled**.
-- **Keep the other bookings.** With two bookings listed, cancel one. The other still shows **Cancel booking** and is not changed.
-- **No bookings.** Open **My Bookings** before booking a helper. The page says "You have no bookings here yet."
+- **Two bookings.** A booking on `2027-01-16` at `08:00` and another on `2027-01-15` at `14:00` are listed with January 15 first.
+- **A helper is assigned.** The booking shows the assigned helper's name.
+- **No helper yet.** The booking shows **Assigned helper:** **Not assigned yet**.
+- **Cancel a booking.** A booking at `B Block entrance` can be cancelled using **Cancel booking**.
+- **Keep the other bookings.** Cancelling one booking does not change the others.
+- **A cancelled booking.** It shows **Status:** **Cancelled**, is not counted as upcoming, and appears after upcoming bookings.
+- **No bookings.** The page says "You have no bookings here yet."
+
 
 ## Filter accessible facilities
 
