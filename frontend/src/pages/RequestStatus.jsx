@@ -329,7 +329,11 @@ export default function RequestStatus({ onBack, requestId, messages, onSendMessa
 
             {changes.length > 0 && (
               <section className="status-history" aria-labelledby="status-history-title">
-                <h3 id="status-history-title">Status changes</h3>
+                <h3 id="status-history-title">Status updates observed</h3>
+                <p className="status-history__note">
+                  Updates are recorded when this page checks the request.
+                  Intermediate statuses may not appear if changes happen between checks.
+                </p>
                 <ol>
                   {newestFirst(changes).map((change) => (
                     <li key={change.at + change.to}>

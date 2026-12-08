@@ -68,24 +68,42 @@ export async function acceptHelpRequest(requestId, helperId) {
 export const COMPLETED_MESSAGE = 'Request marked as complete.';
 
 export async function completeHelpRequest(requestId, helperId) {
+  if (!requestId) {
+    return { ok: false, error: 'No request selected.' };
+  }
+
   if (!helperId) {
     return { ok: false, error: NO_HELPER_MESSAGE };
   }
 
   try {
-    const res = await fetch(`${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/status`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: 'Completed', helperId }),
-    });
+    const res = await fetch(
+      `${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/complete`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ helperId })
+      }
+    );
+
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
+
+    if (!res.ok || !data.success) {
       return {
         ok: false,
-        error: asSentence(data.message || 'Unable to mark this request complete.'),
+        error: asSentence(
+          data.message || 'Unable to mark this request complete.'
+        )
       };
     }
-    return { ok: true, message: COMPLETED_MESSAGE, request: data.request };
+
+    return {
+      ok: true,
+      message: COMPLETED_MESSAGE,
+      request: data.request
+    };
   } catch {
     return { ok: false, error: 'Could not reach the server. Please try again.' };
   }

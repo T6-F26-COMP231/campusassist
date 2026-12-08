@@ -437,22 +437,24 @@ When the request is saved, the button says **Accepted**, **Status** shows **Acce
 
 Choose **Back to open requests** to return to the list. That request no longer appears there.
 
-### Mark a request complete
+### Mark a help request as completed
 
-When the person has been guided and no longer needs help, the helper closes the request so they can take another one. **Mark Complete** appears below **Accepted** once the request is accepted.
+After accepting a help request, an Authorized Helper can mark it as completed when assistance has finished.
 
-1. Choose **Mark Complete**. While it is saving, the button says **Completing…**.
-2. When the request is saved, the button says **Completed**, **Status** shows **Completed**, and the page says "Request marked as complete."
+1. Open the accepted help request.
+2. Provide the requested assistance. Use **On the way** and **Arrived** to update the Campus User about your progress.
+3. Select **Mark Complete** when the assistance is finished.
+4. The request status changes to **Completed**, and a confirmation message appears.
+5. The **Mark Complete** button becomes disabled to prevent completing the same request twice.
 
-If the request cannot be completed, the page shows the reason, such as "Request not found or status transition unavailable." The request is not closed, and **Mark Complete** can be chosen again. If the server cannot be reached, the page says "Could not reach the server. Please try again."
+After completion:
 
-A request can only be marked complete after the helper is **On the Way**. Choosing **Mark Complete** on a request that is only **Accepted** shows "Request not found or status transition unavailable."
+- The Campus User's request status page displays **Completed**.
+- The helper can no longer send messages for that request.
+- The completed request does not appear in the Open Requests list, which shows only pending requests.
+- The helper can return to Open Requests to accept another available request.
 
-#### Examples
-
-- **Close a request.** After **Accepted**, choose **Mark Complete**. The button says **Completed** and the page says "Request marked as complete."
-- **Try too early.** Choose **Mark Complete** on a request that is only **Accepted**. The page shows "Request not found or status transition unavailable." and **Status** stays **Accepted**.
-- **Lose the connection.** The page says "Could not reach the server. Please try again." Choose **Mark Complete** again.
+**Note:** A cancelled or already completed request cannot be completed again.
 
 ### See the user's location on the floor plan
 
