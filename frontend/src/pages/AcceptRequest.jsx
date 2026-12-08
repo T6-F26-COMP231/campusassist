@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
+import HelperMessageBox from '../components/HelperMessageBox';
+import { sendHelperMessage } from '../lib/helperMessages';
 import { acceptHelpRequest, fetchRequestStatus } from '../lib/helpRequests';
 import './RequestHelp.css';
 
@@ -41,6 +43,11 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
       clearInterval(timer);
     };
   }, [accepted, request?.id]);
+
+  // Story 21 (#313): Save a message from the assigned helper.
+  const handleSendHelperMessage = async (text, requestId) => {
+    return await sendHelperMessage(requestId, HELPER_ID, text);
+  };
 
   const handleAccept = async () => {
     if (!request.id) return;
@@ -112,6 +119,14 @@ export default function AcceptRequest({ request, onBack, onDirections }) {
           Directions to this user
         </button>
         {request.id && <UserMessages requestId={request.id} />}
+        {request.id && (
+          <HelperMessageBox
+            key={request.id}
+            requestId={request.id}
+            disabled={!accepted || status === 'Cancelled' || status === 'Completed'}
+            onSend={handleSendHelperMessage}
+          />
+        )}
         {!request.id && (
           <div className="notice notice--error" role="alert">
             No request selected.
