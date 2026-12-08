@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
+import HelperMessageBox from '../components/HelperMessageBox';
+import { sendHelperMessage } from '../lib/helperMessages';
 import {
   ARRIVED_STATUS,
   ON_THE_WAY_STATUS,
@@ -77,6 +79,11 @@ export default function AcceptRequest({
       clearInterval(timer);
     };
   }, [accepted, request?.id]);
+
+  // Story 21 (#313): Send a message from the assigned helper.
+  const handleSendHelperMessage = async (text, requestId) => {
+    return await sendHelperMessage(requestId, HELPER_ID, text);
+  };
 
   const handleAccept = async () => {
     if (!request?.id || busy || accepted) return;
@@ -198,7 +205,7 @@ export default function AcceptRequest({
           {accepted ? 'Accepted' : busy ? 'Accepting...' : 'Accept Request'}
         </button>
 
-        {/* Story 9: Enable browser notifications */}
+        {/* Story 9: Browser notifications */}
         <button
           type="button"
           className="btn btn--secondary"
@@ -299,9 +306,24 @@ export default function AcceptRequest({
           Directions to this user
         </button>
 
-        {/* Story 11: Messages from the Campus User */}
+        {/* Story 11: Campus User messages */}
         {request.id && (
           <UserMessages requestId={request.id} />
+        )}
+
+        {/* Story 21: Helper message box */}
+        {request.id && (
+          <HelperMessageBox
+            key={request.id}
+            requestId={request.id}
+            disabled={
+              !accepted ||
+              completed ||
+              status === 'Cancelled' ||
+              status === 'Completed'
+            }
+            onSend={handleSendHelperMessage}
+          />
         )}
 
         {!request.id && (
