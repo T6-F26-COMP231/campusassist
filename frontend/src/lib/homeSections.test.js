@@ -9,7 +9,6 @@ test('Home is one starting point for every feature, with the button names the gu
     'Request Help as a Guest',
     'Book a Helper',
     'My Bookings',
-    'Request Help as a Guest',
     'Get Step-by-Step Directions',
     'Search Location',
     'Find Accessible Facilities',

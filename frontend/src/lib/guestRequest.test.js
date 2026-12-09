@@ -55,8 +55,6 @@ test('a saved request gives back its id from the help request route', async (t) 
   assert.equal(call.body.userId, undefined);
 });
 
-});
-
 test('the server message is shown when the request is refused', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => ({ ok: false, json: async () => ({ success: false, message: 'Bad location' }) }));
   assert.deepEqual(await sendGuestRequest({ currentLocation: 'B101' }), { ok: false, error: 'Bad location' });
