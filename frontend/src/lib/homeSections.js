@@ -53,6 +53,11 @@ export const HOME_SECTIONS = [
         hint: "Find a faculty member's office",
       },
       {
+        action: 'offices',
+        label: 'Resource Offices',
+        hint: 'Find the Bookstore and other offices',
+      },
+      {
         action: 'searchEvent',
         label: 'Find an Event',
         hint: 'The room for an event you are attending',
