@@ -290,6 +290,26 @@ export default function App() {
     );
   }
 
+  // Story 34: A Visitor asks for help without an account.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
+          setPage('status');
+        }}
+      />
+    );
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
