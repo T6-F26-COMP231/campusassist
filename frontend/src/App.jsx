@@ -7,6 +7,7 @@ import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
+import EventSearch from './pages/EventSearch';
 import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
@@ -106,8 +107,10 @@ export default function App() {
           saveRequestId(requestId);
         }}
         onViewStatus={(requestId) => {
-          setSubmittedRequestId(requestId);
-          saveRequestId(requestId);
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
           setPage('status');
         }}
       />
@@ -269,6 +272,10 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+  // Story 32: Find the room for an event.
+  if (page === 'event') {
+    return <EventSearch onBack={goHome} />;
+  }
 
   // Story 31: The Visitor home, with no account.
   if (page === 'visitor') {
@@ -342,10 +349,10 @@ export default function App() {
         requestStatus: () => setPage('status'),
         guest: () => setPage('guest'),
         bookHelper: () => setPage('book'),
-        guest: () => setPage('guest'),
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
+        searchEvent: () => setPage('event'),
         visitor: () => setPage('visitor'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
