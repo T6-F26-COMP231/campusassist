@@ -21,6 +21,10 @@ This guide explains how to use CampusAssist.
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
+**Visiting campus**
+
+- **Visitor Home**: "Find a place without an account"
+
 **Report a problem**
 
 - **Report Barrier**: "A broken elevator or a blocked path, with its location"
@@ -668,6 +672,34 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
+
+## Visit campus as a Visitor
+
+A Visitor can find a place on campus without creating an account.
+
+1. On **Home**, under **Visiting campus**, choose **Visitor Home**.
+2. The page says "Welcome, Visitor" and "Find a place on campus. You do not need an account."
+3. In **Location name**, enter a place name, such as `Bookstore`, and choose **Search**.
+4. Each result shows the place name and its location.
+5. Under **What do you need?**, choose **Get Step-by-Step Directions** or **Find Accessible Facilities**. The back arrow returns to **Home**.
+
+Search ignores capital letters and accepts part of a name.
+
+### If the search is empty
+
+An empty search shows: "Enter a location name to search."
+
+### If no places match
+
+The page shows: "No results were found."
+
+### Examples
+
+- **Search for Bookstore.** The result shows **Bookstore** and **Second floor**. No sign-in is asked for.
+- **Get directions right away.** After the search, choose **Get Step-by-Step Directions**. **Get Directions** opens.
+- **Search for a name nobody has.** The page shows "No results were found."
+- **Leave the search empty.** The page shows "Enter a location name to search."
+
 ## Search and get directions without an account
 
 A Visitor can search for a place and get walking directions without creating an account. CampusAssist does not ask for a name, email, or password on these screens.
@@ -700,6 +732,7 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Search without an account.** Choose **Search Location**, search for **Bookstore**, and read **Second floor**. No account is created.
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
+
 
 ## Search for a location by name
 
@@ -931,3 +964,25 @@ Choose **Back to Dashboard** to return to Home.
 ### If you choose the menu icon
 
 The menu icon at the top right does not open a menu yet. A message says "The menu is not yet available. Please use the buttons on Home to choose a feature." Choose a button on **Home** instead.
+
+## Request help as a guest
+
+Visitors can request in-person help without creating an account or signing in.
+
+1. On **Home**, choose **Request Help as a Guest**.
+2. Enter **Your Location**, such as "A Block, First Floor (A1)", so the volunteer knows where to meet you.
+3. Optionally, enter your destination or explain what you need in **Destination / Description**.
+4. Under **Select Assistance Type**, choose **Standard Guiding**, **Mobility Assistance**, or **Other**.
+5. Choose **Send Help Request**. The button shows **Sending...** while the request is being submitted.
+
+Your location is required. **Send Help Request** is disabled while the location is blank. The form says "A request without a location cannot be sent."
+
+After a successful submission, the page shows **Help Request Submitted Successfully** and confirms your location. A campus volunteer can now review your request.
+
+### Check your guest request status
+
+On the submission confirmation, choose **View Request Status**. This opens **My Help Request Status** for the request you just submitted, without requiring sign-in.
+
+A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
+
+If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfully.

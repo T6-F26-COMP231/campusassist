@@ -8,6 +8,7 @@ import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
 import EventSearch from './pages/EventSearch';
+import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
@@ -106,8 +107,10 @@ export default function App() {
           saveRequestId(requestId);
         }}
         onViewStatus={(requestId) => {
-          setSubmittedRequestId(requestId);
-          saveRequestId(requestId);
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
           setPage('status');
         }}
       />
@@ -274,6 +277,19 @@ export default function App() {
     return <EventSearch onBack={goHome} />;
   }
 
+  // Story 31: The Visitor home, with no account.
+  if (page === 'visitor') {
+    return (
+      <VisitorHome
+        onBack={goHome}
+        actions={{
+          getDirections: () => setPage('route'),
+          facilities: () => setPage('facilities'),
+        }}
+      />
+    );
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -317,6 +333,7 @@ export default function App() {
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
         searchEvent: () => setPage('event'),
+        visitor: () => setPage('visitor'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
         reportBarrier: () => setPage('barrier'),
