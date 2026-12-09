@@ -10,6 +10,7 @@ import SearchLocation from './pages/SearchLocation';
 import DirectorySearch from './pages/DirectorySearch';
 import { STAFF_VIEW } from './lib/directory';
 import ResourceOffices from './pages/ResourceOffices';
+import AccessibleEntrances from './pages/AccessibleEntrances';
 import EventSearch from './pages/EventSearch';
 import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
@@ -328,6 +329,11 @@ export default function App() {
     return <ResourceOffices onBack={goHome} />;
   }
 
+  // Story 33: Find an accessible entrance.
+  if (page === 'entrances') {
+    return <AccessibleEntrances onBack={goHome} />;
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -372,6 +378,7 @@ export default function App() {
         searchLocation: () => setPage('search'),
         directory: () => setPage('directory'),
         offices: () => setPage('offices'),
+        entrances: () => setPage('entrances'),
         colleague: () => setPage('colleague'),
         searchEvent: () => setPage('event'),
         visitor: () => setPage('visitor'),
