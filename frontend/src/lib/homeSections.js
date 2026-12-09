@@ -106,6 +106,11 @@ export const HOME_SECTIONS = [
         hint: 'See when and where to meet each user',
       },
       {
+        action: 'colleague',
+        label: 'Find a Colleague (Staff)',
+        hint: "Look up a colleague's office",
+      },
+      {
         action: 'admin',
         label: 'Administrator',
         hint: 'Review barrier reports',

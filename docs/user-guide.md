@@ -34,6 +34,7 @@ This guide explains how to use CampusAssist.
 
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
 - **My Schedule (Helper)**: "See when and where to meet each user"
+- **Find a Colleague (Staff)**: "Look up a colleague's office"
 - **Administrator**: "Review barrier reports"
 
 ### Examples
@@ -766,6 +767,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 - **Search in capitals.** `DANA` finds the same person as `dana`.
 - **Search for a name nobody has.** The page shows "No faculty members were found."
 - **Leave the name empty.** The page shows "Enter a faculty member's name to search."
+
+## Find a colleague's office
+
+A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+
+1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
+2. In **Colleague's name**, enter a name, such as `Mei`.
+3. Choose **Search**.
+4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+
+For now, the page shows:
+
+"The directory cannot be shown. Looking up a faculty office is not available yet."
+
+Choose **Try again** to load the directory again.
+
+### If the search is empty
+
+An empty search shows: "Enter a colleague's name to search."
+
+### If no colleagues match
+
+The page shows: "No colleagues were found." Check the spelling or try part of the name.
+
+### Examples
+
+- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
+- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
+- **Search for a name nobody has.** The page shows "No colleagues were found."
+- **Leave the name empty.** The page shows "Enter a colleague's name to search."
 
 ## Search for a location by name
 
