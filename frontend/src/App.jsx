@@ -303,10 +303,6 @@ export default function App() {
     );
   }
 
-      />
-    );
-  }
-
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
