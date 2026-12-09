@@ -1,3 +1,5 @@
+import { placeIdForLocation } from './routes.js';
+
 // Events a visitor can search by name. Each room is a Progress Campus room
 // the directions already know. The event search route can pass its own list.
 export const EVENTS = [
@@ -20,4 +22,21 @@ export function searchEvents(query, events = EVENTS) {
   }
 
   return { ok: true, query: name, results };
+}
+
+// Choosing an event room starts directions to that room on the walkable map.
+export function directionsForEventRoom(room) {
+  const place = typeof room === 'string' ? room.trim() : '';
+
+  if (!place) {
+    return { ok: false, error: 'This event has no room, so directions cannot start.' };
+  }
+
+  const placeId = placeIdForLocation(place);
+
+  if (!placeId) {
+    return { ok: false, error: 'That room is not on the map, so directions cannot start.' };
+  }
+
+  return { ok: true, room: place, placeId };
 }

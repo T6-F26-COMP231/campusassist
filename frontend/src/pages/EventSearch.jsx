@@ -1,16 +1,28 @@
 import { useState } from 'react';
 import AppHeader from '../components/AppHeader';
-import { searchEvents } from '../lib/events';
+import { directionsForEventRoom, searchEvents } from '../lib/events';
 import './RequestHelp.css';
 import './SearchLocation.css';
 
-export default function EventSearch({ onBack }) {
+export default function EventSearch({ onBack, onChooseRoom }) {
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState(null);
+  const [roomMessage, setRoomMessage] = useState('');
 
   const search = (event) => {
     event.preventDefault();
+    setRoomMessage('');
     setOutcome(searchEvents(query));
+  };
+
+  const chooseRoom = (room) => {
+    const result = directionsForEventRoom(room);
+    if (!result.ok) {
+      setRoomMessage(result.error);
+      return;
+    }
+    setRoomMessage('');
+    onChooseRoom?.(result.placeId);
   };
 
   const results = outcome?.ok ? outcome.results : [];
@@ -44,10 +56,23 @@ export default function EventSearch({ onBack }) {
                 <article className="search__place">
                   <h3>{item.name}</h3>
                   <p>Room: {item.room}</p>
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    onClick={() => chooseRoom(item.room)}
+                  >
+                    Choose {item.room}
+                  </button>
                 </article>
               </li>
             ))}
           </ul>
+        )}
+
+        {roomMessage && (
+          <p className="search__empty" role="status">
+            {roomMessage}
+          </p>
         )}
 
         {outcome && !outcome.ok && (

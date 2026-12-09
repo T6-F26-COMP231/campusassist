@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { searchEvents } from './events.js';
+import { directionsForEventRoom, searchEvents } from './events.js';
+import { placeIdForLocation } from './routes.js';
 
 test('searching an event name shows that event and its room', () => {
   const result = searchEvents('New Student Orientation');
@@ -49,4 +50,28 @@ test('a caller can search a list other than the page default', () => {
 
   assert.equal(result.ok, true);
   assert.equal(result.results[0].room, 'A3-74');
+});
+
+test('choosing an event room starts directions to that room', () => {
+  const orientation = directionsForEventRoom('A3-74');
+  const openHouse = directionsForEventRoom('Bookstore (B2-02)');
+
+  assert.equal(orientation.ok, true);
+  assert.equal(orientation.placeId, placeIdForLocation('A3-74'));
+  assert.equal(openHouse.ok, true);
+  assert.equal(openHouse.placeId, placeIdForLocation('Bookstore (B2-02)'));
+});
+
+test('a room that is not on the map does not start directions', () => {
+  const result = directionsForEventRoom('Room 999');
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'That room is not on the map, so directions cannot start.');
+});
+
+test('an event with no room does not start directions', () => {
+  const result = directionsForEventRoom('   ');
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'This event has no room, so directions cannot start.');
 });
