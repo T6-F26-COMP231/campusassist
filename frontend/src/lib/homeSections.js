@@ -31,11 +31,6 @@ export const HOME_SECTIONS = [
         label: 'My Bookings',
         hint: 'Cancel a booking you no longer need',
       },
-      {
-        action: 'guest',
-        label: 'Request Help as a Guest',
-        hint: 'A volunteer guides you, with no account',
-      },
     ],
   },
   {
@@ -99,6 +94,11 @@ export const HOME_SECTIONS = [
         action: 'helperSchedule',
         label: 'My Schedule (Helper)',
         hint: 'See when and where to meet each user',
+      },
+      {
+        action: 'colleague',
+        label: 'Find a Colleague',
+        hint: "Look up a colleague's office",
       },
       {
         action: 'admin',

@@ -7,6 +7,8 @@ import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
+import DirectorySearch from './pages/DirectorySearch';
+import { STAFF_VIEW, loadColleagueDirectory } from './lib/directory';
 import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
@@ -106,8 +108,10 @@ export default function App() {
           saveRequestId(requestId);
         }}
         onViewStatus={(requestId) => {
-          setSubmittedRequestId(requestId);
-          saveRequestId(requestId);
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
           setPage('status');
         }}
       />
@@ -269,6 +273,17 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+  // Story 36: Faculty Staff reuse the directory search for a colleague's office.
+  if (page === 'colleague') {
+    return (
+      <DirectorySearch
+        onBack={goHome}
+        view={STAFF_VIEW}
+        loadEntries={loadColleagueDirectory}
+      />
+    );
+  }
+
 
   // Story 31: The Visitor home, with no account.
   if (page === 'visitor') {
@@ -279,30 +294,6 @@ export default function App() {
           getDirections: () => setPage('route'),
           facilities: () => setPage('facilities'),
         }}
-      />
-    );
-  }
-
-  // Story 34: A Visitor asks for help without an account.
-  if (page === 'guest') {
-    return (
-      <GuestRequest
-        onBack={goHome}
-        onCreated={(requestId) => {
-          setSubmittedRequestId(requestId);
-          saveRequestId(requestId);
-        }}
-        onViewStatus={(requestId) => {
-          if (requestId) {
-            setSubmittedRequestId(requestId);
-            saveRequestId(requestId);
-          }
-          setPage('status');
-        }}
-      />
-    );
-  }
-
       />
     );
   }
@@ -346,7 +337,6 @@ export default function App() {
         requestStatus: () => setPage('status'),
         guest: () => setPage('guest'),
         bookHelper: () => setPage('book'),
-        guest: () => setPage('guest'),
         myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
@@ -356,6 +346,7 @@ export default function App() {
         reportBarrier: () => setPage('barrier'),
         openRequests: () => setPage('open'),
         helperSchedule: () => setPage('schedule'),
+        colleague: () => setPage('colleague'),
         admin: () => setPage('admin'),
       }}
     />
