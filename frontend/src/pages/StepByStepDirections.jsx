@@ -27,9 +27,21 @@ function saveChoice(value) {
   }
 }
 
-export default function StepByStepDirections({ onBack, initialTo = '' }) {
+function placeNameForId(id) {
+  for (const group of GROUPS) {
+    const place = group.places.find((item) => item.id === id);
+    if (place) return place.name;
+  }
+  return '';
+}
+
+function mappedPlaceId(id) {
+  return GROUPS.some((group) => group.places.some((place) => place.id === id)) ? id : '';
+}
+
+export default function StepByStepDirections({ onBack, destination = '', initialTo = '' }) {
   const [from, setFrom] = useState('');
-  const [to, setTo] = useState(() => GROUPS.some((group) => group.places.some((place) => place.id === initialTo)) ? initialTo : '');
+  const [to, setTo] = useState(() => mappedPlaceId(destination) || mappedPlaceId(initialTo));
   const [stepFree, setStepFree] = useState(savedChoice);
   const [result, setResult] = useState(null);
   const [showMap, setShowMap] = useState(false);
@@ -126,7 +138,9 @@ export default function StepByStepDirections({ onBack, initialTo = '' }) {
           </span>
         </div>
 
-        {!from || !to ? (
+        {to && !from ? (
+          <p className="route__intro">Choose where you are. Directions go to {placeNameForId(to)}.</p>
+        ) : !from || !to ? (
           <p className="route__intro">Choose where you are and where you are going.</p>
         ) : null}
 

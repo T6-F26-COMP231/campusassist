@@ -1,3 +1,5 @@
+import { placeIdForLocation } from './routes.js';
+
 // Story 32: a Visitor finds the room for an event they are attending.
 // An event is { id, name, room }. The list comes from the backend: GET /api/events.
 export const EVENTS_NOT_CONNECTED_MESSAGE =
@@ -53,4 +55,21 @@ export async function loadEvents(fetchImpl = globalThis.fetch) {
   } catch {
     return { ok: false, error: UNREACHABLE_MESSAGE };
   }
+}
+
+// Choosing an event room starts directions to that room on the walkable map.
+export function directionsForEventRoom(room) {
+  const place = typeof room === 'string' ? room.trim() : '';
+
+  if (!place) {
+    return { ok: false, error: 'This event has no room, so directions cannot start.' };
+  }
+
+  const placeId = placeIdForLocation(place);
+
+  if (!placeId) {
+    return { ok: false, error: 'That room is not on the map, so directions cannot start.' };
+  }
+
+  return { ok: true, room: place, placeId };
 }

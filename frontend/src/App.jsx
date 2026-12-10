@@ -81,12 +81,16 @@ export default function App() {
   // Story 43: Bookings saved during this visit, so My Bookings can cancel one.
   const [bookings, setBookings] = useState([]);
 
+  // Story 32: The event room chosen as the directions destination.
+  const [routeTo, setRouteTo] = useState('');
+
   const goHome = () => {
     setSelected(null);
+    setRouteTo('');
     setPage('home');
   };
 
-  const goStaff = () => setPage('staff');
+main
 
   // Story 8: Submit a help request.
   if (page === 'help') {
@@ -296,7 +300,7 @@ export default function App() {
 
   // Story 6 and 7: Campus directions.
   if (page === 'route') {
-    return <StepByStepDirections onBack={goHome} />;
+    return <StepByStepDirections onBack={goHome} destination={routeTo} />;
   }
   if (page?.startsWith('office-route:')) {
     return <StepByStepDirections initialTo={page.slice('office-route:'.length)} onBack={() => setPage('offices')} />;
@@ -309,7 +313,12 @@ export default function App() {
 
   // Story 32: Find the room for an event.
   if (page === 'event') {
-    return <EventSearch onBack={goHome} />;
+    return (
+      <EventSearch
+        onBack={goHome}
+        onChooseRoom={(placeId) => openDirections(placeId)}
+      />
+    );
   }
 
   // Story 31: The Visitor home, with no account.
@@ -318,7 +327,7 @@ export default function App() {
       <VisitorHome
         onBack={goHome}
         actions={{
-          getDirections: () => setPage('route'),
+          getDirections: () => openDirections(),
           facilities: () => setPage('facilities'),
         }}
       />
@@ -405,7 +414,7 @@ export default function App() {
         guest: () => setPage('guest'),
         bookHelper: () => setPage('book'),
         myBookings: () => setPage('bookings'),
-        getDirections: () => setPage('route'),
+        getDirections: () => openDirections(),
         searchLocation: () => setPage('search'),
         directory: () => setPage('directory'),
         offices: () => setPage('offices'),

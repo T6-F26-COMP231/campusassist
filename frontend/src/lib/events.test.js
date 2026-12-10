@@ -5,9 +5,11 @@ import {
   NAME_REQUIRED_MESSAGE,
   NO_MATCH_MESSAGE,
   UNREACHABLE_MESSAGE,
+  directionsForEventRoom,
   loadEvents,
   searchEvents,
 } from './events.js';
+import { placeIdForLocation } from './routes.js';
 
 const events = [
   { id: 'orientation', name: 'New Student Orientation', room: 'A3-74' },
@@ -100,4 +102,28 @@ test('a failed connection says the server could not be reached', async () => {
   });
 
   assert.deepEqual(result, { ok: false, error: UNREACHABLE_MESSAGE });
+});
+
+test('choosing an event room starts directions to that room', () => {
+  const orientation = directionsForEventRoom('A3-74');
+  const openHouse = directionsForEventRoom('Bookstore (B2-02)');
+
+  assert.equal(orientation.ok, true);
+  assert.equal(orientation.placeId, placeIdForLocation('A3-74'));
+  assert.equal(openHouse.ok, true);
+  assert.equal(openHouse.placeId, placeIdForLocation('Bookstore (B2-02)'));
+});
+
+test('a room that is not on the map does not start directions', () => {
+  const result = directionsForEventRoom('Room 999');
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'That room is not on the map, so directions cannot start.');
+});
+
+test('an event with no room does not start directions', () => {
+  const result = directionsForEventRoom('   ');
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'This event has no room, so directions cannot start.');
 });

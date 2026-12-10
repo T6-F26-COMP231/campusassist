@@ -18,6 +18,7 @@ This guide explains how to use CampusAssist.
 
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
+- **Find an Event**: "The room for an event you are attending"
 - **Faculty Directory**: "Find a faculty member's office"
 - **Resource Offices**: "Find the Bookstore and other offices"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
@@ -827,6 +828,7 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
 
+main
 ## Look up a faculty member's office
 
 A Campus User can look up a faculty member to find their office, so that they know where to find them for help. Looking up offices is not available yet, so no faculty members are listed.
@@ -1232,4 +1234,4 @@ On the submission confirmation, choose **View Request Status**. This opens **My 
 
 A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
 
-If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfull
+main

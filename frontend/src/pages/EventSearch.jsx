@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
-import { loadEvents, searchEvents } from '../lib/events';
+import { directionsForEventRoom, loadEvents, searchEvents } from '../lib/events';
 import './RequestHelp.css';
 import './SearchLocation.css';
 
 // Story 32: the Visitor finds the room for an event.
 // Story 32 (#351): the events come from the backend.
+// Choosing a room starts Get Directions with that room as the destination.
 // loadList resolves to { ok: true, events } or { ok: false, error }.
 // It must stay the same function between renders, or the events load again.
-export default function EventSearch({ onBack, loadList = loadEvents }) {
+export default function EventSearch({ onBack, onChooseRoom, loadList = loadEvents }) {
   const [load, setLoad] = useState({ loading: true, error: '', events: [], attempt: 0 });
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState(null);
+  const [roomMessage, setRoomMessage] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -36,7 +38,18 @@ export default function EventSearch({ onBack, loadList = loadEvents }) {
 
   const search = (event) => {
     event.preventDefault();
+    setRoomMessage('');
     setOutcome(searchEvents(query, load.events));
+  };
+
+  const chooseRoom = (room) => {
+    const result = directionsForEventRoom(room);
+    if (!result.ok) {
+      setRoomMessage(result.error);
+      return;
+    }
+    setRoomMessage('');
+    onChooseRoom?.(result.placeId);
   };
 
   const results = outcome?.ok ? outcome.results : [];
@@ -85,10 +98,23 @@ export default function EventSearch({ onBack, loadList = loadEvents }) {
                     <article className="search__place">
                       <h3>{item.name}</h3>
                       <p>Room: {item.room}</p>
+                      <button
+                        type="button"
+                        className="btn btn--secondary"
+                        onClick={() => chooseRoom(item.room)}
+                      >
+                        Choose {item.room}
+                      </button>
                     </article>
                   </li>
                 ))}
               </ul>
+            )}
+
+            {roomMessage && (
+              <p className="search__empty" role="status">
+                {roomMessage}
+              </p>
             )}
 
             {outcome && !outcome.ok && (
