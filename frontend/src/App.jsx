@@ -279,6 +279,9 @@ export default function App() {
   if (page === 'route') {
     return <StepByStepDirections onBack={goHome} destination={routeTo} />;
   }
+  if (page?.startsWith('office-route:')) {
+    return <StepByStepDirections initialTo={page.slice('office-route:'.length)} onBack={() => setPage('offices')} />;
+  }
 
   // Story 2: Search for campus locations.
   if (page === 'search') {
@@ -340,7 +343,7 @@ export default function App() {
 
   // Story 15: Find a campus resource office.
   if (page === 'offices') {
-    return <ResourceOffices onBack={goHome} />;
+    return <ResourceOffices onBack={goHome} onOpenLocation={(id) => setPage(`office-route:${id}`)} />;
   }
 
   // Story 33: Find an accessible entrance.
