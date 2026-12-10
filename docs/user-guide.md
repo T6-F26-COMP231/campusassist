@@ -136,6 +136,16 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
 
+### Return to Home
+
+After the booking is saved, choose **Back to home** to return to Home.
+
+### Examples
+
+- **Book future help.** Enter `B Block entrance`, choose a future date and time, and choose **Book helper**. When an available helper is assigned and saving succeeds, **Booking saved** shows the date, time, meeting place, and assigned helper.
+- **Choose a past time.** Submit a date and time in the past. The form shows "Choose a future date and time." No booking is saved. Choose a future date and time and try again.
+- **Leave the meeting place empty.** Choose **Book helper** without a meeting place. The form shows "Enter a meeting place." Enter the meeting place before trying again.
+
 ## See your upcoming bookings
 
 A Campus User can see bookings made during this visit, so they know when and where a helper will meet them.
