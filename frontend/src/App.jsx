@@ -18,6 +18,8 @@ import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
+import StaffHome from './pages/StaffHome';
+import { barrierReturn } from './lib/staffHome';
 import ReviewReports from './pages/ReviewReports';
 import AddHelper from './pages/AddHelper';
 import DeactivateHelper from './pages/DeactivateHelper';
@@ -74,6 +76,7 @@ export default function App() {
 
   // Story 10: Remember the submitted help request.
   const [submittedRequestId, setSubmittedRequestId] = useState(savedRequestId);
+  const [barrierFrom, setBarrierFrom] = useState('home');
 
   // Story 43: Bookings saved during this visit, so My Bookings can cancel one.
   const [bookings, setBookings] = useState([]);
@@ -87,10 +90,7 @@ export default function App() {
     setPage('home');
   };
 
-  const openDirections = (placeId = '') => {
-    setRouteTo(placeId);
-    setPage('route');
-  };
+main
 
   // Story 8: Submit a help request.
   if (page === 'help') {
@@ -262,11 +262,34 @@ export default function App() {
     );
   }
 
+  // Story 35: Faculty Staff start at Staff Home.
+  if (page === 'staff') {
+    return (
+      <StaffHome
+        onBack={goHome}
+        actions={{
+          directory: () => setPage('staff-directory'),
+          reportBarrier: () => {
+            setBarrierFrom('staff');
+            setPage('barrier');
+          },
+        }}
+      />
+    );
+  }
+
+  // Story 35: The colleague directory opens in one step from Staff Home.
+  if (page === 'staff-directory') {
+    return <DirectorySearch onBack={goStaff} view={STAFF_VIEW} />;
+  }
+
   // Story 12 and 38: Submit barrier reports.
   if (page === 'barrier') {
     return (
       <ReportBarrier
-        onBack={goHome}
+        onBack={() => setPage(barrierReturn(barrierFrom).page)}
+        onHome={() => setPage(barrierReturn(barrierFrom).page)}
+        backLabel={barrierReturn(barrierFrom).label}
         reportCount={barrierReports.length}
         onReported={(report) =>
           setBarrierReports((list) => [...list, report])
@@ -401,7 +424,11 @@ export default function App() {
         visitor: () => setPage('visitor'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
-        reportBarrier: () => setPage('barrier'),
+        reportBarrier: () => {
+          setBarrierFrom('home');
+          setPage('barrier');
+        },
+        staffHome: () => setPage('staff'),
         openRequests: () => setPage('open'),
         helperSchedule: () => setPage('schedule'),
         admin: () => setPage('admin'),

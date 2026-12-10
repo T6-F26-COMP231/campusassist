@@ -35,6 +35,7 @@ This guide explains how to use CampusAssist.
 
 **Volunteers and staff**
 
+- **Staff Home**: "Directory and classroom barrier reports"
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
 - **My Schedule (Helper)**: "See when and where to meet each user"
 - **Find a Colleague (Staff)**: "Look up a colleague's office"
@@ -210,6 +211,24 @@ The page shows:
 Change the selected facility types or **Where**, or choose **Clear filters** to show all facilities again.
 
 Locations come from the Progress Campus map and floor plan.
+
+## Open Staff Home
+
+A Faculty Staff member can open the directory or Report Barrier in one step from **Staff Home**.
+
+1. On **Home**, under **Volunteers and staff**, choose **Staff Home**.
+2. **Staff Home** says "Open the directory, or report a barrier near your classroom." It shows two buttons:
+   - **Directory**, "Look up a colleague's office". This is the main button. It opens **Find a Colleague** in one step. The back arrow returns to **Staff Home**.
+   - **Report Barrier**, "A barrier near your classroom". It opens **Report a Barrier** in one step. The back arrow returns to **Staff Home**.
+3. After a report is sent from **Staff Home**, **Report sent** shows **Back to Staff Home**. Choose it to return to **Staff Home**.
+
+The back arrow on **Staff Home** returns to **Home**. **Report Barrier** opened from **Home** still shows **Back to home** and returns to **Home**.
+
+### Examples
+
+- **Open the directory from Staff Home.** On **Staff Home**, choose **Directory**. **Find a Colleague** opens in one step.
+- **Open Report Barrier from Staff Home.** On **Staff Home**, choose **Report Barrier**. **Report a Barrier** opens in one step.
+- **Go back after a report.** Open **Report Barrier** from **Staff Home** and send a report. On **Report sent**, choose **Back to Staff Home**. **Staff Home** opens.
 
 ## Report a barrier
 
@@ -809,36 +828,7 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
 
-## Find an event and start directions
-
-A Visitor can search for an event by name, see its room, and open **Get Directions** with that room already set as the destination.
-
-1. On **Home**, under **Find your way**, choose **Find an Event**.
-2. In **Event name**, enter a name, such as `orientation`, and choose **Search**.
-3. Each result shows the event name and its **Room**.
-4. Choose **Choose A3-74** (or the room for that event). **Get Directions** opens and says **Directions go to A3-74**, with **To** set to that room.
-5. Under **From**, choose where you are. The walking steps arrive at the event room.
-
-**Get Step-by-Step Directions** opened from **Home** still starts with both **From** and **To** empty.
-
-### If the search is empty
-
-An empty search shows: "Enter an event name to search."
-
-### If no events match
-
-The page shows: "No events were found."
-
-### If the room is not on the map
-
-Choosing a room that is not on the walkable map shows: "That room is not on the map, so directions cannot start."
-
-### Examples
-
-- **Orientation to A3-74.** Search `orientation`, choose **Choose A3-74**, and see **Directions go to A3-74** with **To** set to A3-74.
-- **Room not on the map.** Choosing a room the map does not know shows "That room is not on the map, so directions cannot start."
-- **Directions from Home.** Open **Get Step-by-Step Directions** from **Home**. **From** and **To** are empty.
-
+main
 ## Look up a faculty member's office
 
 A Campus User can look up a faculty member to find their office, so that they know where to find them for help. Looking up offices is not available yet, so no faculty members are listed.
@@ -1244,4 +1234,4 @@ On the submission confirmation, choose **View Request Status**. This opens **My 
 
 A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
 
-If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfully.
+main
