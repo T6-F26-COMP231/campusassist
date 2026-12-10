@@ -1,15 +1,18 @@
-// Story 14: a Campus User looks up a faculty member's office.
-// An entry is { id, name, office, department }. The list comes from the backend.
+// Story 14 (#358/#359): Search faculty names and load office details from MongoDB.
+// An entry is { id, name, office, department }.
 export const DIRECTORY_NOT_CONNECTED_MESSAGE =
   'The directory cannot be shown. Looking up a faculty office is not available yet.';
 export const NAME_REQUIRED_MESSAGE = "Enter a faculty member's name to search.";
 export const NO_MATCH_MESSAGE = 'No faculty members were found.';
+export const UNREACHABLE_MESSAGE = 'Could not connect to the server. Please try again.';
 
-// Story 36: a Faculty Staff member looks up a colleague, so the screen says "colleague".
+const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
+
+// Story 36: a Faculty Staff member looks up a colleague.
 export const STAFF_NAME_REQUIRED_MESSAGE = "Enter a colleague's name to search.";
 export const STAFF_NO_MATCH_MESSAGE = 'No colleagues were found.';
 
-// The words each screen uses. The Campus User looks up a faculty member; Faculty Staff look up a colleague.
+// The words each screen uses.
 export const CAMPUS_VIEW = {
   subtitle: 'Faculty Directory',
   title: 'Faculty Directory',
@@ -32,26 +35,49 @@ export const STAFF_VIEW = {
   many: 'colleagues',
 };
 
-// The entries whose name contains the search text, ignoring case.
+// Search entries by partial name, ignoring case.
 export function searchDirectory(query, entries = [], view = CAMPUS_VIEW) {
   const name = typeof query === 'string' ? query.trim() : '';
 
   if (!name) return { ok: false, error: view.nameRequired };
 
   const needle = name.toLowerCase();
-  const results = entries.filter((entry) => entry?.name?.toLowerCase().includes(needle));
+  const results = entries.filter((entry) =>
+    typeof entry?.name === 'string' && entry.name.toLowerCase().includes(needle));
 
   if (results.length === 0) return { ok: false, error: view.noMatch, results: [] };
   return { ok: true, query: name, results };
 }
 
-// "2 faculty members found"
+// Displays the correct wording for Campus Users and Faculty Staff.
 export function resultsSummary(count, view = CAMPUS_VIEW) {
   if (count === 0) return '';
   return `${count} ${count === 1 ? view.one : view.many} found`;
 }
 
-// Stands in until there is a backend for the directory. It never makes up faculty members.
-export async function loadDirectory() {
-  return { ok: false, error: DIRECTORY_NOT_CONNECTED_MESSAGE };
+// Resolves to { ok: true, entries } or { ok: false, error }.
+export async function loadDirectory(fetchImpl = globalThis.fetch) {
+  try {
+    const response = await fetchImpl(`${API_BASE}/api/directory`);
+    if (response.status === 404) return { ok: false, error: DIRECTORY_NOT_CONNECTED_MESSAGE };
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !Array.isArray(data.entries)) {
+      return { ok: false, error: data.message || DIRECTORY_NOT_CONNECTED_MESSAGE };
+    }
+
+    const entries = data.entries
+      .filter((entry) => typeof entry?.name === 'string' && entry.name.trim() &&
+        typeof entry?.office === 'string' && entry.office.trim())
+      .map((entry) => ({
+        id: String(entry.id ?? entry._id ?? entry.name),
+        name: entry.name,
+        office: entry.office,
+        department: typeof entry.department === 'string' ? entry.department : '',
+      }));
+
+    return { ok: true, entries };
+  } catch {
+    return { ok: false, error: UNREACHABLE_MESSAGE };
+  }
 }

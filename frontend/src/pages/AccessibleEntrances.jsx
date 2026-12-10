@@ -17,6 +17,7 @@ import './AccessibleFacilities.css';
 // It must stay the same function between renders, or the entrances load again.
 export default function AccessibleEntrances({ onBack, loadList = loadEntrances }) {
   const [load, setLoad] = useState({ loading: true, error: '', entrances: [], attempt: 0 });
+  const visible = filterEntrances(load.entrances);
   const [building, setBuilding] = useState('');
 
   useEffect(() => {
@@ -63,7 +64,7 @@ export default function AccessibleEntrances({ onBack, loadList = loadEntrances }
               Try again
             </button>
           </>
-        ) : load.entrances.length === 0 ? (
+        ) : visible.length === 0  ? (
           <p className="search__empty" role="status">{NO_ENTRANCES_MESSAGE}</p>
         ) : (
           <>

@@ -826,14 +826,18 @@ Choosing a room that is not on the walkable map shows: "That room is not on the 
 
 ## Look up a faculty member's office
 
-A Campus User can look up a faculty member to find their office. Looking up offices is not available yet, so no faculty members are listed.
+A Campus User can look up a faculty member to find their office, so that they know where to find them for help. Looking up offices is not available yet, so no faculty members are listed.
 
-1. On **Home**, under **Find your way**, choose **Faculty Directory**.
-2. In **Faculty member's name**, enter a name, such as `Dana`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many faculty members were found, such as "2 faculty members found".
+1. On **Home**, under **Find your way**, choose **Faculty Directory**. **Faculty Directory** opens.
+2. When the directory has loaded, the page says "Enter a faculty member's name to find their office."
+3. In **Faculty member's name**, enter a name, such as `Dana`.
+4. Choose **Search** or press **Enter**.
+5. Each result shows the name, the **Office**, and the **Department** when it is known. The **Office** is where to find that person. The page says how many faculty members were found, such as "2 faculty members found".
+6. To look up someone else, change the name and choose **Search** again.
 
-Search ignores capital letters and accepts part of a name.
+Search ignores capital letters and extra spaces around the name, and accepts part of a name.
+
+While the directory loads, the page says "Loading the directory..."
 
 For now, the page shows:
 
@@ -851,6 +855,7 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ### Examples
 
+- **Find an office.** With `Dana` entered, Dana Reyes is found with **Office** `A3-74` and **Department** `Computer Science`. The page says "1 faculty member found".
 - **Search part of a name.** With `Dan` entered, a faculty member named Dana Reyes is found, and so is Daniel Okoye. The page says "2 faculty members found".
 - **Search in capitals.** `DANA` finds the same person as `dana`.
 - **Search for a name nobody has.** The page shows "No faculty members were found."
@@ -1186,6 +1191,7 @@ Choose **Back to Dashboard** to return to Home.
 - **Book a Helper**: opens **Book a Helper**.
 - **Get Step-by-Step Directions**: opens **Get Directions**.
 - **Search Location**: opens **Search Location**.
+- **Faculty Directory**: opens **Faculty Directory**.
 - **Find Accessible Facilities**: opens **Find Accessible Facilities**.
 - **Check Destination Accessibility**: opens **Check a Destination**.
 - **Report Barrier**: opens **Report a Barrier**.
