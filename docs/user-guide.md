@@ -34,6 +34,7 @@ This guide explains how to use CampusAssist.
 
 **Volunteers and staff**
 
+- **Staff Home**: "Directory and classroom barrier reports"
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
 - **My Schedule (Helper)**: "See when and where to meet each user"
 - **Find a Colleague (Staff)**: "Look up a colleague's office"
@@ -123,6 +124,7 @@ The form shows:
 "No helpers are available at the selected date and time. Please choose another time."
 
 The booking is not saved. Change the date or time, then choose **Book helper** again.
+
 ### After the booking is saved
 
 The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet" when no helper is assigned. **Details** appears when you entered it.
@@ -133,16 +135,30 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
 
-
 ## See your upcoming bookings
 
 A Campus User can see bookings made during this visit, so they know when and where a helper will meet them.
 
 1. On **Home**, under **Get help**, choose **My Bookings**.
-2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first".
-3. Each booking shows its **Meeting place**, **Date**, **Time**, and **Assigned helper**. The assigned helper shows the helper's name or "Not assigned yet". **Details** appears when provided.
+2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first". This line appears only when at least one booking is upcoming.
+3. Each booking is titled with its meeting place, which is where the helper will meet you. **Date** and **Time** show when. **Assigned helper** shows the helper's name or "Not assigned yet". **Details** appears when provided.
 4. Upcoming bookings are listed soonest first.
 5. Cancelled bookings show **Status:** **Cancelled**, are not counted as upcoming, and appear after upcoming bookings.
+
+A booking is upcoming when its date and time have not passed and it is not cancelled. A booking whose date and time have passed is not counted as upcoming. It is listed after the upcoming bookings and before the cancelled ones.
+
+Bookings are kept on this screen until the app is reloaded.
+
+### If there are no bookings
+
+The page says "You have no bookings here yet."
+
+### Examples
+
+- **When and where.** A booking at `B Block entrance` on `2027-01-15` at `09:30` is titled **B Block entrance** and shows **Date:** `2027-01-15` and **Time:** `09:30`.
+- **One upcoming booking.** The page says "1 upcoming booking, soonest first".
+- **A past booking.** It is not counted as upcoming and is listed after the upcoming bookings.
+- **Only past or cancelled bookings.** The bookings are listed, but no upcoming bookings line appears.
 
 ## Cancel a booking
 
@@ -172,7 +188,6 @@ The page shows "This booking is already cancelled." and the booking remains **Ca
 - **A cancelled booking.** It shows **Status:** **Cancelled**, is not counted as upcoming, and appears after upcoming bookings.
 - **No bookings.** The page says "You have no bookings here yet."
 
-
 ## Filter accessible facilities
 
 A Campus User can find facilities and narrow the results by facility type and campus location.
@@ -195,6 +210,24 @@ The page shows:
 Change the selected facility types or **Where**, or choose **Clear filters** to show all facilities again.
 
 Locations come from the Progress Campus map and floor plan.
+
+## Open Staff Home
+
+A Faculty Staff member can open the directory or Report Barrier in one step from **Staff Home**.
+
+1. On **Home**, under **Volunteers and staff**, choose **Staff Home**.
+2. **Staff Home** says "Open the directory, or report a barrier near your classroom." It shows two buttons:
+   - **Directory**, "Look up a colleague's office". This is the main button. It opens **Find a Colleague** in one step. The back arrow returns to **Staff Home**.
+   - **Report Barrier**, "A barrier near your classroom". It opens **Report a Barrier** in one step. The back arrow returns to **Staff Home**.
+3. After a report is sent from **Staff Home**, **Report sent** shows **Back to Staff Home**. Choose it to return to **Staff Home**.
+
+The back arrow on **Staff Home** returns to **Home**. **Report Barrier** opened from **Home** still shows **Back to home** and returns to **Home**.
+
+### Examples
+
+- **Open the directory from Staff Home.** On **Staff Home**, choose **Directory**. **Find a Colleague** opens in one step.
+- **Open Report Barrier from Staff Home.** On **Staff Home**, choose **Report Barrier**. **Report a Barrier** opens in one step.
+- **Go back after a report.** Open **Report Barrier** from **Staff Home** and send a report. On **Report sent**, choose **Back to Staff Home**. **Staff Home** opens.
 
 ## Report a barrier
 
@@ -297,7 +330,6 @@ When the account is saved, **Helper added** appears with the helper’s name and
 - If the backend cannot be reached, "Unable to connect to the backend. Please try again." appears.
 
 Correct any highlighted fields before trying again.
-
 
 ## Deactivate a helper account
 
@@ -462,7 +494,7 @@ An Authorized Helper can see the open help requests for a campus block and choos
 2. Under **Select Campus Block**, choose **A Block**, **B Block**, or **C Block**. The page opens on A Block, and the list changes to show that block's requests.
 3. The page title is **Open Requests Nearby**. Each card shows the request number, **Location**, **Problem**, and **Assistance Type**. **Problem** appears when the person described what they need.
 4. Choose **Accept Request** on a card to open that request.
-5. Choose **Message User** to contact the person. For now, the app shows: "Messaging is coming soon."
+5. **Message User** on a card does not send messages yet. It shows "Messaging is coming soon." To message the person, accept the request and use **Message the Campus User**, described below.
 
 ### Accept a help request
 
@@ -526,11 +558,37 @@ After completion:
 
 ### Message the Campus User
 
-Below the request, **Message the Campus User** lets the helper confirm where to meet. Enter text in **Your message** (up to 300 characters, with a count under the box) and choose **Send Message**. The page says "Message sent successfully." An empty message shows "Please enter a message."
+After accepting a request, the helper can message the Campus User to confirm where to meet. **Message the Campus User** is on **Accept this request**, below **Directions to this user** and **Messages from the user**.
+
+1. Accept the request, as described in "Accept a help request". **Your message** and **Send Message** cannot be used until you have chosen **Accept Request** on this page.
+2. Write your message in **Your message**, such as "I am near the main entrance. Where should we meet?" The count under the box shows how many characters you have used, such as "0 / 300 characters". The box stops at 300.
+3. Choose **Send Message**. **Send Message** cannot be chosen while the box is empty or has only spaces. While it is sending, the button says **Sending...**.
+
+When the message is saved, the page says "Message sent successfully." and the box is emptied. The Campus User sees the message on **My Help Request Status**, in the same list as their own messages, marked **Helper** with the time. Their screen checks for new messages about every 10 seconds.
+
+**Messages from the user** shows only what the Campus User wrote. The messages you send do not appear in it.
+
+You can message the user while the request is **Accepted**, **On the Way**, or **Arrived**. **Message the Campus User** is only on **Accept this request**. **Directions to the user** shows **Messages from the user** but has no box for writing.
+
+#### If the message cannot be sent
+
+The page shows the reason under the box. Your text stays in the box, so you can send it again.
+
+- The server cannot be reached: "Cannot connect to the messaging service."
+- No helper account is set up in the app: "Helper account is not configured."
+- The request belongs to a different helper: "Only the assigned helper can reply to this request."
+- Any other problem: the server's message, or "Unable to send message."
 
 #### When the request is closed
 
 Once the request is **Completed** or **Cancelled**, the page says "This request is closed, so messages can no longer be sent." and **Your message** and **Send Message** cannot be used. If the request is closed while you are writing, choosing **Send Message** shows the same sentence and the box is locked. Your text stays in the box.
+
+#### Examples
+
+- **Confirm the meeting place.** After accepting, write "I am near the main entrance. Where should we meet?" and choose **Send Message**. The page says "Message sent successfully." and the Campus User sees it marked **Helper**.
+- **Before accepting.** **Your message** and **Send Message** cannot be used.
+- **Nothing written.** **Send Message** cannot be chosen.
+- **After the request is completed.** The page says "This request is closed, so messages can no longer be sent."
 
 ### See the user's location on the floor plan
 
@@ -709,7 +767,6 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
-
 ## Visit campus as a Visitor
 
 A Visitor can find a place on campus without creating an account.
@@ -770,17 +827,20 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
 
-
 ## Look up a faculty member's office
 
-A Campus User can look up a faculty member to find their office. Looking up offices is not available yet, so no faculty members are listed.
+A Campus User can look up a faculty member to find their office, so that they know where to find them for help. Looking up offices is not available yet, so no faculty members are listed.
 
-1. On **Home**, under **Find your way**, choose **Faculty Directory**.
-2. In **Faculty member's name**, enter a name, such as `Dana`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many faculty members were found, such as "2 faculty members found".
+1. On **Home**, under **Find your way**, choose **Faculty Directory**. **Faculty Directory** opens.
+2. When the directory has loaded, the page says "Enter a faculty member's name to find their office."
+3. In **Faculty member's name**, enter a name, such as `Dana`.
+4. Choose **Search** or press **Enter**.
+5. Each result shows the name, the **Office**, and the **Department** when it is known. The **Office** is where to find that person. The page says how many faculty members were found, such as "2 faculty members found".
+6. To look up someone else, change the name and choose **Search** again.
 
-Search ignores capital letters and accepts part of a name.
+Search ignores capital letters and extra spaces around the name, and accepts part of a name.
+
+While the directory loads, the page says "Loading the directory..."
 
 For now, the page shows:
 
@@ -798,6 +858,7 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ### Examples
 
+- **Find an office.** With `Dana` entered, Dana Reyes is found with **Office** `A3-74` and **Department** `Computer Science`. The page says "1 faculty member found".
 - **Search part of a name.** With `Dan` entered, a faculty member named Dana Reyes is found, and so is Daniel Okoye. The page says "2 faculty members found".
 - **Search in capitals.** `DANA` finds the same person as `dana`.
 - **Search for a name nobody has.** The page shows "No faculty members were found."
@@ -1035,7 +1096,6 @@ Completed and cancelled requests have no **Cancel request** button. A completed 
 
 If cancellation fails, the page displays an error instead of changing the displayed status to Cancelled. The message may say "Unable to cancel help request." If the server cannot be reached, it says "Could not connect to the server. Please try again." Check the request status before trying again.
 
-
 ### What each status means
 
 - **Pending**: Your request has been received.
@@ -1096,7 +1156,7 @@ Your messages stay in the list while you move around the app. The screen notes: 
 - **A message that is too long.** More than 300 characters says "Keep the message to 300 characters or fewer." and nothing is sent.
 - **After the request is closed.** When the status is **Completed** or **Cancelled**, the screen says "This request is closed, so messages can no longer be sent." and you cannot send a message.
 
-A helper reads these messages under **Messages from the user**, described below. A helper's replies do not appear on your screen yet.
+A helper reads these messages under **Messages from the user**, described below. A helper's messages appear in the same list, marked **Helper** with the time, and the screen checks for new ones about every 10 seconds.
 
 ### Read messages from the user (helper)
 
@@ -1134,6 +1194,7 @@ Choose **Back to Dashboard** to return to Home.
 - **Book a Helper**: opens **Book a Helper**.
 - **Get Step-by-Step Directions**: opens **Get Directions**.
 - **Search Location**: opens **Search Location**.
+- **Faculty Directory**: opens **Faculty Directory**.
 - **Find Accessible Facilities**: opens **Find Accessible Facilities**.
 - **Check Destination Accessibility**: opens **Check a Destination**.
 - **Report Barrier**: opens **Report a Barrier**.
@@ -1171,4 +1232,4 @@ On the submission confirmation, choose **View Request Status**. This opens **My 
 
 A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
 
-If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfully.
+If submission fails, the form displays an error message. A success confirmation appears only after the request is submitted successfull

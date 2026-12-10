@@ -106,6 +106,11 @@ export const HOME_SECTIONS = [
     title: 'Volunteers and staff',
     items: [
       {
+        action: 'staffHome',
+        label: 'Staff Home',
+        hint: 'Directory and classroom barrier reports',
+      },
+      {
         action: 'openRequests',
         label: 'View Open Requests (Volunteer)',
         hint: 'Accept a request from someone near you',

@@ -5,20 +5,24 @@ import {
   loadResourceOffices,
   officesSummary,
   sortedOffices,
+  officeRouteTarget,
 } from '../lib/resourceOffices';
 import './RequestHelp.css';
 import './SearchLocation.css';
+import { routeGroups } from '../lib/routes';
+
+const ROUTE_PLACE_IDS = routeGroups().flatMap((group) => group.places.map((place) => place.id));
 
 // Story 15: the Campus User finds a campus resource office, such as the Bookstore.
 // loadOffices resolves to { ok: true, offices } or { ok: false, error }.
 // It must stay the same function between renders, or the offices load again.
-export default function ResourceOffices({ onBack, loadOffices = loadResourceOffices }) {
+export default function ResourceOffices({ onBack, onOpenLocation, loadOffices = loadResourceOffices }) {
   const [load, setLoad] = useState({ loading: true, error: '', offices: [], attempt: 0 });
 
   useEffect(() => {
     let cancelled = false;
 
-    loadOffices().then((result) => {
+    Promise.resolve().then(() => loadOffices()).then((result) => {
       if (cancelled) return;
       setLoad((current) => ({
         ...current,
@@ -26,6 +30,8 @@ export default function ResourceOffices({ onBack, loadOffices = loadResourceOffi
         error: result.ok ? '' : result.error,
         offices: result.ok ? result.offices : [],
       }));
+    }).catch(() => {
+      if (!cancelled) setLoad((current) => ({ ...current, loading: false, error: 'Could not load resource offices. Please try again.', offices: [] }));
     });
 
     return () => {
@@ -72,6 +78,14 @@ export default function ResourceOffices({ onBack, loadOffices = loadResourceOffi
                     <h3>{office.name}</h3>
                     {office.where && <p><strong>Where:</strong> {office.where}</p>}
                     {office.services && <p><strong>Services:</strong> {office.services}</p>}
+                    {officeRouteTarget(office, ROUTE_PLACE_IDS) && onOpenLocation ? (
+                      <button type="button" className="btn btn--secondary"
+                        onClick={() => onOpenLocation(officeRouteTarget(office, ROUTE_PLACE_IDS))}>
+                        View location
+                      </button>
+                    ) : (
+                      <p>Map directions are not available for this office.</p>
+                    )}
                   </article>
                 </li>
               ))}
