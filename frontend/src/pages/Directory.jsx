@@ -9,7 +9,7 @@ export default function Directory({ onBack }) {
 
       <main className="content">
         <h2 className="page-title">Directory</h2>
-        <p>Look up a colleague or a campus office.</p>
+        <p>Look up a colleague or a campus office. Search is coming in a later story.</p>
       </main>
     </div>
   );
