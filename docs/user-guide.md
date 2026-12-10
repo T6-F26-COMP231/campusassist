@@ -292,14 +292,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -361,7 +361,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -387,16 +387,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -411,16 +411,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -484,7 +484,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -577,7 +577,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -592,10 +592,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -716,7 +716,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -847,33 +847,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -998,11 +1001,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -1012,8 +1015,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -1025,8 +1028,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -1104,15 +1107,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -1509,14 +1512,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -1578,7 +1581,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -1604,16 +1607,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -1628,16 +1631,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -1701,7 +1704,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -1794,7 +1797,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -1809,10 +1812,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -1933,7 +1936,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -2059,33 +2062,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -2210,11 +2216,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -2224,8 +2230,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -2237,8 +2243,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -2316,15 +2322,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -2720,14 +2726,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -2789,7 +2795,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -2815,16 +2821,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -2839,16 +2845,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -2912,7 +2918,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -3005,7 +3011,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -3020,10 +3026,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -3144,7 +3150,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -3270,33 +3276,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -3421,11 +3430,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -3435,8 +3444,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -3448,8 +3457,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -3527,15 +3536,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -3931,14 +3940,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -4000,7 +4009,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -4026,16 +4035,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -4050,16 +4059,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -4123,7 +4132,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -4190,7 +4199,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -4205,10 +4214,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -4329,7 +4338,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -4455,33 +4464,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -4606,11 +4618,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -4620,8 +4632,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -4633,8 +4645,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -4712,15 +4724,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -5101,14 +5113,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -5170,7 +5182,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -5196,16 +5208,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -5220,16 +5232,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -5293,7 +5305,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -5386,7 +5398,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -5401,10 +5413,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -5525,7 +5537,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -5656,33 +5668,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -5807,11 +5822,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -5821,8 +5836,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -5834,8 +5849,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -5913,15 +5928,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -6303,14 +6318,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -6372,7 +6387,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -6398,16 +6413,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -6422,16 +6437,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -6495,7 +6510,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -6588,7 +6603,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -6603,10 +6618,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -6727,7 +6742,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -6853,33 +6868,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -7004,11 +7022,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -7018,8 +7036,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -7031,8 +7049,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -7110,15 +7128,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -7499,14 +7517,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -7568,7 +7586,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -7594,16 +7612,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -7618,16 +7636,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -7691,7 +7709,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -7784,7 +7802,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -7799,10 +7817,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -7923,7 +7941,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -8049,33 +8067,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -8200,11 +8221,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -8214,8 +8235,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -8227,8 +8248,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -8306,15 +8327,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
@@ -8695,14 +8716,14 @@ The form displays an error instead of the **Report sent** confirmation. Your ent
 
 ## Add a helper account
 
-Administrators can create a helper account using the helper’s name and email.
+Administrators can create a helper account using the helperâ€™s name and email.
 
 1. On **Home**, choose **Administrator**.
 2. Choose **Add Helper Account**.
 3. Enter **Name (required)** and **Email (required)**.
 4. Choose **Add helper**.
 
-When the account is saved, **Helper added** appears with the helper’s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
+When the account is saved, **Helper added** appears with the helperâ€™s name and email. Choose **Add another helper** to create another account, or **Back to Admin Home** to return.
 
 ### If the account cannot be added
 
@@ -8764,7 +8785,7 @@ An administrator can view reports submitted to CampusAssist. The Pending tab loa
 
 A pending report appears with its title, **Location**, and **Description**. The summary says "1 report is waiting for review, oldest first" or the corresponding number of reports. Reports remain in submission order.
 
-Report titles use the saved report ID, for example **Report [report ID] · Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
+Report titles use the saved report ID, for example **Report [report ID] Â· Broken Elevator**. Bracketed IDs in this guide are placeholders for the actual IDs displayed by the app.
 
 Reports with status **Approved** appear on **Approved**. Reports with status **Rejected** or **Resolved** appear on **Closed**.
 
@@ -8790,16 +8811,16 @@ The report titles below are examples. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Approve**. The screen asks: "Approve Report 001 · Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
+3. Choose **Approve**. The screen asks: "Approve Report 001 Â· Broken Elevator?" It explains: "The report moves to Approved and no longer counts as pending. Only an approved barrier can be marked resolved later."
 4. Choose **Yes, approve**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The **Status** is **Approved** and **Approve** is gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Approved** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 An approved report can then be marked resolved. See "Mark a barrier as resolved".
 
 ### Examples
 
-- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 · Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 · Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
-- **Cancel.** On the question "Approve Report 001 · Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
+- **A pending report is approved.** The **Pending** tab says "1 report is waiting for review, oldest first" and lists **Report 001 Â· Broken Elevator**. Choose **View Details**, **Approve**, then **Yes, approve**. The screen shows "Report 001 Â· Broken Elevator was approved. It is now listed under Approved." The tabs now read **Pending (0)**, **Approved (1)** and **Closed (0)**. The **Pending** tab says "No reports are waiting." and the badge on **Admin Home** is gone.
+- **Cancel.** On the question "Approve Report 001 Â· Broken Elevator?", choose **Cancel**. The **Status** is still **Pending** and **Approve** is still there.
 - **Two reports wait.** Approve **Report 001**. The **Pending** tab now says "1 report is waiting for review, oldest first" and lists **Report 002**. The badge shows 1.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Approve** button, so it cannot be approved twice.
 - **Resolve it later.** After a report is approved, **Mark as Resolved** is available on it. Before that, it is not, and the screen says "Only approved barriers can be marked resolved."
@@ -8814,16 +8835,16 @@ The report title below is an example. Your report will show its actual saved ID.
 
 1. On **Home**, choose **Administrator**, then **Review Barrier Reports**.
 2. On the **Pending** tab, choose **View Details** on the report.
-3. Choose **Reject**. The screen asks: "Reject Report 001 · Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
+3. Choose **Reject**. The screen asks: "Reject Report 001 Â· Blocked Entrance?" It explains: "Use this for a report that is false or a mistake. It moves to Closed and no longer counts as pending. You cannot undo this here."
 4. Choose **Yes, reject**. To keep the report as it was, choose **Cancel**.
-5. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
+5. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The **Status** is **Rejected** and **Approve**, **Reject**, and **Mark as Resolved** are gone. Choose **Back to reports**: the **Pending** count goes down by one, the **Closed** count goes up by one, and the badge on **Admin Home** counts one fewer report.
 
 Rejecting a pending report does not add it to the approved barriers that walking routes avoid.
 
 ### Examples
 
-- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 · Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 · Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
-- **Cancel.** On the question "Reject Report 001 · Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
+- **A false report is rejected.** Two reports wait, so the row on **Admin Home** says "2 reports are pending" with a badge of 2. Open **Report 001 Â· Blocked Entrance**, choose **Reject**, then **Yes, reject**. The screen shows "Report 001 Â· Blocked Entrance was rejected. It is now listed under Closed." The tabs now read **Pending (1)**, **Approved (0)** and **Closed (1)**. The **Pending** tab lists only **Report 002**, and the badge shows 1.
+- **Cancel.** On the question "Reject Report 001 Â· Blocked Entrance?", choose **Cancel**. The **Status** is still **Pending**, and **Approve** and **Reject** are still there.
 - **A rejected report stays out of Pending.** A rejected report is not in the **Pending** list and does not count in the badge. It is on **Closed**.
 - **A report that is not pending.** A report that is already approved, rejected, or resolved has no **Reject** button, so it cannot be rejected twice. An approved report is not rejected here. It can be marked resolved.
 - **A rejected report is final.** It has no **Approve**, **Reject**, or **Mark as Resolved** button.
@@ -8887,7 +8908,7 @@ An Authorized Helper can accept one open request so the campus user sees that he
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
 3. On **Accept this request**, review **Location**, **Needs**, and **Status**. **Status** starts as **Pending**. **Details** appears when the person described what they need.
-4. Choose **Accept Request**. While it is saving, the button says **Accepting…**.
+4. Choose **Accept Request**. While it is saving, the button says **Acceptingâ€¦**.
 
 When the request is saved, the button says **Accepted**, **Status** shows **Accepted**, and the page says "Help request accepted successfully."
 
@@ -8954,7 +8975,7 @@ On **Accept this request**, below **Location**, **Needs**, **Details**, and **St
 
 1. On **Home**, choose **View Open Requests (Volunteer)**.
 2. Choose **Accept Request** on a waiting request.
-3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor · Room A3-74".
+3. Below the request details, find the floor plan. Its title names the floor and the room, such as "Third Floor Â· Room A3-74".
 4. The plan shows a marker on that room. The plan is wider than the screen, so it opens with the marker in view. Scroll the plan to look around. The page says "Scroll the plan to look around."
 
 The floor and the marker come from the **Location** on the request. A different location shows a different floor and room. The map is for the helper to see where the person is. It does not give a walking route. For walking directions, choose **Directions to this user**.
@@ -8969,10 +8990,10 @@ No marker is shown, and nothing is guessed. **Accept Request** still works. This
 
 ### Floor plan examples
 
-- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor · Room A3-74" and shows one marker on that room.
-- **A request at A1-96.** The plan is titled "First Floor · Room A1-96". This room appears in two places on the plan, so it shows two markers.
+- **A request at A3-74.** **Location** says `A3-74`. The plan is titled "Third Floor Â· Room A3-74" and shows one marker on that room.
+- **A request at A1-96.** The plan is titled "First Floor Â· Room A1-96". This room appears in two places on the plan, so it shows two markers.
 - **A request with no room.** **Location** says `A Block, hallway`. The page says "That room is not on the Progress Campus floor plan." and shows no marker.
-- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor · Room B2-04", and the marker moves to that room.
+- **Another request.** Go back to **View Open Requests (Volunteer)** and choose **Accept Request** on a request at `B2-04`. The plan changes to "Second Floor Â· Room B2-04", and the marker moves to that room.
 
 ### What the campus user sees
 
@@ -9093,7 +9114,7 @@ A Campus User can use CampusAssist to find walking directions that avoid stairs.
 3. On the **Get Directions** page, turn **Step-free** on. The line says **Avoids stairs** when it is on and **Stairs allowed** when it is off.
 4. Under **From**, choose where you are. Under **To**, choose where you are going.
 
-The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m · 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
+The directions appear as soon as both places are chosen. You do not need to press a button. If a step-free route is available, the page shows a **No stairs** label with a tick, the distance and time such as "137 m Â· 2 min", and the steps. The route may use elevators to travel between floors. Choose **Show map** to see the route on the campus map.
 
 If the step-free route is longer than the usual route, the page says how much longer, such as "52 m longer than the stairs route".
 
@@ -9219,33 +9240,36 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 
 ## Find a colleague's office
 
-A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+Faculty Staff can use CampusAssist to quickly search for a colleague and find their office location. The directory loads available faculty records from the backend.
 
-1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
-2. In **Colleague's name**, enter a name, such as `Mei`.
-3. Choose **Search**.
-4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+### How to find a colleague
 
-For now, the page shows:
+1. Open **Home** in CampusAssist.
+2. Under **Volunteers and staff**, select **Find a Colleague (Staff)**.
+3. The **Find a Colleague** screen opens.
+4. In **Colleague's name**, enter the colleague's full name or part of their name.
+5. Select **Search**.
+6. Matching colleagues appear with their names and office locations. Additional directory information is displayed when available.
+7. Use the back arrow to return to Home.
 
-"The directory cannot be shown. Looking up a faculty office is not available yet."
+Search ignores capital letters and extra spaces around the name.
 
-Choose **Try again** to load the directory again.
+### Search results and messages
 
-### If the search is empty
-
-An empty search shows: "Enter a colleague's name to search."
-
-### If no colleagues match
-
-The page shows: "No colleagues were found." Check the spelling or try part of the name.
+- **Successful search:** The page displays matching colleagues and the number found, such as "1 colleague found".
+- **Partial-name search:** Entering part of a colleague's name returns matching records.
+- **No matching colleague:** The page displays "No colleagues were found."
+- **Empty search:** The page displays "Enter a colleague's name to search."
+- **Connection failure:** If the directory cannot connect to the server, an error message appears. Select **Try again** to reload the directory.
 
 ### Examples
 
-- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
-- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
-- **Search for a name nobody has.** The page shows "No colleagues were found."
-- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+- **Find a colleague:** Enter `Michelle` to find Michelle Johnson and her office, L3-06, when that record is available.
+- **Search by partial name:** Enter `Mich` to find matching colleagues.
+- **Search for an unknown name:** Enter `XYZ123` and select Search. The page displays "No colleagues were found."
+- **Search without a name:** Leave the input empty and select Search. The required-name message appears.
+
+The directory only displays colleagues whose records are available in the connected database.
 
 ## Find a resource office
 
@@ -9370,11 +9394,11 @@ A Campus User can use CampusAssist to find walking directions between campus loc
 
 1. Open CampusAssist.
 2. On **Home**, choose **Get Step-by-Step Directions**.
-3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 · Floor 1".
+3. On the **Get Directions** page, under **From**, choose where you are. Each place shows its name and floor, such as "A1-51 Â· Floor 1".
 4. Under **To**, choose where you are going.
 5. Leave **Step-free** off for regular walking directions. The line says **Stairs allowed**.
 
-The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m · 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
+The directions appear as soon as both places are chosen. The page shows the distance and time on foot, such as "85 m Â· 1 min", and a numbered list of steps. Choose **Show map** to see the walking path on the floor plan, and **Hide map** to close it. A route that changes floor has a button for each floor under the map, such as **Floor 1** and **Floor 5**.
 
 Before you choose both places, the page says "Choose where you are and where you are going."
 
@@ -9384,8 +9408,8 @@ Choose the swap button between **From** and **To** to change the direction of th
 
 ### Bookstore to Student Hub
 
-1. Under **From**, choose **Bookstore (B2-02) · Floor 2**.
-2. Under **To**, choose **Student Hub · Floor 2**.
+1. Under **From**, choose **Bookstore (B2-02) Â· Floor 2**.
+2. Under **To**, choose **Student Hub Â· Floor 2**.
 
 The walk stays inside the B, C, D & E Blocks, so it does not cross the bridge. The steps are:
 
@@ -9397,8 +9421,8 @@ The last step is "Arrive at Student Hub".
 
 ### A walk between two blocks
 
-1. Under **From**, choose **A2-65A · Floor 2**.
-2. Under **To**, choose **Bookstore (B2-02) · Floor 2**.
+1. Under **From**, choose **A2-65A Â· Floor 2**.
+2. Under **To**, choose **Bookstore (B2-02) Â· Floor 2**.
 
 This walk crosses the bridge. The steps include "Cross the bridge from Block A to the B, C, D & E Blocks", and the last step is "Arrive at Bookstore (B2-02)". The return walk includes "Cross the bridge from the B, C, D & E Blocks to Block A".
 
@@ -9476,15 +9500,15 @@ When a check finds a different status, the page tells you what changed. A notice
 
 Under it, the notice shows what the new status means, such as "A helper has accepted your request.", and the time of the change. Choose **Dismiss** to close the notice. Dismissing it does not remove the change from **Status changes**.
 
-**Status changes** lists every change since you opened the page, newest first, such as "Accepted → On the Way" with its time. It only appears after a change.
+**Status changes** lists every change since you opened the page, newest first, such as "Accepted â†’ On the Way" with its time. It only appears after a change.
 
 The first status you see when you open the page is not a change, so no notice appears. A check that finds the same status shows nothing new. If you leave the page and come back, it starts again from the current status.
 
 ### Examples
 
 - **You open the page.** The status is **Pending**. There is no notice and no **Status changes** list.
-- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending → Accepted".
-- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted → On the Way" above "Pending → Accepted".
+- **A helper accepts.** On the next check, the notice says "Status changed from Pending to Accepted" with "A helper has accepted your request." and the time. **Status changes** lists "Pending â†’ Accepted".
+- **Your helper is on the way.** The notice says "Status changed from Accepted to On the Way" with "Your helper is on the way." **Status changes** lists "Accepted â†’ On the Way" above "Pending â†’ Accepted".
 - **Your helper arrives.** The notice says "Status changed from On the Way to Arrived" with "Your helper has arrived."
 - **Dismiss.** Choose **Dismiss**. The notice closes and **Status changes** keeps the list.
 - **Nothing changed.** Choose **Check now** and the status is the same. The page shows no notice and adds nothing to **Status changes**.
