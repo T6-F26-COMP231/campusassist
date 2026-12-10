@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import mongoose from "mongoose";
 import HelpRequest from "../models/HelpRequest.js";
+import Helper from "../models/Helper.js";
 import { acceptHelpRequest } from "../controllers/helpRequestController.js";
 
 // Sample MongoDB IDs for testing
@@ -30,8 +31,14 @@ function mockResponse() {
 // TEST 1: Accept a pending request
 test("Story 18 accepts a pending help request", async () => {
   const originalUpdate = HelpRequest.findOneAndUpdate;
+  const originalFindHelper = Helper.findById;
 
   try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
     HelpRequest.findOneAndUpdate = async (
       filter, update, options
     ) => {
@@ -67,14 +74,21 @@ test("Story 18 accepts a pending help request", async () => {
 
   } finally {
     HelpRequest.findOneAndUpdate = originalUpdate;
+    Helper.findById = originalFindHelper;
   }
 });
 
 // TEST 2: Prevent accepting an unavailable request
 test("Story 18 prevents duplicate acceptance", async () => {
   const originalUpdate = HelpRequest.findOneAndUpdate;
+  const originalFindHelper = Helper.findById;
 
   try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
     HelpRequest.findOneAndUpdate = async () => null;
 
     const res = mockResponse();
@@ -92,6 +106,7 @@ test("Story 18 prevents duplicate acceptance", async () => {
 
   } finally {
     HelpRequest.findOneAndUpdate = originalUpdate;
+    Helper.findById = originalFindHelper;
   }
 });
 
@@ -114,9 +129,15 @@ test("Story 18 rejects invalid IDs", async () => {
 // TEST 4: Handle database errors
 test("Story 18 handles database errors", async () => {
   const originalUpdate = HelpRequest.findOneAndUpdate;
+  const originalFindHelper = Helper.findById;
   const originalConsoleError = console.error;
 
   try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: true
+    });
+
     HelpRequest.findOneAndUpdate = async () => {
       throw new Error("Database unavailable");
     };
@@ -138,6 +159,78 @@ test("Story 18 handles database errors", async () => {
 
   } finally {
     HelpRequest.findOneAndUpdate = originalUpdate;
+    Helper.findById = originalFindHelper;
     console.error = originalConsoleError;
+  }
+});
+
+test("Story 29 blocks deactivated helpers from accepting requests", async () => {
+  const originalFindHelper = Helper.findById;
+  const originalUpdate = HelpRequest.findOneAndUpdate;
+  let updateCalled = false;
+
+  try {
+    Helper.findById = async () => ({
+      _id: helperId,
+      isActive: false
+    });
+
+    HelpRequest.findOneAndUpdate = async () => {
+      updateCalled = true;
+      throw new Error("Inactive helper must not accept requests");
+    };
+
+    const res = mockResponse();
+
+    await acceptHelpRequest(
+      {
+        params: { id: requestId },
+        body: { helperId }
+      },
+      res
+    );
+
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.success, false);
+    assert.equal(
+      res.body.message,
+      "This helper account is inactive or unavailable."
+    );
+    assert.equal(updateCalled, false);
+  } finally {
+    Helper.findById = originalFindHelper;
+    HelpRequest.findOneAndUpdate = originalUpdate;
+  }
+});
+
+test("Story 29 blocks unknown helper accounts", async () => {
+  const originalFindHelper = Helper.findById;
+  const originalUpdate = HelpRequest.findOneAndUpdate;
+  let updateCalled = false;
+
+  try {
+    Helper.findById = async () => null;
+
+    HelpRequest.findOneAndUpdate = async () => {
+      updateCalled = true;
+      throw new Error("Unknown helper must not accept requests");
+    };
+
+    const res = mockResponse();
+
+    await acceptHelpRequest(
+      {
+        params: { id: requestId },
+        body: { helperId }
+      },
+      res
+    );
+
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.success, false);
+    assert.equal(updateCalled, false);
+  } finally {
+    Helper.findById = originalFindHelper;
+    HelpRequest.findOneAndUpdate = originalUpdate;
   }
 });

@@ -16,6 +16,21 @@ export const HOME_SECTIONS = [
         label: 'My Help Request Status',
         hint: 'See how your request is going',
       },
+      {
+        action: 'guest',
+        label: 'Request Help as a Guest',
+        hint: 'A volunteer guides you, with no account',
+      },
+      {
+        action: 'bookHelper',
+        label: 'Book a Helper',
+        hint: 'Arrange help for a later date and time',
+      },
+      {
+        action: 'myBookings',
+        label: 'My Bookings',
+        hint: 'Cancel a booking you no longer need',
+      },
     ],
   },
   {
@@ -33,14 +48,45 @@ export const HOME_SECTIONS = [
         hint: 'Find a place by name',
       },
       {
+        action: 'directory',
+        label: 'Faculty Directory',
+        hint: "Find a faculty member's office",
+      },
+      {
+        action: 'offices',
+        label: 'Resource Offices',
+        hint: 'Find the Bookstore and other offices',
+      },
+      {
+        action: 'searchEvent',
+        label: 'Find an Event',
+        hint: 'The room for an event you are attending',
+      },
+      {
         action: 'facilities',
         label: 'Find Accessible Facilities',
         hint: 'Elevators, accessible washrooms and more',
       },
       {
+        action: 'entrances',
+        label: 'Find Accessible Entrances',
+        hint: 'Ramps and automatic doors for each building',
+      },
+      {
         action: 'features',
         label: 'Check Destination Accessibility',
         hint: 'See what a place offers before you go',
+      },
+    ],
+  },
+  {
+    id: 'visitor',
+    title: 'Visiting campus',
+    items: [
+      {
+        action: 'visitor',
+        label: 'Visitor Home',
+        hint: 'Find a place without an account',
       },
     ],
   },
@@ -68,6 +114,16 @@ export const HOME_SECTIONS = [
         action: 'openRequests',
         label: 'View Open Requests (Volunteer)',
         hint: 'Accept a request from someone near you',
+      },
+      {
+        action: 'helperSchedule',
+        label: 'My Schedule (Helper)',
+        hint: 'See when and where to meet each user',
+      },
+      {
+        action: 'colleague',
+        label: 'Find a Colleague (Staff)',
+        hint: "Look up a colleague's office",
       },
       {
         action: 'admin',

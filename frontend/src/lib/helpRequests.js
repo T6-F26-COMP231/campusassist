@@ -64,11 +64,64 @@ export async function acceptHelpRequest(requestId, helperId) {
   }
 }
 
+// Story 22: the helper marks an accepted request as complete, so it closes.
+export const COMPLETED_MESSAGE = 'Request marked as complete.';
+
+export async function completeHelpRequest(requestId, helperId) {
+  if (!requestId) {
+    return { ok: false, error: 'No request selected.' };
+  }
+
+  if (!helperId) {
+    return { ok: false, error: NO_HELPER_MESSAGE };
+  }
+
+  try {
+    const res = await fetch(
+      `${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/complete`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ helperId })
+      }
+    );
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok || !data.success) {
+      return {
+        ok: false,
+        error: asSentence(
+          data.message || 'Unable to mark this request complete.'
+        )
+      };
+    }
+
+    return {
+      ok: true,
+      message: COMPLETED_MESSAGE,
+      request: data.request
+    };
+  } catch {
+    return { ok: false, error: 'Could not reach the server. Please try again.' };
+  }
+}
+
 // Story 17: load pending requests for one campus block (A, B or C).
 // Maps backend fields to what the screens use; `id` is the database _id.
-export async function fetchPendingRequests(block) {
+export async function fetchPendingRequests(block, helperId) {
   try {
-    const res = await fetch(`${API_BASE}/api/help-requests/pending?block=${encodeURIComponent(block)}`);
+    const params = new URLSearchParams({ block });
+
+    if (helperId) {
+      params.set('helperId', helperId);
+    }
+
+    const res = await fetch(
+      `${API_BASE}/api/help-requests/pending?${params.toString()}`
+    );
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       return { ok: false, error: data.message || 'Unable to load open requests.' };
@@ -110,5 +163,50 @@ export async function fetchRequestStatus(requestId) {
     return { ok: true, request: data.request };
   } catch {
     return { ok: false, error: 'Could not reach the server. Please try again.' };
+  }
+}
+
+// Story 20: Update the helper's request status through the backend.
+export async function updateHelpRequestStatus(requestId, status, helperId) {
+  if (!requestId) {
+    return { ok: false, error: 'No request selected.' };
+  }
+
+  if (!helperId) {
+    return { ok: false, error: NO_HELPER_MESSAGE };
+  }
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/help-requests/${encodeURIComponent(requestId)}/status`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status, helperId })
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.success) {
+      return {
+        ok: false,
+        error: asSentence(data.message || 'Unable to update request status.')
+      };
+    }
+
+    return {
+      ok: true,
+      status: data.request.status,
+      message: data.message,
+      request: data.request
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Unable to connect to the server.'
+    };
   }
 }

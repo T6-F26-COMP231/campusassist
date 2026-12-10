@@ -65,13 +65,19 @@ export default function MessageHelper({ request, messages = [], onSend }) {
       {messages.length === 0 ? (
         state.allowed && <p className="msg__empty">No messages yet. Tell your helper where you are.</p>
       ) : (
-        <ol className="msg__thread" ref={thread} aria-label="Your messages" tabIndex={0}>
-          {messages.map((message) => (
-            <li key={message.id} className="msg__bubble">
-              <p>{message.text}</p>
-              <small>You &middot; {timeOf(message.sentAt)}</small>
-            </li>
-          ))}
+        <ol className="msg__thread" ref={thread} aria-label="Messages with your helper" tabIndex={0}>
+          {messages.map((message) => {
+            const fromHelper = message.senderRole === 'helper';
+            return (
+              <li
+                key={message.id}
+                className={fromHelper ? 'msg__bubble msg__bubble--helper' : 'msg__bubble'}
+              >
+                <p>{message.text}</p>
+                <small>{fromHelper ? 'Helper' : 'You'} &middot; {timeOf(message.sentAt)}</small>
+              </li>
+            );
+          })}
         </ol>
       )}
 

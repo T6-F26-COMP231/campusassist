@@ -3,8 +3,11 @@ import test from 'node:test';
 import {
   NO_HELPER_MESSAGE,
   acceptHelpRequest,
+  completeHelpRequest,
+  COMPLETED_MESSAGE,
   fetchRequestStatus,
   isFinalStatus,
+  updateHelpRequestStatus,
   createHelpStore,
   fetchPendingRequests,
   openHelpRequests,
@@ -47,11 +50,47 @@ test('pending requests come from the backend and keep the database id', async ()
       }),
     };
   };
-  const result = await fetchPendingRequests('B');
-  assert.match(calls[0], /\/api\/help-requests\/pending\?block=B$/);
+  const result = await fetchPendingRequests('B', 'helper1');
+  assert.match(calls[0], /\/api\/help-requests\/pending\?block=B&helperId=helper1$/);
   assert.deepEqual(result.requests, [
     { id: 'abc123', currentLocation: 'B Block, Floor 1', location: 'B Block, Floor 1', need: 'Mobility Assistance', description: 'Student HUB' },
   ]);
+});
+
+test('pending requests can load without a helper account', async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+
+  try {
+    globalThis.fetch = async (url) => {
+      requestUrl = url;
+      return { ok: true, json: async () => ({ requests: [] }) };
+    };
+
+    const result = await fetchPendingRequests('B');
+
+    assert.deepEqual(result, { ok: true, requests: [] });
+    assert.match(requestUrl, /\/api\/help-requests\/pending\?block=B$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('pending requests include a helper account when supplied', async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+
+  try {
+    globalThis.fetch = async (url) => {
+      requestUrl = url;
+      return { ok: true, json: async () => ({ requests: [] }) };
+    };
+
+    await fetchPendingRequests('B', 'helper1');
+    assert.match(requestUrl, /\/api\/help-requests\/pending\?block=B&helperId=helper1$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('accept sends the id it is given and the helper id', async () => {
@@ -172,4 +211,120 @@ test('the user status check keeps the general message for a server error', async
     json: async () => ({ message: 'Unable to retrieve help request status' }),
   });
   assert.equal((await fetchRequestStatus('abc123')).error, 'Unable to load request status.');
+});
+test('complete sends the assigned helper ID to the completion endpoint', async () => {
+  let call;
+  globalThis.fetch = async (url, options) => {
+    call = { url, method: options.method, body: JSON.parse(options.body) };
+    return {
+      ok: true,
+      json: async () => ({
+        success: true,
+        request: { status: 'Completed' },
+      }),
+    };
+  };
+  const result = await completeHelpRequest('abc123', 'helper1');
+  assert.match(call.url, /\/api\/help-requests\/abc123\/complete$/);
+  assert.equal(call.method, 'PATCH');
+  assert.deepEqual(call.body, { helperId: 'helper1' });
+  assert.deepEqual(result, { ok: true, message: COMPLETED_MESSAGE, request: { status: 'Completed' } });
+});
+
+test('complete requires a request ID', async () => {
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    return { ok: true, json: async () => ({ success: true }) };
+  };
+
+  assert.deepEqual(await completeHelpRequest('', 'helper1'), {
+    ok: false,
+    error: 'No request selected.',
+  });
+  assert.equal(fetchCalled, false);
+});
+
+test('complete shows the server message as a sentence when the request cannot be completed', async () => {
+  globalThis.fetch = async () => ({
+    ok: false,
+    json: async () => ({
+      success: false,
+      message: 'Request not found or status transition unavailable'
+    }),
+  });
+  const result = await completeHelpRequest('abc123', 'helper1');
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'Request not found or status transition unavailable.');
+});
+
+test('complete reports an unreachable server', async () => {
+  globalThis.fetch = async () => {
+    throw new Error('offline');
+  };
+  const result = await completeHelpRequest('abc123', 'helper1');
+  assert.deepEqual(result, { ok: false, error: 'Could not reach the server. Please try again.' });
+});
+
+test('helper status updates are sent to the backend and return the saved status', async () => {
+  let call;
+  globalThis.fetch = async (url, options) => {
+    call = { url, method: options.method, body: JSON.parse(options.body) };
+    return {
+      ok: true,
+      json: async () => ({
+        success: true,
+        message: 'Help request status updated',
+        request: { status: 'On the Way' },
+      }),
+    };
+  };
+
+  const result = await updateHelpRequestStatus('abc123', 'On the Way', 'helper1');
+
+  assert.match(call.url, /\/api\/help-requests\/abc123\/status$/);
+  assert.equal(call.method, 'PATCH');
+  assert.deepEqual(call.body, { status: 'On the Way', helperId: 'helper1' });
+  assert.equal(result.ok, true);
+  assert.equal(result.status, 'On the Way');
+});
+
+test('helper status updates require a configured helper account', async () => {
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    return { ok: true, json: async () => ({}) };
+  };
+
+  const result = await updateHelpRequestStatus('abc123', 'On the Way');
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, NO_HELPER_MESSAGE);
+  assert.equal(fetchCalled, false);
+});
+
+test('helper status updates format backend errors and handle invalid JSON', async () => {
+  globalThis.fetch = async () => ({
+    ok: false,
+    json: async () => ({ message: 'Request transition unavailable' }),
+  });
+
+  const backendError = await updateHelpRequestStatus('abc123', 'Arrived', 'helper1');
+  assert.deepEqual(backendError, {
+    ok: false,
+    error: 'Request transition unavailable.',
+  });
+
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => {
+      throw new SyntaxError('Invalid JSON');
+    },
+  });
+
+  const invalidJson = await updateHelpRequestStatus('abc123', 'Arrived', 'helper1');
+  assert.deepEqual(invalidJson, {
+    ok: false,
+    error: 'Unable to update request status.',
+  });
 });
