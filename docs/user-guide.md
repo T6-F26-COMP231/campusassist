@@ -202,16 +202,18 @@ Locations come from the Progress Campus map and floor plan.
 A Faculty Staff member can open the directory or Report Barrier in one step from **Staff Home**.
 
 1. On **Home**, under **Volunteers and staff**, choose **Staff Home**.
-2. **Staff Home** shows **Directory** and **Report Barrier**.
-3. Choose **Directory** to open the directory. The back arrow returns to **Staff Home**.
-4. Choose **Report Barrier** to open the report form. The back arrow returns to **Staff Home**. After **Report sent**, choose **Back to home** to return to **Home**.
+2. **Staff Home** says "Open the directory, or report a barrier near your classroom." It shows two buttons:
+   - **Directory**, "Look up a colleague's office". This is the main button. It opens **Find a Colleague** in one step. The back arrow returns to **Staff Home**.
+   - **Report Barrier**, "A barrier near your classroom". It opens **Report a Barrier** in one step. The back arrow returns to **Staff Home**.
+3. After a report is sent from **Staff Home**, **Report sent** shows **Back to Staff Home**. Choose it to return to **Staff Home**.
 
-**Report Barrier** opened from the campus **Home** still returns to **Home**.
+The back arrow on **Staff Home** returns to **Home**. **Report Barrier** opened from **Home** still shows **Back to home** and returns to **Home**.
 
 ### Examples
 
-- **Open the directory from Staff Home.** From **Staff Home**, choose **Directory**. The directory opens in one step.
-- **Open Report Barrier from Staff Home.** From **Staff Home**, choose **Report Barrier**. The report form opens in one step.
+- **Open the directory from Staff Home.** On **Staff Home**, choose **Directory**. **Find a Colleague** opens in one step.
+- **Open Report Barrier from Staff Home.** On **Staff Home**, choose **Report Barrier**. **Report a Barrier** opens in one step.
+- **Go back after a report.** Open **Report Barrier** from **Staff Home** and send a report. On **Report sent**, choose **Back to Staff Home**. **Staff Home** opens.
 
 ## Report a barrier
 
@@ -242,7 +244,7 @@ The page shows **Report sent** and:
 
 The summary shows **Reported by**, **Type**, and **Classroom** for Faculty Staff, or **Location** for a Campus User. **Details** and **Photo** appear when supplied.
 
-Choose **Back to home** to return Home. Choose **Report another barrier** to open an empty form. Select **Faculty Staff** again when reporting another classroom barrier.
+When **Report Barrier** was opened from **Home**, choose **Back to home** to return **Home**. When it was opened from **Staff Home**, the button says **Back to Staff Home** and returns to **Staff Home**. Choose **Report another barrier** to open an empty form. Select **Faculty Staff** again when reporting another classroom barrier.
 
 The current photo feature previews the selected image and saves its filename with the report; it does not upload the image itself.
 
@@ -820,25 +822,6 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 - **Search for a name nobody has.** The page shows "No faculty members were found."
 - **Leave the name empty.** The page shows "Enter a faculty member's name to search."
 
-## Use Staff Home (Faculty Staff)
-
-**Staff Home** is the starting screen for a Faculty Staff member. It says "Open the directory, or report a barrier near your classroom." Each button opens its screen in one step.
-
-1. On **Home**, under **Volunteers and staff**, choose **Staff Home**.
-2. Choose one of the buttons:
-   - **Directory**: "Look up a colleague's office". This is the main button. It opens **Find a Colleague**. See [Find a colleague's office](#find-a-colleagues-office).
-   - **Report Barrier**: "A barrier near your classroom". It opens **Report a Barrier**. See [Report a barrier near your classroom](#report-a-barrier-near-your-classroom).
-3. On either screen, the back arrow returns to **Staff Home**.
-4. After a barrier report is sent from Staff Home, **Report sent** shows **Back to Staff Home**. Choose it to return to **Staff Home**.
-
-The back arrow on **Staff Home** returns to **Home**. Report Barrier opened from **Home** still shows **Back to home** and returns to **Home**.
-
-### Examples
-
-- **Open the directory from Staff Home.** On **Staff Home**, choose **Directory**. **Find a Colleague** opens in one step.
-- **Open Report Barrier from Staff Home.** On **Staff Home**, choose **Report Barrier**. **Report a Barrier** opens in one step.
-- **Go back after a report.** Open **Report Barrier** from **Staff Home** and send a report. On **Report sent**, choose **Back to Staff Home**. **Staff Home** opens.
-
 ## Find a colleague's office
 
 A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
@@ -1180,7 +1163,7 @@ Choose **Back to Dashboard** to return to Home.
 ### Return to Home
 
 - **Back arrow**: Choose the back arrow at the top left. On a screen opened from **Home**, it returns to **Home**. On a screen opened from another screen, such as **Accept this request**, it goes back one step, so choose it again until you reach **Home**.
-- **Back to home**: Choose **Back to home** after you send a help request or a barrier report. It returns to **Home**.
+- **Back to home**: Choose **Back to home** after you send a help request, or after a barrier report opened from **Home**. It returns to **Home**. A barrier report opened from **Staff Home** shows **Back to Staff Home** and returns to **Staff Home**.
 - **Back to Dashboard**: Choose **Back to Dashboard** at the bottom of **My Help Request Status**. It returns to **Home**.
 
 ### If you choose the menu icon
