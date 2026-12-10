@@ -1,17 +1,26 @@
 
 import { useCallback, useState } from 'react';
 import RequestHelp from './pages/RequestHelp';
+import GuestRequest from './pages/GuestRequest';
 import AcceptRequest from './pages/AcceptRequest';
 import DirectionsToUser from './pages/DirectionsToUser';
 import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
+import DirectorySearch from './pages/DirectorySearch';
+import { STAFF_VIEW } from './lib/directory';
+import ResourceOffices from './pages/ResourceOffices';
+import AccessibleEntrances from './pages/AccessibleEntrances';
+import EventSearch from './pages/EventSearch';
+import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
 import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
 import ReviewReports from './pages/ReviewReports';
+import AddHelper from './pages/AddHelper';
+import DeactivateHelper from './pages/DeactivateHelper';
 import {
   approveReport,
   rejectReport,
@@ -20,6 +29,9 @@ import {
 import { mergePendingReports } from './lib/pendingReports';
 import { approveBarrierReport, rejectBarrierReport } from './lib/reviewDecisions';
 import Home from './pages/Home';
+import BookHelper from './pages/BookHelper';
+import HelperSchedule from './pages/HelperSchedule';
+import MyBookings from './pages/MyBookings';
 import './pages/RequestHelp.css';
 
 // Story 11: Keep the submitted request id for this browser tab, so a reload still finds it.
@@ -63,6 +75,9 @@ export default function App() {
   // Story 10: Remember the submitted help request.
   const [submittedRequestId, setSubmittedRequestId] = useState(savedRequestId);
 
+  // Story 43: Bookings saved during this visit, so My Bookings can cancel one.
+  const [bookings, setBookings] = useState([]);
+
   const goHome = () => {
     setSelected(null);
     setPage('home');
@@ -84,6 +99,57 @@ export default function App() {
         }}
       />
     );
+  }
+
+  // Story 34 (#334): A guest request opens on My Help Request Status. No account is required.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
+          setPage('status');
+        }}
+      />
+    );
+  }
+
+  // Story 39: Book a helper for later.
+  if (page === 'book') {
+    return (
+      <BookHelper
+        onBack={goHome}
+        onSaved={(booking) => {
+          setBookings((list) => {
+            const id = booking.id || `booking-${list.length + 1}`;
+            return [...list, { ...booking, id }];
+          });
+        }}
+      />
+    );
+  }
+
+  // Story 43: Cancel a booking from My Bookings.
+  if (page === 'bookings') {
+    return (
+      <MyBookings
+        bookings={bookings}
+        onChange={setBookings}
+        onBack={goHome}
+      />
+    );
+  }
+
+  // Story 41: The helper's assigned bookings.
+  if (page === 'schedule') {
+    return <HelperSchedule onBack={goHome} />;
   }
 
   // Story 19: Directions to the selected user.
@@ -119,8 +185,20 @@ export default function App() {
         onBack={goHome}
         reports={barrierReports}
         onReviewReports={() => setPage('reports')}
+        onAddHelper={() => setPage('add-helper')}
+        onDeactivateHelper={() => setPage('deactivate-helper')}
       />
     );
+  }
+
+  // Story 28: Add a helper account.
+  if (page === 'add-helper') {
+    return <AddHelper onBack={() => setPage('admin')} />;
+  }
+
+  // Story 29: Deactivate a helper account.
+  if (page === 'deactivate-helper') {
+    return <DeactivateHelper onBack={() => setPage('admin')} />;
   }
 
   // Story 24, 25, 26 and 27: Review barrier reports.
@@ -198,6 +276,64 @@ export default function App() {
     return <SearchLocation onBack={goHome} />;
   }
 
+  // Story 32: Find the room for an event.
+  if (page === 'event') {
+    return <EventSearch onBack={goHome} />;
+  }
+
+  // Story 31: The Visitor home, with no account.
+  if (page === 'visitor') {
+    return (
+      <VisitorHome
+        onBack={goHome}
+        actions={{
+          getDirections: () => setPage('route'),
+          facilities: () => setPage('facilities'),
+        }}
+      />
+    );
+  }
+
+  // Story 34: A Visitor asks for help without an account.
+  if (page === 'guest') {
+    return (
+      <GuestRequest
+        onBack={goHome}
+        onCreated={(requestId) => {
+          setSubmittedRequestId(requestId);
+          saveRequestId(requestId);
+        }}
+        onViewStatus={(requestId) => {
+          if (requestId) {
+            setSubmittedRequestId(requestId);
+            saveRequestId(requestId);
+          }
+          setPage('status');
+        }}
+      />
+    );
+  }
+
+  // Story 14: Look up a faculty member's office.
+  if (page === 'directory') {
+    return <DirectorySearch onBack={goHome} />;
+  }
+
+  // Story 36: A Faculty Staff member looks up a colleague's office.
+  if (page === 'colleague') {
+    return <DirectorySearch onBack={goHome} view={STAFF_VIEW} />;
+  }
+
+  // Story 15: Find a campus resource office.
+  if (page === 'offices') {
+    return <ResourceOffices onBack={goHome} />;
+  }
+
+  // Story 33: Find an accessible entrance.
+  if (page === 'entrances') {
+    return <AccessibleEntrances onBack={goHome} />;
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -235,12 +371,22 @@ export default function App() {
       actions={{
         requestHelp: () => setPage('help'),
         requestStatus: () => setPage('status'),
+        guest: () => setPage('guest'),
+        bookHelper: () => setPage('book'),
+        myBookings: () => setPage('bookings'),
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
+        directory: () => setPage('directory'),
+        offices: () => setPage('offices'),
+        entrances: () => setPage('entrances'),
+        colleague: () => setPage('colleague'),
+        searchEvent: () => setPage('event'),
+        visitor: () => setPage('visitor'),
         facilities: () => setPage('facilities'),
         features: () => setPage('features'),
         reportBarrier: () => setPage('barrier'),
         openRequests: () => setPage('open'),
+        helperSchedule: () => setPage('schedule'),
         admin: () => setPage('admin'),
       }}
     />

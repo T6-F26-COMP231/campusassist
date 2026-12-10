@@ -5,6 +5,8 @@ import { fetchPendingRequests } from '../lib/helpRequests';
 import './OpenRequests.css';
 
 const BLOCKS = ['A', 'B', 'C'];
+// Temporary helper identity until authentication is implemented.
+const HELPER_ID = import.meta.env.VITE_HELPER_ID;
 
 export default function OpenRequests({ onBack, onAccept }) {
   const [block, setBlock] = useState('A');
@@ -21,7 +23,7 @@ export default function OpenRequests({ onBack, onAccept }) {
     setError('');
     setRequests([]);
 
-    fetchPendingRequests(block).then((result) => {
+    fetchPendingRequests(block, HELPER_ID).then((result) => {
       if (cancelled) return;
 
       setLoading(false);
