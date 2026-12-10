@@ -49,8 +49,7 @@ export default function MyBookings({ bookings = [], onChange, onBack }) {
         )}
 
         {bookings.length === 0 ? (
-          <p>{NO_BOOKINGS_MESSAGE}</p>
-        ) : (
+        <p role="status" aria-live="polite">{upcomingSummary(bookings)}</p>        ) : (
           <>
           {upcomingSummary(bookings) && (
             <p role="status" aria-live="polite">{upcomingSummary(bookings)}</p>
