@@ -686,18 +686,19 @@ Those steps do not mention stairs. For a location with no recorded step-free rou
 
 ## See your assigned bookings (helper)
 
-A helper can open the bookings assigned to them to see when and where to meet each user. Listing assigned bookings is not available yet, so no bookings are shown.
+A helper can view the bookings assigned to them to see when and where they need to meet each user.
 
-1. On **Home**, under **Volunteers and staff**, choose **My Schedule (Helper)**.
-2. **My Schedule** opens.
+1. On  **Home** , under  **Volunteers and staff** , choose  **My Schedule (Helper)** .
+2. **My Schedule** opens and loads the bookings assigned to the configured helper.
+3. Each booking shows its date and time,  **Meeting place** , and **Details** when details are available.
+4. Bookings are listed with the soonest booking first.
+5. Cancelled bookings are not displayed.
 
-For now, the screen shows:
+While the schedule loads, the page says "Loading your schedule..."
 
-"Your bookings cannot be shown. Listing assigned bookings is not available yet."
+If the schedule cannot be loaded, the page displays an error message. Choose **Try again** to reload the schedule.
 
-Choose **Try again** to check again.
-
-When bookings are available, each one shows its date and time, **Meeting place**, and **Details**. The soonest booking is first. A booking the user cancelled no longer appears. When no bookings are assigned, the screen says "No bookings are assigned to you yet."
+When no bookings are assigned, the page says "No bookings are assigned to you yet."
 
 ## Check destination accessibility
 
@@ -829,26 +830,23 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
 
 main
+
 ## Look up a faculty member's office
 
-A Campus User can look up a faculty member to find their office, so that they know where to find them for help. Looking up offices is not available yet, so no faculty members are listed.
+A Campus User can look up a faculty member to find their office and department.
 
-1. On **Home**, under **Find your way**, choose **Faculty Directory**. **Faculty Directory** opens.
-2. When the directory has loaded, the page says "Enter a faculty member's name to find their office."
-3. In **Faculty member's name**, enter a name, such as `Dana`.
-4. Choose **Search** or press **Enter**.
-5. Each result shows the name, the **Office**, and the **Department** when it is known. The **Office** is where to find that person. The page says how many faculty members were found, such as "2 faculty members found".
+1. On  **Home** , under  **Find your way** , choose  **Faculty Directory** .
+2. **Faculty Directory** opens and loads the directory.
+3. In  **Faculty member's name** , enter a name, such as `<span>Dana</span>`.
+4. Choose **Search** or press  **Enter** .
+5. Each result shows the faculty member's name,  **Office** , and **Department** when available.
 6. To look up someone else, change the name and choose **Search** again.
 
-Search ignores capital letters and extra spaces around the name, and accepts part of a name.
+Search ignores capital letters and extra spaces around the name. It also accepts part of a name.
 
 While the directory loads, the page says "Loading the directory..."
 
-For now, the page shows:
-
-"The directory cannot be shown. Looking up a faculty office is not available yet."
-
-Choose **Try again** to load the directory again.
+If the directory cannot be loaded, the page displays an error message. Choose **Try again** to load it again.
 
 ### If the search is empty
 
@@ -856,9 +854,9 @@ An empty search or one containing only spaces shows: "Enter a faculty member's n
 
 ### If no faculty members match
 
-The page shows: "No faculty members were found." Check the spelling or try part of the name.
+The page displays a message indicating that no faculty members were found.
 
-### Examples
+## Examples
 
 - **Find an office.** With `Dana` entered, Dana Reyes is found with **Office** `A3-74` and **Department** `Computer Science`. The page says "1 faculty member found".
 - **Search part of a name.** With `Dan` entered, a faculty member named Dana Reyes is found, and so is Daniel Okoye. The page says "2 faculty members found".
