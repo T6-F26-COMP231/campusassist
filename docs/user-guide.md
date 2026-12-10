@@ -124,6 +124,7 @@ The form shows:
 "No helpers are available at the selected date and time. Please choose another time."
 
 The booking is not saved. Change the date or time, then choose **Book helper** again.
+
 ### After the booking is saved
 
 The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet" when no helper is assigned. **Details** appears when you entered it.
@@ -133,7 +134,6 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 - An empty meeting place shows "Enter a meeting place."
 - A missing date shows "Choose a date."
 - A missing time shows "Choose a time."
-
 
 ## See your upcoming bookings
 
@@ -172,7 +172,6 @@ The page shows "This booking is already cancelled." and the booking remains **Ca
 - **Keep the other bookings.** Cancelling one booking does not change the others.
 - **A cancelled booking.** It shows **Status:** **Cancelled**, is not counted as upcoming, and appears after upcoming bookings.
 - **No bookings.** The page says "You have no bookings here yet."
-
 
 ## Filter accessible facilities
 
@@ -298,7 +297,6 @@ When the account is saved, **Helper added** appears with the helper’s name and
 - If the backend cannot be reached, "Unable to connect to the backend. Please try again." appears.
 
 Correct any highlighted fields before trying again.
-
 
 ## Deactivate a helper account
 
@@ -463,7 +461,7 @@ An Authorized Helper can see the open help requests for a campus block and choos
 2. Under **Select Campus Block**, choose **A Block**, **B Block**, or **C Block**. The page opens on A Block, and the list changes to show that block's requests.
 3. The page title is **Open Requests Nearby**. Each card shows the request number, **Location**, **Problem**, and **Assistance Type**. **Problem** appears when the person described what they need.
 4. Choose **Accept Request** on a card to open that request.
-5. Choose **Message User** to contact the person. For now, the app shows: "Messaging is coming soon."
+5. **Message User** on a card does not send messages yet. It shows "Messaging is coming soon." To message the person, accept the request and use **Message the Campus User**, described below.
 
 ### Accept a help request
 
@@ -527,11 +525,37 @@ After completion:
 
 ### Message the Campus User
 
-Below the request, **Message the Campus User** lets the helper confirm where to meet. Enter text in **Your message** (up to 300 characters, with a count under the box) and choose **Send Message**. The page says "Message sent successfully." An empty message shows "Please enter a message."
+After accepting a request, the helper can message the Campus User to confirm where to meet. **Message the Campus User** is on **Accept this request**, below **Directions to this user** and **Messages from the user**.
+
+1. Accept the request, as described in "Accept a help request". **Your message** and **Send Message** cannot be used until you have chosen **Accept Request** on this page.
+2. Write your message in **Your message**, such as "I am near the main entrance. Where should we meet?" The count under the box shows how many characters you have used, such as "0 / 300 characters". The box stops at 300.
+3. Choose **Send Message**. **Send Message** cannot be chosen while the box is empty or has only spaces. While it is sending, the button says **Sending...**.
+
+When the message is saved, the page says "Message sent successfully." and the box is emptied. The Campus User sees the message on **My Help Request Status**, in the same list as their own messages, marked **Helper** with the time. Their screen checks for new messages about every 10 seconds.
+
+**Messages from the user** shows only what the Campus User wrote. The messages you send do not appear in it.
+
+You can message the user while the request is **Accepted**, **On the Way**, or **Arrived**. **Message the Campus User** is only on **Accept this request**. **Directions to the user** shows **Messages from the user** but has no box for writing.
+
+#### If the message cannot be sent
+
+The page shows the reason under the box. Your text stays in the box, so you can send it again.
+
+- The server cannot be reached: "Cannot connect to the messaging service."
+- No helper account is set up in the app: "Helper account is not configured."
+- The request belongs to a different helper: "Only the assigned helper can reply to this request."
+- Any other problem: the server's message, or "Unable to send message."
 
 #### When the request is closed
 
 Once the request is **Completed** or **Cancelled**, the page says "This request is closed, so messages can no longer be sent." and **Your message** and **Send Message** cannot be used. If the request is closed while you are writing, choosing **Send Message** shows the same sentence and the box is locked. Your text stays in the box.
+
+#### Examples
+
+- **Confirm the meeting place.** After accepting, write "I am near the main entrance. Where should we meet?" and choose **Send Message**. The page says "Message sent successfully." and the Campus User sees it marked **Helper**.
+- **Before accepting.** **Your message** and **Send Message** cannot be used.
+- **Nothing written.** **Send Message** cannot be chosen.
+- **After the request is completed.** The page says "This request is closed, so messages can no longer be sent."
 
 ### See the user's location on the floor plan
 
@@ -710,7 +734,6 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
-
 ## Visit campus as a Visitor
 
 A Visitor can find a place on campus without creating an account.
@@ -770,8 +793,6 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Search without an account.** Choose **Search Location**, search for **Bookstore**, and read **Second floor**. No account is created.
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
-
-
 
 ## Find an event and start directions
 
@@ -946,6 +967,40 @@ The page shows: "No results were found." Check the spelling or try part of a pla
 
 The current search list contains **Bookstore**, **Student HUB**, **Student Centre**, and **Transit Hub**.
 
+## Find a campus resource office
+
+A Campus User can find a campus resource office, such as the Bookstore, and read its location. The offices are the places on **Search Location**.
+
+1. On **Home**, under **Find your way**, choose **Search Location**.
+2. In **Location name**, enter the office name, such as **Bookstore**.
+3. Choose **Search** or press **Enter**.
+4. The result shows the office name and its location.
+
+Search ignores capital letters and accepts part of a name.
+
+### Every resource office
+
+Search for each name. Each result shows a location.
+
+- **Bookstore** shows **Second floor**.
+- **Student HUB** shows **Second floor**.
+- **Student Centre** shows **Progress Campus**.
+- **Transit Hub** shows **Progress Campus**.
+
+### If the search is empty
+
+An empty search or one containing only spaces shows: "Enter a location name to search." Enter an office name and choose **Search** again.
+
+### If no office matches
+
+The page shows: "No results were found." Check the spelling or try part of the office name.
+
+### Examples
+
+- Choose **Bookstore**. The result shows **Bookstore** and **Second floor**.
+- Search for **Student**. The results include **Student HUB** on the **Second floor** and **Student Centre** at **Progress Campus**.
+- Search for a name that is not an office. The page shows "No results were found."
+
 ## Get step-by-step directions
 
 A Campus User can use CampusAssist to find walking directions between campus locations. The steps are shown in walking order and end at the destination.
@@ -1033,7 +1088,6 @@ Completed and cancelled requests have no **Cancel request** button. A completed 
 
 If cancellation fails, the page displays an error instead of changing the displayed status to Cancelled. The message may say "Unable to cancel help request." If the server cannot be reached, it says "Could not connect to the server. Please try again." Check the request status before trying again.
 
-
 ### What each status means
 
 - **Pending**: Your request has been received.
@@ -1094,7 +1148,7 @@ Your messages stay in the list while you move around the app. The screen notes: 
 - **A message that is too long.** More than 300 characters says "Keep the message to 300 characters or fewer." and nothing is sent.
 - **After the request is closed.** When the status is **Completed** or **Cancelled**, the screen says "This request is closed, so messages can no longer be sent." and you cannot send a message.
 
-A helper reads these messages under **Messages from the user**, described below. A helper's replies do not appear on your screen yet.
+A helper reads these messages under **Messages from the user**, described below. A helper's messages appear in the same list, marked **Helper** with the time, and the screen checks for new ones about every 10 seconds.
 
 ### Read messages from the user (helper)
 
