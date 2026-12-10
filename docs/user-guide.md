@@ -931,6 +931,40 @@ The page shows: "No results were found." Check the spelling or try part of a pla
 
 The current search list contains **Bookstore**, **Student HUB**, **Student Centre**, and **Transit Hub**.
 
+## Find a campus resource office
+
+A Campus User can find a campus resource office, such as the Bookstore, and read its location. The offices are the places on **Search Location**.
+
+1. On **Home**, under **Find your way**, choose **Search Location**.
+2. In **Location name**, enter the office name, such as **Bookstore**.
+3. Choose **Search** or press **Enter**.
+4. The result shows the office name and its location.
+
+Search ignores capital letters and accepts part of a name.
+
+### Every resource office
+
+Search for each name. Each result shows a location.
+
+- **Bookstore** shows **Second floor**.
+- **Student HUB** shows **Second floor**.
+- **Student Centre** shows **Progress Campus**.
+- **Transit Hub** shows **Progress Campus**.
+
+### If the search is empty
+
+An empty search or one containing only spaces shows: "Enter a location name to search." Enter an office name and choose **Search** again.
+
+### If no office matches
+
+The page shows: "No results were found." Check the spelling or try part of the office name.
+
+### Examples
+
+- Choose **Bookstore**. The result shows **Bookstore** and **Second floor**.
+- Search for **Student**. The results include **Student HUB** on the **Second floor** and **Student Centre** at **Progress Campus**.
+- Search for a name that is not an office. The page shows "No results were found."
+
 ## Get step-by-step directions
 
 A Campus User can use CampusAssist to find walking directions between campus locations. The steps are shown in walking order and end at the destination.
