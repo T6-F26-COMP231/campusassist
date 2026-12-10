@@ -19,7 +19,9 @@ This guide explains how to use CampusAssist.
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
 - **Faculty Directory**: "Find a faculty member's office"
+- **Resource Offices**: "Find the Bookstore and other offices"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
+- **Find Accessible Entrances**: "Ramps and automatic doors for each building"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
 **Visiting campus**
@@ -34,6 +36,7 @@ This guide explains how to use CampusAssist.
 
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
 - **My Schedule (Helper)**: "See when and where to meet each user"
+- **Find a Colleague (Staff)**: "Look up a colleague's office"
 - **Administrator**: "Review barrier reports"
 
 ### Examples
@@ -794,6 +797,89 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 - **Search in capitals.** `DANA` finds the same person as `dana`.
 - **Search for a name nobody has.** The page shows "No faculty members were found."
 - **Leave the name empty.** The page shows "Enter a faculty member's name to search."
+
+## Find a colleague's office
+
+A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+
+1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
+2. In **Colleague's name**, enter a name, such as `Mei`.
+3. Choose **Search**.
+4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+
+For now, the page shows:
+
+"The directory cannot be shown. Looking up a faculty office is not available yet."
+
+Choose **Try again** to load the directory again.
+
+### If the search is empty
+
+An empty search shows: "Enter a colleague's name to search."
+
+### If no colleagues match
+
+The page shows: "No colleagues were found." Check the spelling or try part of the name.
+
+### Examples
+
+- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
+- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
+- **Search for a name nobody has.** The page shows "No colleagues were found."
+- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+
+## Find a resource office
+
+A Campus User can see the campus resource offices, such as the Bookstore, to find the one that gives the service they need. Listing resource offices is not available yet, so no offices are listed.
+
+1. On **Home**, under **Find your way**, choose **Resource Offices**.
+2. The page says "Find the office that gives the service you need."
+3. Each office shows its name, **Where** it is, and its **Services** when they are known. The offices are in alphabetical order, and the page says how many there are, such as "3 resource offices".
+
+For now, the page shows:
+
+"The resource offices cannot be shown. Listing resource offices is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no offices
+
+The page says "No resource offices are listed yet."
+
+### Examples
+
+- **Find the Bookstore.** With the Bookstore, the Registrar and the Student HUB listed, the page says "3 resource offices" and shows them as Bookstore, Registrar, Student HUB.
+- **One office.** With only the Bookstore listed, the page says "1 resource office".
+- **No offices.** The page says "No resource offices are listed yet."
+
+## Find an accessible entrance
+
+A Visitor can find an accessible entrance to get into a building easily. Listing entrances is not available yet, so no entrances are listed.
+
+1. On **Home**, under **Find your way**, choose **Find Accessible Entrances**.
+2. Under **Building**, choose a building, or leave **All of campus**.
+3. Each entrance shows its name, its **Building**, and its **Features**, such as Ramp or Automatic door. The entrances are ordered by building and then name, and the page says how many there are, such as "2 accessible entrances".
+
+For now, the page shows:
+
+"The accessible entrances cannot be shown. Listing accessible entrances is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no entrances
+
+The page says "No accessible entrances are listed yet."
+
+### If a building has no entrances
+
+The page says "No accessible entrances are listed for that building." Choose **All of campus** to see them all.
+
+### Examples
+
+- **See every entrance.** With entrances in A Block and B Block listed, **All of campus** shows all of them, A Block first.
+- **Choose a building.** Choose **A Block**. Only the A Block entrances stay, and the page says how many there are.
+- **One entrance.** The page says "1 accessible entrance".
+- **No entrances.** The page says "No accessible entrances are listed yet."
 
 ## Search for a location by name
 
