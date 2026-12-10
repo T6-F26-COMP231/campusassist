@@ -8,6 +8,9 @@ import OpenRequests from './pages/OpenRequests';
 import AccessibleFacilities from './pages/AccessibleFacilities';
 import SearchLocation from './pages/SearchLocation';
 import DirectorySearch from './pages/DirectorySearch';
+import { STAFF_VIEW } from './lib/directory';
+import ResourceOffices from './pages/ResourceOffices';
+import AccessibleEntrances from './pages/AccessibleEntrances';
 import EventSearch from './pages/EventSearch';
 import VisitorHome from './pages/VisitorHome';
 import StepByStepDirections from './pages/StepByStepDirections';
@@ -316,6 +319,21 @@ export default function App() {
     return <DirectorySearch onBack={goHome} />;
   }
 
+  // Story 36: A Faculty Staff member looks up a colleague's office.
+  if (page === 'colleague') {
+    return <DirectorySearch onBack={goHome} view={STAFF_VIEW} />;
+  }
+
+  // Story 15: Find a campus resource office.
+  if (page === 'offices') {
+    return <ResourceOffices onBack={goHome} />;
+  }
+
+  // Story 33: Find an accessible entrance.
+  if (page === 'entrances') {
+    return <AccessibleEntrances onBack={goHome} />;
+  }
+
   // Story 4: Destination accessibility information.
   if (page === 'features') {
     return <AccessibilityFeatures onBack={goHome} />;
@@ -359,6 +377,9 @@ export default function App() {
         getDirections: () => setPage('route'),
         searchLocation: () => setPage('search'),
         directory: () => setPage('directory'),
+        offices: () => setPage('offices'),
+        entrances: () => setPage('entrances'),
+        colleague: () => setPage('colleague'),
         searchEvent: () => setPage('event'),
         visitor: () => setPage('visitor'),
         facilities: () => setPage('facilities'),

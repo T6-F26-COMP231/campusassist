@@ -53,6 +53,11 @@ export const HOME_SECTIONS = [
         hint: "Find a faculty member's office",
       },
       {
+        action: 'offices',
+        label: 'Resource Offices',
+        hint: 'Find the Bookstore and other offices',
+      },
+      {
         action: 'searchEvent',
         label: 'Find an Event',
         hint: 'The room for an event you are attending',
@@ -61,6 +66,11 @@ export const HOME_SECTIONS = [
         action: 'facilities',
         label: 'Find Accessible Facilities',
         hint: 'Elevators, accessible washrooms and more',
+      },
+      {
+        action: 'entrances',
+        label: 'Find Accessible Entrances',
+        hint: 'Ramps and automatic doors for each building',
       },
       {
         action: 'features',
@@ -104,6 +114,11 @@ export const HOME_SECTIONS = [
         action: 'helperSchedule',
         label: 'My Schedule (Helper)',
         hint: 'See when and where to meet each user',
+      },
+      {
+        action: 'colleague',
+        label: 'Find a Colleague (Staff)',
+        hint: "Look up a colleague's office",
       },
       {
         action: 'admin',
