@@ -930,25 +930,35 @@ The page says "No resource offices are listed yet."
 
 ## Find an accessible entrance
 
-A Visitor can find an accessible entrance to get into a building easily. Listing entrances is not available yet, so no entrances are listed.
+A Visitor can use this page to look for accessible entrances to a building.
 
 1. On **Home**, under **Find your way**, choose **Find Accessible Entrances**.
-2. Under **Building**, choose a building, or leave **All of campus**.
-3. Each entrance shows its name, its **Building**, and its **Features**, such as Ramp or Automatic door. The entrances are ordered by building and then name, and the page says how many there are, such as "2 accessible entrances".
+2. The page says "Loading the accessible entrances..." while it tries to load the entrance list.
+3. When entrance data is available, the page is designed to show each entrance's name, **Building**, and **Features**, such as Ramp or Automatic door.
+4. Under **Building**, choose a building to filter the list, or leave **All of campus** to see entrances from every building.
+5. Review the available entrance information to identify an entrance that meets your accessibility needs.
 
-For now, the page shows:
+### Finding the nearest entrance
+
+Finding the nearest accessible entrance is not available yet. The current implementation does not request the Visitor's location, calculate distances, or order entrances by proximity.
+
+The entrance list is also not connected to a data source yet. The page therefore cannot currently identify or display the nearest accessible entrance.
+
+### If the entrance list cannot be loaded
+
+The page displays:
 
 "The accessible entrances cannot be shown. Listing accessible entrances is not available yet."
 
-Choose **Try again** to load the list again.
+Choose **Try again** to retry loading the list.
 
 ### If there are no entrances
 
-The page says "No accessible entrances are listed yet."
+When entrance data is available but contains no accessible entrances, the page says "No accessible entrances are listed yet."
 
 ### If a building has no entrances
 
-The page says "No accessible entrances are listed for that building." Choose **All of campus** to see them all.
+When entrance data is available but the selected building has no accessible entrances, the page says "No accessible entrances are listed for that building." Choose **All of campus** to see entrances from other buildings.
 
 ### Examples
 
