@@ -1235,3 +1235,51 @@ On the submission confirmation, choose **View Request Status**. This opens **My 
 A new request starts as **Pending**, meaning your request has been received and a helper has not yet accepted it.
 
 main
+
+## Update a faculty member's office
+
+An Administrator can correct the office location of an existing directory entry.
+
+1. On **Home**, choose **Administrator**.
+2. On **Admin Home**, choose **Edit Directory Entry**.
+3. Under **Faculty member**, choose the person whose office needs updating. Each option shows their name and current office.
+4. In **Office location (required)**, replace the current location with the correct one.
+5. Choose **Save changes**. While saving, the button shows **Saving...**.
+
+After a successful save, the page confirms:
+
+"[name]'s office was updated to [office]."
+
+The selected person's office is updated in the list. Other directory entries are not changed. Choose another faculty member to make another correction, or use the back arrow to return to Admin Home.
+
+### If the office is empty
+
+**Save changes** is disabled when the office is empty or contains only spaces. Enter an office location before saving.
+
+The saving service also refuses an empty location with:
+
+"An entry without a location is not saved. Tell us the office location."
+
+### If the directory cannot be loaded
+
+The page displays an error and a **Try again** button. Check the connection and choose **Try again**.
+
+If the directory loads but has no entries, the page says:
+
+"No directory entries are available."
+
+### If saving fails
+
+The page displays an error instead of the success confirmation. The message may say:
+
+- "Directory entry not found."
+- "Unable to update directory entry."
+- "Could not connect to the server. Please try again."
+
+Your entered office stays in the field. Check the reported problem and try again. A failed save does not confirm that the office was updated.
+
+### Examples
+
+- **Correct an office.** Select the intended faculty member, enter `B202`, and choose **Save changes**. After saving succeeds, the confirmation shows that person's name and `B202`.
+- **Leave the office blank.** Delete the office text. **Save changes** becomes unavailable until a location is entered.
+- **Update another person.** Select a different faculty member. Their current office appears in the field so you can review it before making a change.
