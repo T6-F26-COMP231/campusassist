@@ -18,6 +18,7 @@ import RequestStatus from './pages/RequestStatus';
 import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
+import EditDirectoryEntry from './pages/EditDirectoryEntry';
 import StaffHome from './pages/StaffHome';
 import { barrierReturn } from './lib/staffHome';
 import ReviewReports from './pages/ReviewReports';
@@ -196,8 +197,14 @@ main
         onReviewReports={() => setPage('reports')}
         onAddHelper={() => setPage('add-helper')}
         onDeactivateHelper={() => setPage('deactivate-helper')}
+        onEditDirectory={() => setPage('edit-directory')}
       />
     );
+  }
+
+  // Story 30: Administrator updates an existing faculty office.
+  if (page === 'edit-directory') {
+    return <EditDirectoryEntry onBack={() => setPage('admin')} />;
   }
 
   // Story 28: Add a helper account.
