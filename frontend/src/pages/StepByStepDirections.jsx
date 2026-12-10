@@ -27,9 +27,9 @@ function saveChoice(value) {
   }
 }
 
-export default function StepByStepDirections({ onBack }) {
+export default function StepByStepDirections({ onBack, initialTo = '' }) {
   const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
+  const [to, setTo] = useState(() => GROUPS.some((group) => group.places.some((place) => place.id === initialTo)) ? initialTo : '');
   const [stepFree, setStepFree] = useState(savedChoice);
   const [result, setResult] = useState(null);
   const [showMap, setShowMap] = useState(false);

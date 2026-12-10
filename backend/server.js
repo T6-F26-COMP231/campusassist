@@ -12,6 +12,7 @@ import routeRoutes from "./routes/routeRoutes.js";
 import helperRoutes from "./routes/helperRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
+import resourceOfficeRoutes from "./routes/resourceOfficeRoutes.js";
 
 const app = express();
 
@@ -62,6 +63,9 @@ app.use("/api/routes", routeRoutes);
 
 // Story 32: Get campus events and their rooms
 app.use("/api/events", eventRoutes);
+
+// Story 15: campus resource office directory
+app.use("/api/resource-offices", resourceOfficeRoutes);
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {
