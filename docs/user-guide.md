@@ -140,10 +140,25 @@ The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**,
 A Campus User can see bookings made during this visit, so they know when and where a helper will meet them.
 
 1. On **Home**, under **Get help**, choose **My Bookings**.
-2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first".
-3. Each booking shows its **Meeting place**, **Date**, **Time**, and **Assigned helper**. The assigned helper shows the helper's name or "Not assigned yet". **Details** appears when provided.
+2. The page shows how many bookings are coming, such as "2 upcoming bookings, soonest first". This line appears only when at least one booking is upcoming.
+3. Each booking is titled with its meeting place, which is where the helper will meet you. **Date** and **Time** show when. **Assigned helper** shows the helper's name or "Not assigned yet". **Details** appears when provided.
 4. Upcoming bookings are listed soonest first.
 5. Cancelled bookings show **Status:** **Cancelled**, are not counted as upcoming, and appear after upcoming bookings.
+
+A booking is upcoming when its date and time have not passed and it is not cancelled. A booking whose date and time have passed is not counted as upcoming. It is listed after the upcoming bookings and before the cancelled ones.
+
+Bookings are kept on this screen until the app is reloaded.
+
+### If there are no bookings
+
+The page says "You have no bookings here yet."
+
+### Examples
+
+- **When and where.** A booking at `B Block entrance` on `2027-01-15` at `09:30` is titled **B Block entrance** and shows **Date:** `2027-01-15` and **Time:** `09:30`.
+- **One upcoming booking.** The page says "1 upcoming booking, soonest first".
+- **A past booking.** It is not counted as upcoming and is listed after the upcoming bookings.
+- **Only past or cancelled bookings.** The bookings are listed, but no upcoming bookings line appears.
 
 ## Cancel a booking
 
