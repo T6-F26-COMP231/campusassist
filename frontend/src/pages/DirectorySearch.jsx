@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
-import { loadDirectory, resultsSummary, searchDirectory } from '../lib/directory';
+import { CAMPUS_VIEW, loadDirectory, resultsSummary, searchDirectory } from '../lib/directory';
 import './RequestHelp.css';
 import './SearchLocation.css';
 
 // Story 14: the Campus User looks up a faculty member's office.
+// Story 36: the same search for Faculty Staff, with `view` giving the words for a colleague.
 // loadEntries resolves to { ok: true, entries } or { ok: false, error }.
 // It must stay the same function between renders, or the directory loads again.
-export default function DirectorySearch({ onBack, loadEntries = loadDirectory }) {
+export default function DirectorySearch({ onBack, view = CAMPUS_VIEW, loadEntries = loadDirectory }) {
   const [load, setLoad] = useState({ loading: true, error: '', entries: [], attempt: 0 });
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState(null);
@@ -35,17 +36,17 @@ export default function DirectorySearch({ onBack, loadEntries = loadDirectory })
 
   const search = (event) => {
     event.preventDefault();
-    setOutcome(searchDirectory(query, load.entries));
+    setOutcome(searchDirectory(query, load.entries, view));
   };
 
   const results = outcome?.ok ? outcome.results : [];
 
   return (
     <div className="screen">
-      <AppHeader subtitle="Faculty Directory" onBack={onBack} />
+      <AppHeader subtitle={view.subtitle} onBack={onBack} />
 
       <main className="content">
-        <h2 className="page-title">Faculty Directory</h2>
+        <h2 className="page-title">{view.title}</h2>
 
         {load.loading ? (
           <p className="search__empty" role="status">Loading the directory...</p>
@@ -61,10 +62,10 @@ export default function DirectorySearch({ onBack, loadEntries = loadDirectory })
           </>
         ) : (
           <>
-            <p className="search__intro">Enter a faculty member's name to find their office.</p>
+            <p className="search__intro">{view.intro}</p>
 
             <form className="search__form" onSubmit={search}>
-              <label htmlFor="directory-search">Faculty member's name</label>
+              <label htmlFor="directory-search">{view.label}</label>
               <input
                 id="directory-search"
                 type="text"
@@ -79,7 +80,7 @@ export default function DirectorySearch({ onBack, loadEntries = loadDirectory })
             {outcome?.ok && (
               <>
                 <p className="search__intro" role="status" aria-live="polite">
-                  {resultsSummary(results.length)}
+                  {resultsSummary(results.length, view)}
                 </p>
                 <ul className="search__results">
                   {results.map((entry) => (
