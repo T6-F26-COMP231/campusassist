@@ -212,7 +212,6 @@ Change the selected facility types or **Where**, or choose **Clear filters** to 
 Locations come from the Progress Campus map and floor plan.
 
 ## Open Staff Home
-
 Faculty Staff can use **Staff Home** to open the directory or report a classroom barrier in one step.
 
 ### Open the directory from Staff Home
@@ -239,6 +238,7 @@ Faculty Staff can use **Staff Home** to open the directory or report a classroom
 - **Report Barrier:** Opens **Report a Barrier** in one step from Staff Home.
 - **Back navigation:** The back arrow on either screen returns to Staff Home. The back arrow on Staff Home returns to Home.
 - **Successful barrier report:** The confirmation page provides **Back to Staff Home**.
+- **Report Barrier from Home:** When opened directly from Home, the back arrow and **Back to home** return to Home.
 
 Both actions are available directly on Staff Home without visiting another menu.
 

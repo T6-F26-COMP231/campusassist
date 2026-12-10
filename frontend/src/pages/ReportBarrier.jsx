@@ -18,7 +18,8 @@ const PLACE_SUGGESTIONS = routeGroups().flatMap((group) =>
   group.places.map(({ name, floor }) => `${name} (Floor ${floor})`),
 );
 
-export default function ReportBarrier({ onBack, onReported, reportCount = 0 }) {
+export default function ReportBarrier({ onBack, onHome, onReported, reportCount = 0, backLabel = 'Back to home' }) {
+  const goHome = onHome || onBack;
   const [role, setRole] = useState('campus-user');
   const [type, setType] = useState('');
   const [location, setLocation] = useState('');
@@ -167,8 +168,8 @@ export default function ReportBarrier({ onBack, onReported, reportCount = 0 }) {
           <button className="btn btn--primary" onClick={reportAnother}>
             Report another barrier
           </button>
-          <button className="btn btn--secondary" onClick={onBack}>
-            Back to home
+          <button className="btn btn--secondary" onClick={goHome}>
+            {backLabel}
           </button>
         </main>
       </div>
