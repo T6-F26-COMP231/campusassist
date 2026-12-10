@@ -11,13 +11,17 @@ test('Home is one starting point for every feature, with the button names the gu
     'My Bookings',
     'Get Step-by-Step Directions',
     'Search Location',
+    'Faculty Directory',
+    'Resource Offices',
     'Find an Event',
     'Find Accessible Facilities',
+    'Find Accessible Entrances',
     'Check Destination Accessibility',
     'Visitor Home',
     'Report Barrier',
     'View Open Requests (Volunteer)',
     'My Schedule (Helper)',
+    'Find a Colleague (Staff)',
     'Administrator',
   ]);
 });
@@ -26,7 +30,7 @@ test('every button opens its own screen, and no two buttons share a name', () =>
   assert.equal(new Set(HOME_ACTIONS).size, HOME_ACTIONS.length);
   assert.equal(new Set(HOME_ITEMS.map((item) => item.label)).size, HOME_ITEMS.length);
   assert.deepEqual([...HOME_ACTIONS].sort(), [
-    'admin', 'bookHelper', 'facilities', 'features', 'getDirections', 'guest', 'helperSchedule', 'myBookings', 'openRequests',
+    'admin', 'bookHelper', 'colleague', 'directory', 'entrances', 'facilities', 'features', 'getDirections', 'guest', 'helperSchedule', 'myBookings', 'offices', 'openRequests',
     'reportBarrier', 'requestHelp', 'requestStatus', 'searchEvent', 'searchLocation', 'visitor',
   ]);
 });

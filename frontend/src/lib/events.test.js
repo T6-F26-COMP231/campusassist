@@ -1,10 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { directionsForEventRoom, searchEvents } from './events.js';
+import {
+  EVENTS_NOT_CONNECTED_MESSAGE,
+  NAME_REQUIRED_MESSAGE,
+  NO_MATCH_MESSAGE,
+  UNREACHABLE_MESSAGE,
+  directionsForEventRoom,
+  loadEvents,
+  searchEvents,
+} from './events.js';
 import { placeIdForLocation } from './routes.js';
 
+const events = [
+  { id: 'orientation', name: 'New Student Orientation', room: 'A3-74' },
+  { id: 'open-house', name: 'Campus Open House', room: 'Bookstore (B2-02)' },
+];
+
 test('searching an event name shows that event and its room', () => {
-  const result = searchEvents('New Student Orientation');
+  const result = searchEvents('New Student Orientation', events);
 
   assert.equal(result.ok, true);
   assert.equal(result.results.length, 1);
@@ -13,7 +26,7 @@ test('searching an event name shows that event and its room', () => {
 });
 
 test('the search matches the event name in any letter case', () => {
-  const result = searchEvents('campus open house');
+  const result = searchEvents('campus open house', events);
 
   assert.equal(result.ok, true);
   assert.equal(result.results.length, 1);
@@ -22,34 +35,73 @@ test('the search matches the event name in any letter case', () => {
 });
 
 test('a partial event name still shows the room', () => {
-  const result = searchEvents('orientation');
+  const result = searchEvents('orientation', events);
 
   assert.equal(result.ok, true);
   assert.equal(result.results[0].room, 'A3-74');
 });
 
 test('an unknown event name has no events', () => {
-  const result = searchEvents('Not A Real Event');
+  const result = searchEvents('Not A Real Event', events);
 
   assert.equal(result.ok, false);
-  assert.equal(result.error, 'No events were found.');
+  assert.equal(result.error, NO_MATCH_MESSAGE);
   assert.deepEqual(result.results, []);
 });
 
 test('a blank search asks for an event name', () => {
-  const result = searchEvents('   ');
+  const result = searchEvents('   ', events);
 
   assert.equal(result.ok, false);
-  assert.equal(result.error, 'Enter an event name to search.');
+  assert.equal(result.error, NAME_REQUIRED_MESSAGE);
 });
 
-test('a caller can search a list other than the page default', () => {
-  const result = searchEvents('Workshop', [
-    { id: 'workshop', name: 'Writing Workshop', room: 'A3-74' },
-  ]);
+test('no events are made up when none are loaded', () => {
+  assert.deepEqual(searchEvents('orientation'), { ok: false, error: NO_MATCH_MESSAGE, results: [] });
+});
 
-  assert.equal(result.ok, true);
-  assert.equal(result.results[0].room, 'A3-74');
+const reply = (status, body) => async () => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => body,
+});
+
+test('the events come from the backend events route', async () => {
+  let url;
+  const result = await loadEvents(async (requested) => {
+    url = requested;
+    return { ok: true, status: 200, json: async () => ({ events: [{ _id: 'e1', name: 'Open House', room: 'B2-02' }] }) };
+  });
+
+  assert.match(url, /\/api\/events$/);
+  assert.deepEqual(result, { ok: true, events: [{ id: 'e1', name: 'Open House', room: 'B2-02' }] });
+});
+
+test('an event without a name or a room is not listed', async () => {
+  const result = await loadEvents(
+    reply(200, { events: [{ id: 'a', name: 'Open House' }, { id: 'b', room: 'B2-02' }, { id: 'c', name: 'Talk', room: 'A1-01' }] }),
+  );
+
+  assert.deepEqual(result.events.map((event) => event.id), ['c']);
+});
+
+test('a server without the events route says events are not available yet', async () => {
+  assert.deepEqual(await loadEvents(reply(404, {})), { ok: false, error: EVENTS_NOT_CONNECTED_MESSAGE });
+});
+
+test('the server message is shown when the events cannot be loaded', async () => {
+  assert.deepEqual(await loadEvents(reply(500, { message: 'Unable to load events' })), {
+    ok: false,
+    error: 'Unable to load events',
+  });
+});
+
+test('a failed connection says the server could not be reached', async () => {
+  const result = await loadEvents(async () => {
+    throw new Error('offline');
+  });
+
+  assert.deepEqual(result, { ok: false, error: UNREACHABLE_MESSAGE });
 });
 
 test('choosing an event room starts directions to that room', () => {
