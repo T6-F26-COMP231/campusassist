@@ -106,18 +106,23 @@ The page shows the reason, or "Unable to send help request." Your entries stay o
 
 ## Book a helper for later
 
-A Campus User can fill in a booking for in-person help on a later date, such as for an exam or a first class. Saving bookings is not available yet, so no booking is made.
+A Campus User can book in-person help for a future date and time, such as for an exam or a first class. An available helper is assigned automatically when the booking is saved.
 
 1. On **Home**, choose **Book a Helper**.
 2. Enter **Meeting place (required)**, such as `B Block entrance`.
-3. Choose **Date (required)** and **Time (required)**.
+3. Choose a future **Date (required)** and **Time (required)**.
 4. Optionally fill in **Details (optional)**.
-5. Choose **Book helper**.
+5. Choose **Book helper**. The button shows **Booking...** while the booking is being saved.
 
-For now, a filled-in form shows:
+If required information is missing, the form shows messages explaining what to fix. A past date or time is refused with "Choose a future date and time."
 
-"The booking was not saved. Saving bookings is not available yet."
+### If no helper is available
 
+The form shows:
+
+"No helpers are available at the selected date and time. Please choose another time."
+
+The booking is not saved. Change the date or time, then choose **Book helper** again.
 ### After the booking is saved
 
 The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet" when no helper is assigned. **Details** appears when you entered it.
