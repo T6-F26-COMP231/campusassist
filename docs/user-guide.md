@@ -19,7 +19,9 @@ This guide explains how to use CampusAssist.
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
 - **Faculty Directory**: "Find a faculty member's office"
+- **Resource Offices**: "Find the Bookstore and other offices"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
+- **Find Accessible Entrances**: "Ramps and automatic doors for each building"
 - **Check Destination Accessibility**: "See what a place offers before you go"
 
 **Visiting campus**
@@ -797,6 +799,59 @@ The page shows: "No colleagues were found." Check the spelling or try part of th
 - **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
 - **Search for a name nobody has.** The page shows "No colleagues were found."
 - **Leave the name empty.** The page shows "Enter a colleague's name to search."
+
+## Find a resource office
+
+A Campus User can see the campus resource offices, such as the Bookstore, to find the one that gives the service they need. Listing resource offices is not available yet, so no offices are listed.
+
+1. On **Home**, under **Find your way**, choose **Resource Offices**.
+2. The page says "Find the office that gives the service you need."
+3. Each office shows its name, **Where** it is, and its **Services** when they are known. The offices are in alphabetical order, and the page says how many there are, such as "3 resource offices".
+
+For now, the page shows:
+
+"The resource offices cannot be shown. Listing resource offices is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no offices
+
+The page says "No resource offices are listed yet."
+
+### Examples
+
+- **Find the Bookstore.** With the Bookstore, the Registrar and the Student HUB listed, the page says "3 resource offices" and shows them as Bookstore, Registrar, Student HUB.
+- **One office.** With only the Bookstore listed, the page says "1 resource office".
+- **No offices.** The page says "No resource offices are listed yet."
+
+## Find an accessible entrance
+
+A Visitor can find an accessible entrance to get into a building easily. Listing entrances is not available yet, so no entrances are listed.
+
+1. On **Home**, under **Find your way**, choose **Find Accessible Entrances**.
+2. Under **Building**, choose a building, or leave **All of campus**.
+3. Each entrance shows its name, its **Building**, and its **Features**, such as Ramp or Automatic door. The entrances are ordered by building and then name, and the page says how many there are, such as "2 accessible entrances".
+
+For now, the page shows:
+
+"The accessible entrances cannot be shown. Listing accessible entrances is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no entrances
+
+The page says "No accessible entrances are listed yet."
+
+### If a building has no entrances
+
+The page says "No accessible entrances are listed for that building." Choose **All of campus** to see them all.
+
+### Examples
+
+- **See every entrance.** With entrances in A Block and B Block listed, **All of campus** shows all of them, A Block first.
+- **Choose a building.** Choose **A Block**. Only the A Block entrances stay, and the page says how many there are.
+- **One entrance.** The page says "1 accessible entrance".
+- **No entrances.** The page says "No accessible entrances are listed yet."
 
 ## Search for a location by name
 
