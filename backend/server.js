@@ -12,6 +12,7 @@ import routeRoutes from "./routes/routeRoutes.js";
 import helperRoutes from "./routes/helperRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
+import entranceRoutes from "./routes/entranceRoutes.js";
 import resourceOfficeRoutes from "./routes/resourceOfficeRoutes.js";
 import directoryRoutes from "./routes/directoryRoutes.js";
 
@@ -62,6 +63,8 @@ app.use("/api/bookings", bookingRoutes);
 // Story 6: Calculate a route between two places
 app.use("/api/routes", routeRoutes);
 
+// Story 33: Accessible entrances closest first
+app.use("/api/entrances", entranceRoutes);
 // Story 32: Get campus events and their rooms
 app.use("/api/events", eventRoutes);
 
