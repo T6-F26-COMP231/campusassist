@@ -3,7 +3,7 @@ export const STAFF_HOME_ITEMS = [
   {
     action: 'directory',
     label: 'Directory',
-    hint: 'Find a colleague or a campus office',
+    hint: "Look up a colleague's office",
     primary: true,
   },
   {
@@ -14,3 +14,10 @@ export const STAFF_HOME_ITEMS = [
 ];
 
 export const STAFF_HOME_ACTIONS = STAFF_HOME_ITEMS.map((item) => item.action);
+
+// Story 35: after a barrier report, the button returns to the screen that opened Report Barrier.
+export function barrierReturn(from) {
+  return from === 'staff'
+    ? { page: 'staff', label: 'Back to Staff Home' }
+    : { page: 'home', label: 'Back to home' };
+}

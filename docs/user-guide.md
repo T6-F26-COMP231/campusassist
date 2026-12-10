@@ -820,6 +820,25 @@ The page shows: "No faculty members were found." Check the spelling or try part 
 - **Search for a name nobody has.** The page shows "No faculty members were found."
 - **Leave the name empty.** The page shows "Enter a faculty member's name to search."
 
+## Use Staff Home (Faculty Staff)
+
+**Staff Home** is the starting screen for a Faculty Staff member. It says "Open the directory, or report a barrier near your classroom." Each button opens its screen in one step.
+
+1. On **Home**, under **Volunteers and staff**, choose **Staff Home**.
+2. Choose one of the buttons:
+   - **Directory**: "Look up a colleague's office". This is the main button. It opens **Find a Colleague**. See [Find a colleague's office](#find-a-colleagues-office).
+   - **Report Barrier**: "A barrier near your classroom". It opens **Report a Barrier**. See [Report a barrier near your classroom](#report-a-barrier-near-your-classroom).
+3. On either screen, the back arrow returns to **Staff Home**.
+4. After a barrier report is sent from Staff Home, **Report sent** shows **Back to Staff Home**. Choose it to return to **Staff Home**.
+
+The back arrow on **Staff Home** returns to **Home**. Report Barrier opened from **Home** still shows **Back to home** and returns to **Home**.
+
+### Examples
+
+- **Open the directory from Staff Home.** On **Staff Home**, choose **Directory**. **Find a Colleague** opens in one step.
+- **Open Report Barrier from Staff Home.** On **Staff Home**, choose **Report Barrier**. **Report a Barrier** opens in one step.
+- **Go back after a report.** Open **Report Barrier** from **Staff Home** and send a report. On **Report sent**, choose **Back to Staff Home**. **Staff Home** opens.
+
 ## Find a colleague's office
 
 A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.

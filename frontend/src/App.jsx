@@ -19,7 +19,7 @@ import AccessibilityFeatures from './pages/AccessibilityFeatures';
 import ReportBarrier from './pages/ReportBarrier';
 import AdminHome from './pages/AdminHome';
 import StaffHome from './pages/StaffHome';
-import Directory from './pages/Directory';
+import { barrierReturn } from './lib/staffHome';
 import ReviewReports from './pages/ReviewReports';
 import AddHelper from './pages/AddHelper';
 import DeactivateHelper from './pages/DeactivateHelper';
@@ -264,7 +264,7 @@ export default function App() {
       <StaffHome
         onBack={goHome}
         actions={{
-          directory: () => setPage('directory'),
+          directory: () => setPage('staff-directory'),
           reportBarrier: () => {
             setBarrierFrom('staff');
             setPage('barrier');
@@ -274,17 +274,18 @@ export default function App() {
     );
   }
 
-  // Story 35: The directory opens in one step from Staff Home.
-  if (page === 'directory') {
-    return <Directory onBack={goStaff} />;
+  // Story 35: The colleague directory opens in one step from Staff Home.
+  if (page === 'staff-directory') {
+    return <DirectorySearch onBack={goStaff} view={STAFF_VIEW} />;
   }
 
   // Story 12 and 38: Submit barrier reports.
   if (page === 'barrier') {
     return (
       <ReportBarrier
-        onBack={() => setPage(barrierFrom === 'staff' ? 'staff' : 'home')}
-        onHome={goHome}
+        onBack={() => setPage(barrierReturn(barrierFrom).page)}
+        onHome={() => setPage(barrierReturn(barrierFrom).page)}
+        backLabel={barrierReturn(barrierFrom).label}
         reportCount={barrierReports.length}
         onReported={(report) =>
           setBarrierReports((list) => [...list, report])
