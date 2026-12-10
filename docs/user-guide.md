@@ -18,8 +18,15 @@ This guide explains how to use CampusAssist.
 
 - **Get Step-by-Step Directions**: "Walking directions with a map"
 - **Search Location**: "Find a place by name"
+- **Faculty Directory**: "Find a faculty member's office"
+- **Resource Offices**: "Find the Bookstore and other offices"
 - **Find Accessible Facilities**: "Elevators, accessible washrooms and more"
+- **Find Accessible Entrances**: "Ramps and automatic doors for each building"
 - **Check Destination Accessibility**: "See what a place offers before you go"
+
+**Visiting campus**
+
+- **Visitor Home**: "Find a place without an account"
 
 **Report a problem**
 
@@ -29,6 +36,7 @@ This guide explains how to use CampusAssist.
 
 - **View Open Requests (Volunteer)**: "Accept a request from someone near you"
 - **My Schedule (Helper)**: "See when and where to meet each user"
+- **Find a Colleague (Staff)**: "Look up a colleague's office"
 - **Administrator**: "Review barrier reports"
 
 ### Examples
@@ -98,18 +106,23 @@ The page shows the reason, or "Unable to send help request." Your entries stay o
 
 ## Book a helper for later
 
-A Campus User can fill in a booking for in-person help on a later date, such as for an exam or a first class. Saving bookings is not available yet, so no booking is made.
+A Campus User can book in-person help for a future date and time, such as for an exam or a first class. An available helper is assigned automatically when the booking is saved.
 
 1. On **Home**, choose **Book a Helper**.
 2. Enter **Meeting place (required)**, such as `B Block entrance`.
-3. Choose **Date (required)** and **Time (required)**.
+3. Choose a future **Date (required)** and **Time (required)**.
 4. Optionally fill in **Details (optional)**.
-5. Choose **Book helper**.
+5. Choose **Book helper**. The button shows **Booking...** while the booking is being saved.
 
-For now, a filled-in form shows:
+If required information is missing, the form shows messages explaining what to fix. A past date or time is refused with "Choose a future date and time."
 
-"The booking was not saved. Saving bookings is not available yet."
+### If no helper is available
 
+The form shows:
+
+"No helpers are available at the selected date and time. Please choose another time."
+
+The booking is not saved. Change the date or time, then choose **Book helper** again.
 ### After the booking is saved
 
 The page shows **Booking saved** with the **Date**, **Time**, **Meeting place**, and **Assigned helper**. **Assigned helper** shows the helper's name, or "Not assigned yet" when no helper is assigned. **Details** appears when you entered it.
@@ -464,6 +477,34 @@ When the request is saved, the button says **Accepted**, **Status** shows **Acce
 
 Choose **Back to open requests** to return to the list. That request no longer appears there.
 
+### Update your status
+
+After accepting a request, the helper keeps the Campus User informed by saying where they are. **On the way** and **Arrived** appear below **Accepted**.
+
+1. Choose **On the way** when you set off. While it is saving, the button says **Updating...**.
+2. When the status is saved, **Status** shows **On the Way** and the page says "Status is On the Way."
+3. Choose **Arrived** when you reach the person. **Status** shows **Arrived** and the page says "Status is Arrived."
+
+The Campus User sees each change on **My Help Request Status**. Once the status is **Arrived**, **On the way** and **Arrived** are no longer shown. They are also hidden when the request is **Completed** or **Cancelled**.
+
+#### If the status cannot be changed
+
+The page shows the reason and **Status** does not change:
+
+- **Arrived** before **On the way**: "Choose On the way before Arrived."
+- **On the way** twice: "Status is already On the Way."
+- **Arrived** twice: "Status is already Arrived."
+- A request that is not accepted yet: "Accept the request before updating the status."
+- A completed or cancelled request: "This request is closed, so the status cannot be updated."
+- The server cannot be reached: "Unable to connect to the server."
+
+#### Examples
+
+- **Set off.** After **Accepted**, choose **On the way**. **Status** shows **On the Way**, and the Campus User sees "Your helper is on the way."
+- **Arrive.** After **On the Way**, choose **Arrived**. **Status** shows **Arrived**, and the Campus User sees "Your helper has arrived."
+- **Skip a step.** Choose **Arrived** while **Status** is **Accepted**. The page says "Choose On the way before Arrived."
+- **Choose it twice.** Choose **On the way** when **Status** is already **On the Way**. The page says "Status is already On the Way."
+
 ### Mark a help request as completed
 
 After accepting a help request, an Authorized Helper can mark it as completed when assistance has finished.
@@ -668,6 +709,34 @@ Choose different places or seek assistance.
 
 CampusAssist remembers your **Step-free** setting on your device when browser storage is available. You can turn the option on or off at any time.
 
+
+## Visit campus as a Visitor
+
+A Visitor can find a place on campus without creating an account.
+
+1. On **Home**, under **Visiting campus**, choose **Visitor Home**.
+2. The page says "Welcome, Visitor" and "Find a place on campus. You do not need an account."
+3. In **Location name**, enter a place name, such as `Bookstore`, and choose **Search**.
+4. Each result shows the place name and its location.
+5. Under **What do you need?**, choose **Get Step-by-Step Directions** or **Find Accessible Facilities**. The back arrow returns to **Home**.
+
+Search ignores capital letters and accepts part of a name.
+
+### If the search is empty
+
+An empty search shows: "Enter a location name to search."
+
+### If no places match
+
+The page shows: "No results were found."
+
+### Examples
+
+- **Search for Bookstore.** The result shows **Bookstore** and **Second floor**. No sign-in is asked for.
+- **Get directions right away.** After the search, choose **Get Step-by-Step Directions**. **Get Directions** opens.
+- **Search for a name nobody has.** The page shows "No results were found."
+- **Leave the search empty.** The page shows "Enter a location name to search."
+
 ## Search and get directions without an account
 
 A Visitor can search for a place and get walking directions without creating an account. CampusAssist does not ask for a name, email, or password on these screens.
@@ -701,6 +770,122 @@ Search ignores capital letters and accepts part of a name. An empty search shows
 - **Directions without an account.** Choose **Get Step-by-Step Directions** and pick a start and a destination. The steps appear.
 - **Message a helper too soon.** On **My Help Request Status**, before a helper accepts, the page says "You can message your helper once a helper accepts your request." and the message box cannot be used.
 
+
+## Look up a faculty member's office
+
+A Campus User can look up a faculty member to find their office. Looking up offices is not available yet, so no faculty members are listed.
+
+1. On **Home**, under **Find your way**, choose **Faculty Directory**.
+2. In **Faculty member's name**, enter a name, such as `Dana`.
+3. Choose **Search**.
+4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many faculty members were found, such as "2 faculty members found".
+
+Search ignores capital letters and accepts part of a name.
+
+For now, the page shows:
+
+"The directory cannot be shown. Looking up a faculty office is not available yet."
+
+Choose **Try again** to load the directory again.
+
+### If the search is empty
+
+An empty search or one containing only spaces shows: "Enter a faculty member's name to search."
+
+### If no faculty members match
+
+The page shows: "No faculty members were found." Check the spelling or try part of the name.
+
+### Examples
+
+- **Search part of a name.** With `Dan` entered, a faculty member named Dana Reyes is found, and so is Daniel Okoye. The page says "2 faculty members found".
+- **Search in capitals.** `DANA` finds the same person as `dana`.
+- **Search for a name nobody has.** The page shows "No faculty members were found."
+- **Leave the name empty.** The page shows "Enter a faculty member's name to search."
+
+## Find a colleague's office
+
+A Faculty Staff member can look up a colleague to find their office. It is the same search as the **Faculty Directory**, with the words for a colleague. Looking up offices is not available yet, so no colleagues are listed.
+
+1. On **Home**, under **Volunteers and staff**, choose **Find a Colleague (Staff)**.
+2. In **Colleague's name**, enter a name, such as `Mei`.
+3. Choose **Search**.
+4. Each result shows the name, the **Office**, and the **Department** when it is known. The page says how many colleagues were found, such as "2 colleagues found".
+
+For now, the page shows:
+
+"The directory cannot be shown. Looking up a faculty office is not available yet."
+
+Choose **Try again** to load the directory again.
+
+### If the search is empty
+
+An empty search shows: "Enter a colleague's name to search."
+
+### If no colleagues match
+
+The page shows: "No colleagues were found." Check the spelling or try part of the name.
+
+### Examples
+
+- **Find a colleague.** With `Mei` entered, Mei Chen is found with **Office** `A1-96`. The page says "1 colleague found".
+- **Search part of a name.** `Dan` finds every colleague whose name has those letters, and the page says "2 colleagues found".
+- **Search for a name nobody has.** The page shows "No colleagues were found."
+- **Leave the name empty.** The page shows "Enter a colleague's name to search."
+
+## Find a resource office
+
+A Campus User can see the campus resource offices, such as the Bookstore, to find the one that gives the service they need. Listing resource offices is not available yet, so no offices are listed.
+
+1. On **Home**, under **Find your way**, choose **Resource Offices**.
+2. The page says "Find the office that gives the service you need."
+3. Each office shows its name, **Where** it is, and its **Services** when they are known. The offices are in alphabetical order, and the page says how many there are, such as "3 resource offices".
+
+For now, the page shows:
+
+"The resource offices cannot be shown. Listing resource offices is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no offices
+
+The page says "No resource offices are listed yet."
+
+### Examples
+
+- **Find the Bookstore.** With the Bookstore, the Registrar and the Student HUB listed, the page says "3 resource offices" and shows them as Bookstore, Registrar, Student HUB.
+- **One office.** With only the Bookstore listed, the page says "1 resource office".
+- **No offices.** The page says "No resource offices are listed yet."
+
+## Find an accessible entrance
+
+A Visitor can find an accessible entrance to get into a building easily. Listing entrances is not available yet, so no entrances are listed.
+
+1. On **Home**, under **Find your way**, choose **Find Accessible Entrances**.
+2. Under **Building**, choose a building, or leave **All of campus**.
+3. Each entrance shows its name, its **Building**, and its **Features**, such as Ramp or Automatic door. The entrances are ordered by building and then name, and the page says how many there are, such as "2 accessible entrances".
+
+For now, the page shows:
+
+"The accessible entrances cannot be shown. Listing accessible entrances is not available yet."
+
+Choose **Try again** to load the list again.
+
+### If there are no entrances
+
+The page says "No accessible entrances are listed yet."
+
+### If a building has no entrances
+
+The page says "No accessible entrances are listed for that building." Choose **All of campus** to see them all.
+
+### Examples
+
+- **See every entrance.** With entrances in A Block and B Block listed, **All of campus** shows all of them, A Block first.
+- **Choose a building.** Choose **A Block**. Only the A Block entrances stay, and the page says how many there are.
+- **One entrance.** The page says "1 accessible entrance".
+- **No entrances.** The page says "No accessible entrances are listed yet."
+
 ## Search for a location by name
 
 A Campus User can search for a named place and see its location.
@@ -728,6 +913,40 @@ An empty search or one containing only spaces shows: "Enter a location name to s
 The page shows: "No results were found." Check the spelling or try part of a place name.
 
 The current search list contains **Bookstore**, **Student HUB**, **Student Centre**, and **Transit Hub**.
+
+## Find a campus resource office
+
+A Campus User can find a campus resource office, such as the Bookstore, and read its location. The offices are the places on **Search Location**.
+
+1. On **Home**, under **Find your way**, choose **Search Location**.
+2. In **Location name**, enter the office name, such as **Bookstore**.
+3. Choose **Search** or press **Enter**.
+4. The result shows the office name and its location.
+
+Search ignores capital letters and accepts part of a name.
+
+### Every resource office
+
+Search for each name. Each result shows a location.
+
+- **Bookstore** shows **Second floor**.
+- **Student HUB** shows **Second floor**.
+- **Student Centre** shows **Progress Campus**.
+- **Transit Hub** shows **Progress Campus**.
+
+### If the search is empty
+
+An empty search or one containing only spaces shows: "Enter a location name to search." Enter an office name and choose **Search** again.
+
+### If no office matches
+
+The page shows: "No results were found." Check the spelling or try part of the office name.
+
+### Examples
+
+- Choose **Bookstore**. The result shows **Bookstore** and **Second floor**.
+- Search for **Student**. The results include **Student HUB** on the **Second floor** and **Student Centre** at **Progress Campus**.
+- Search for a name that is not an office. The page shows "No results were found."
 
 ## Get step-by-step directions
 
