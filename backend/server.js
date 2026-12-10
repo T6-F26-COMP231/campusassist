@@ -11,6 +11,7 @@ import locationRoutes from "./routes/locationRoutes.js";
 import routeRoutes from "./routes/routeRoutes.js";
 import helperRoutes from "./routes/helperRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import entranceRoutes from "./routes/entranceRoutes.js";
 
 const app = express();
 
@@ -58,6 +59,9 @@ app.use("/api/bookings", bookingRoutes);
 
 // Story 6: Calculate a route between two places
 app.use("/api/routes", routeRoutes);
+
+// Story 33: Accessible entrances closest first
+app.use("/api/entrances", entranceRoutes);
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {
