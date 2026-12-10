@@ -5,6 +5,7 @@ import {
   CANCELLED_MESSAGE,
   CANCELLED_STATUS,
   NO_BOOKINGS_MESSAGE,
+  NO_UPCOMING_BOOKINGS_MESSAGE,
   canCancel,
   cancelBooking,
   isUpcomingBooking,
@@ -75,17 +76,33 @@ test('Story 42 gives an empty list for no bookings', () => {
   assert.deepEqual(orderedBookings(), []);
 });
 
-test('Story 42 counts only the upcoming bookings in the summary', () => {
+test('Story 42 shows a message when no bookings are upcoming', () => {
   const now = new Date('2027-01-15T10:00:00');
 
-  assert.equal(upcomingSummary([], now), '');
-  assert.equal(upcomingSummary([entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })], now), '');
-  assert.equal(upcomingSummary([entry('a', '2027-01-15', '14:00')], now), '1 upcoming booking, soonest first');
+  assert.equal(NO_UPCOMING_BOOKINGS_MESSAGE, 'No upcoming bookings.');
+  assert.equal(upcomingSummary([], now), NO_UPCOMING_BOOKINGS_MESSAGE);
+  assert.equal(upcomingSummary(undefined, now), NO_UPCOMING_BOOKINGS_MESSAGE);
+
+  const past = entry('past', '2027-01-15', '09:30');
+  const cancelled = entry('cancelled', '2027-01-16', '12:00', {
+    status: CANCELLED_STATUS,
+  });
+
+  for (const list of [[past], [cancelled], [past, cancelled]]) {
+    assert.equal(upcomingSummary(list, now), NO_UPCOMING_BOOKINGS_MESSAGE);
+  }
+
+  const future = entry('future', '2027-01-15', '14:00');
+  const later = entry('later', '2027-01-16', '09:30');
+
   assert.equal(
-    upcomingSummary([entry('a', '2027-01-15', '14:00'), entry('b', '2027-01-16', '09:30'), entry('x', '2027-01-14', '08:00', { status: CANCELLED_STATUS })], now),
+    upcomingSummary([past, cancelled, future], now),
+    '1 upcoming booking, soonest first',
+  );
+  assert.equal(
+    upcomingSummary([future, later, cancelled], now),
     '2 upcoming bookings, soonest first',
   );
-  assert.equal(upcomingSummary([entry('past', '2027-01-15', '09:30')], now), '');
 });
 
 test('Story 42 says when there are no bookings', () => {

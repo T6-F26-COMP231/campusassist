@@ -91,7 +91,7 @@ export default function App() {
     setPage('home');
   };
 
-main
+
 
   // Story 8: Submit a help request.
   if (page === 'help') {

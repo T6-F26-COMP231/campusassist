@@ -5,6 +5,7 @@ export const CANCELLED_MESSAGE = 'This booking is cancelled.';
 export const ALREADY_CANCELLED_MESSAGE = 'This booking is already cancelled.';
 
 export const NO_BOOKINGS_MESSAGE = 'You have no bookings here yet.';
+export const NO_UPCOMING_BOOKINGS_MESSAGE = 'No upcoming bookings.';
 
 const soonest = (a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
 
@@ -41,7 +42,7 @@ export function orderedBookings(bookings = [], now = new Date()) {
 export function upcomingSummary(bookings = [], now = new Date()) {
   const count = bookings.filter((booking) => isUpcomingBooking(booking, now)).length;
 
-  if (count === 0) return '';
+if (count === 0) return NO_UPCOMING_BOOKINGS_MESSAGE;
 
   return `${count} upcoming ${count === 1 ? 'booking' : 'bookings'}, soonest first`;
 }
