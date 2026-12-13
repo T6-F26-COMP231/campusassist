@@ -8,6 +8,8 @@ import {
   NO_UPCOMING_BOOKINGS_MESSAGE,
   canCancel,
   cancelBooking,
+  cancelSavedBooking,
+  ALREADY_HAPPENED_MESSAGE,
   isUpcomingBooking,
   orderedBookings,
   upcomingSummary,
@@ -122,4 +124,32 @@ test('Story 42 places past bookings after upcoming bookings', () => {
     orderedBookings(list, now).map((b) => b.id),
     ['future1', 'future2', 'past']
   );
+});
+
+test('Story 43 cannot cancel a booking that already happened', () => {
+  const past = entry('past-1', '2026-01-05', '09:00');
+  assert.equal(canCancel(past, new Date('2026-12-13T12:00:00')), false);
+  assert.deepEqual(cancelBooking(past, new Date('2026-12-13T12:00:00')), { ok: false, error: ALREADY_HAPPENED_MESSAGE });
+});
+
+test('Story 43 cancels the saved booking on the server', async () => {
+  const calls = [];
+  const fakeFetch = async (url, options) => {
+    calls.push([url, options.method]);
+    return { ok: true, json: async () => ({ success: true }) };
+  };
+  const saved = entry('6b1b76ae42cdb1978d51daf4', '2027-01-15', '09:30');
+  const result = await cancelSavedBooking(saved, { fetchImpl: fakeFetch, now: new Date('2026-12-13T12:00:00') });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.booking.status, CANCELLED_STATUS);
+  assert.deepEqual(calls, [['/api/bookings/6b1b76ae42cdb1978d51daf4/cancel', 'PATCH']]);
+});
+
+test('Story 43 shows the server error and keeps the booking when the cancel fails', async () => {
+  const fakeFetch = async () => ({ ok: false, json: async () => ({ success: false, message: 'This booking has already started and cannot be cancelled.' }) });
+  const saved = entry('6b1b76ae42cdb1978d51daf4', '2027-01-15', '09:30');
+  const result = await cancelSavedBooking(saved, { fetchImpl: fakeFetch, now: new Date('2026-12-13T12:00:00') });
+
+  assert.deepEqual(result, { ok: false, error: 'This booking has already started and cannot be cancelled.' });
 });

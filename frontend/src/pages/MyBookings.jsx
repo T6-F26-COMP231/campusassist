@@ -6,7 +6,7 @@ import {
   CANCELLED_STATUS,
   NO_BOOKINGS_MESSAGE,
   canCancel,
-  cancelBooking,
+  cancelSavedBooking,
   orderedBookings,
   upcomingSummary,
 } from '../lib/myBookings';
@@ -18,8 +18,8 @@ import './OpenRequests.css';
 export default function MyBookings({ bookings = [], onChange, onBack }) {
   const [notice, setNotice] = useState(null);
 
-  const cancel = (booking) => {
-    const result = cancelBooking(booking);
+  const cancel = async (booking) => {
+    const result = await cancelSavedBooking(booking);
     if (!result.ok) {
       setNotice({ ok: false, text: result.error });
       return;

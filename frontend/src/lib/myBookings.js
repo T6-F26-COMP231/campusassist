@@ -1,8 +1,12 @@
 // Story 43: the Campus User cancels a booking from My Bookings.
-// The saved record is not changed here. The screen shows the cancelled booking.
+// cancelSavedBooking also cancels the saved record, which frees the helper (Story 41).
 export const CANCELLED_STATUS = 'Cancelled';
 export const CANCELLED_MESSAGE = 'This booking is cancelled.';
 export const ALREADY_CANCELLED_MESSAGE = 'This booking is already cancelled.';
+export const ALREADY_HAPPENED_MESSAGE = 'This booking has already happened and cannot be cancelled.';
+export const CANCEL_FAILED_MESSAGE = 'The booking could not be cancelled. Please try again.';
+
+const API_BASE = (import.meta.env?.VITE_API_URL ?? '').replace(/\/$/, '');
 
 export const NO_BOOKINGS_MESSAGE = 'You have no bookings here yet.';
 export const NO_UPCOMING_BOOKINGS_MESSAGE = 'No upcoming bookings.';
@@ -47,17 +51,41 @@ if (count === 0) return NO_UPCOMING_BOOKINGS_MESSAGE;
   return `${count} upcoming ${count === 1 ? 'booking' : 'bookings'}, soonest first`;
 }
 
-export const canCancel = (booking) =>
-  Boolean(booking) && booking.status !== CANCELLED_STATUS;
+// Only an upcoming booking that is not cancelled can be cancelled.
+export const canCancel = (booking, now = new Date()) =>
+  Boolean(booking) && booking.status !== CANCELLED_STATUS &&
+  isUpcomingBooking(booking, now);
 
-export function cancelBooking(booking) {
-  if (!canCancel(booking)) {
+export function cancelBooking(booking, now = new Date()) {
+  if (booking?.status === CANCELLED_STATUS) {
     return { ok: false, error: ALREADY_CANCELLED_MESSAGE };
   }
-
+  if (!canCancel(booking, now)) {
+    return { ok: false, error: ALREADY_HAPPENED_MESSAGE };
+  }
   return {
     ok: true,
     message: CANCELLED_MESSAGE,
     booking: { ...booking, status: CANCELLED_STATUS },
   };
+}
+
+// Cancels the saved booking on the server, then shows it as Cancelled.
+// Resolves to { ok: true, message, booking } or { ok: false, error }.
+export async function cancelSavedBooking(booking, { fetchImpl = fetch, now = new Date() } = {}) {
+  const local = cancelBooking(booking, now);
+  if (!local.ok) return local;
+
+  try {
+    const response = await fetchImpl(`${API_BASE}/api/bookings/${encodeURIComponent(booking.id)}/cancel`, {
+      method: 'PATCH',
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) {
+      return { ok: false, error: data.message || CANCEL_FAILED_MESSAGE };
+    }
+    return local;
+  } catch {
+    return { ok: false, error: CANCEL_FAILED_MESSAGE };
+  }
 }

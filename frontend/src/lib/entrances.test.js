@@ -63,6 +63,32 @@ test('the summary counts the entrances, and says nothing when there are none', (
   assert.equal(entrancesSummary(2), '2 accessible entrances');
 });
 
-test('no entrances are made up before the backend is connected', async () => {
-  assert.deepEqual(await loadEntrances(), { ok: false, error: ENTRANCES_NOT_CONNECTED_MESSAGE });
+test('the closest entrance is listed first when distances are known', () => {
+  const near = { ...entrance('4', 'West ramp', 'B Block'), metres: 20 };
+  const far = { ...entrance('5', 'Atrium doors', 'A Block'), metres: 90 };
+  assert.deepEqual(filterEntrances([far, near]).map((item) => item.id), ['4', '5']);
+});
+
+test('the entrances load from the backend, with the entrance ID as the ID', async () => {
+  const fakeFetch = async (url) => {
+    assert.match(url, /\/api\/entrances$/);
+    return {
+      ok: true,
+      json: async () => ({
+        success: true,
+        entrances: [{ entranceId: 'northRamp', name: 'North ramp', building: 'A Block', accessible: true, metres: 40 }],
+      }),
+    };
+  };
+  const result = await loadEntrances(fakeFetch);
+  assert.equal(result.ok, true);
+  assert.equal(result.entrances[0].id, 'northRamp');
+  assert.equal(result.entrances[0].metres, 40);
+});
+
+test('a failed load shows an error and makes up no entrances', async () => {
+  const failed = async () => ({ ok: false, json: async () => ({ success: false }) });
+  assert.deepEqual(await loadEntrances(failed), { ok: false, error: ENTRANCES_NOT_CONNECTED_MESSAGE });
+  const offline = async () => { throw new Error('offline'); };
+  assert.deepEqual(await loadEntrances(offline), { ok: false, error: ENTRANCES_NOT_CONNECTED_MESSAGE });
 });
