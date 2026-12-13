@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
+import { currentHelperId } from '../lib/helperIdentity';
 import {
   NO_BOOKINGS_MESSAGE,
   loadHelperBookings,
@@ -10,7 +11,7 @@ import './RequestHelp.css';
 import './ReviewReports.css';
 
 // Temporary helper identity until authentication is implemented.
-const HELPER_ID = import.meta.env.VITE_HELPER_ID;
+const HELPER_ID = currentHelperId();
 
 // Story 41: the helper sees the bookings assigned to them.
 // loadBookings resolves to { ok: true, bookings } or { ok: false, error }.

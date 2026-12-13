@@ -1,12 +1,13 @@
 
 import { useEffect, useState } from 'react';
 import AppHeader from '../components/AppHeader';
+import { currentHelperId } from '../lib/helperIdentity';
 import { fetchPendingRequests } from '../lib/helpRequests';
 import './OpenRequests.css';
 
 const BLOCKS = ['A', 'B', 'C'];
 // Temporary helper identity until authentication is implemented.
-const HELPER_ID = import.meta.env.VITE_HELPER_ID;
+const HELPER_ID = currentHelperId();
 
 export default function OpenRequests({ onBack, onAccept }) {
   const [block, setBlock] = useState('A');

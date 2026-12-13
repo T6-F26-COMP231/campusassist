@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import AppHeader from '../components/AppHeader';
+import { currentHelperId } from '../lib/helperIdentity';
 import FloorPlan from '../components/FloorPlan';
 import UserMessages from '../components/UserMessages';
 import HelperMessageBox from '../components/HelperMessageBox';
@@ -23,7 +24,7 @@ import {
 import './RequestHelp.css';
 
 // No login yet: the helper's user id comes from config until auth exists.
-const HELPER_ID = import.meta.env.VITE_HELPER_ID;
+const HELPER_ID = currentHelperId();
 
 // Story 22: After accepting, the helper can mark the request complete.
 export default function AcceptRequest({

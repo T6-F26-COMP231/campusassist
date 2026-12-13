@@ -91,6 +91,7 @@ export default function AccessibleEntrances({ onBack, loadList = loadEntrances }
                       <article className="search__place">
                         <h3>{entrance.name}</h3>
                         {entrance.building && <p><strong>Building:</strong> {entrance.building}</p>}
+                        {Number.isFinite(entrance.metres) && <p><strong>Distance:</strong> {entrance.metres} m</p>}
                         {entrance.features?.length > 0 && (
                           <p><strong>Features:</strong> {entrance.features.join(', ')}</p>
                         )}
