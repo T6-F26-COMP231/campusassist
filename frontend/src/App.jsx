@@ -91,6 +91,14 @@ export default function App() {
     setPage('home');
   };
 
+  const goStaff = () => setPage('staff');
+
+  // Story 6, 7, 31 and 32: Open directions, with an optional destination.
+  const openDirections = (placeId = '') => {
+    setRouteTo(placeId);
+    setPage('route');
+  };
+
 
 
   // Story 8: Submit a help request.
